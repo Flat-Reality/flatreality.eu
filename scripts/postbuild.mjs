@@ -1,3 +1,4 @@
+import { loadRetainerOfferings, retainerTabs } from '../src/retainer-plus-data.js'
 import { localPath, translate } from '../src/locale.js'
 import { channelByline } from '../src/channel-authors.js'
 import { services } from '../src/partners-outsourcing-data.js'
@@ -169,6 +170,33 @@ const articleList = articles.slice(0, 12).map(article => `<article><h2><a href="
 
 const content = publicContent(escapeHtml, articleList)
 
+const retainerCatalogue = await loadRetainerOfferings()
+const retainerCatalogueHtml = retainerTabs.map(tab => {
+  const offers = retainerCatalogue.filter(offer => offer.type === tab.id)
+  if (!offers.length) return ''
+  return `<section><h2>${escapeHtml(tab.label)}</h2>${offers.map(offer => `<article><h3>${escapeHtml(offer.title)}</h3><p>${escapeHtml(offer.description)}</p></article>`).join('')}</section>`
+}).join('')
+const provider = { '@type': 'Organization', name: 'Flat Reality Partners', url: origin + '/partners/' }
+const serviceList = (offers, url) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: offers.map((offer, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: offer.title,
+      description: offer.description,
+      provider,
+      url: offer.url || url,
+      ...(offer.image ? { image: absoluteUrl(offer.image) } : {}),
+      ...(offer.tiers ? { offers: offer.tiers.map(tier => ({
+        '@type': 'Offer', name: tier.name, price: tier.price, priceCurrency: 'USD', url: offer.url
+      })) } : {})
+    }
+  }))
+})
+
 const routes = [
   { path: '', title: 'Flat Reality - Games Should Say Something', description: 'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.', canonical: `${origin}/`, indexable: true, priority: '1.0', changefreq: 'weekly', images: [defaultImage, `${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.studio, schema: { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${origin}/#webpage`, url: `${origin}/`, name: 'Flat Reality - Games Should Say Something', isPartOf: { '@id': `${origin}/#website` }, about: { '@id': `${origin}/#organization` } } },
   { path: 'games', title: 'Games - Flat Reality', description: 'Explore expressive games by Flat Reality, including The Nick and RAIN HEART.', canonical: `${origin}/games/`, indexable: true, priority: '0.8', changefreq: 'monthly', images: [`${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.games },
@@ -177,10 +205,10 @@ const routes = [
   {path:'rainheart/healthcare', ...healthcareSeo, indexable:true, priority:'0.2', changefreq:'yearly', body:`<main><h1>Health &amp; Content Warning</h1>${healthcareBody}</main>`},
   { path: 'privacy', title: 'Privacy Policy - Flat Reality', description: 'Privacy, cookies and data rights at Flat Reality.', canonical: `${origin}/privacy/`, indexable: true, priority: '0.2', changefreq: 'yearly', body: `<main><p>Flat Reality Legal</p><h1>Privacy Policy</h1><p>Flat Reality processes personal information transparently and in accordance with applicable privacy law, including the GDPR and CCPA/CPRA where relevant.</p><h2>Project inquiries</h2><p>Partners inquiries include the contact, project and collaboration details you provide. Unfinished drafts can be stored locally on your device for up to 30 days.</p><p>Contact <a href="mailto:contact@flatreality.eu">contact@flatreality.eu</a> about your privacy rights.</p></main>` },
   { path: 'admin', title: 'FR Channel Administration', description: 'Private Flat Reality publishing workspace.', canonical: `${origin}/admin/`, robots: 'noindex, nofollow, noarchive', body: '<main><h1>Flat Reality Administration</h1><p>Private publishing workspace.</p></main>' },
-  { path: 'partners/outsourcing', title: 'Game Development Outsourcing & Production Services | Flat Reality Partners', description: 'Flexible game development outsourcing for indie studios and creative teams. Explore Unity development, game design, art, audio and production support.', canonical: `${origin}/partners/outsourcing/`, indexable: true, priority: '0.8', changefreq: 'monthly', images: [`${origin}/assets/images/PartnersTechnologyBackground.png`, ...fixedPriceOffers.map(offer => offer.image)], body: content.outsourcing },
+  { path: 'partners/outsourcing', title: 'Game Development Outsourcing & Production Services | Flat Reality Partners', description: 'Flexible game development outsourcing for indie studios and creative teams. Explore Unity development, game design, art, audio and production support.', canonical: `${origin}/partners/outsourcing/`, indexable: true, priority: '0.8', changefreq: 'monthly', images: [`${origin}/assets/images/PartnersTechnologyBackground.png`, ...fixedPriceOffers.map(offer => offer.image)], body: content.outsourcing, schema: serviceList(fixedPriceOffers, origin + "/partners/outsourcing/#fixed-price") },
   { path: 'partners/outsourcing/new-inquiry', title: 'Start a Project | Flat Reality Partners', description: 'Tell Flat Reality Partners about your game development project.', canonical: `${origin}/partners/outsourcing/new-inquiry/`, robots: 'noindex, nofollow, noarchive', body: '<main><h1>Start a Project</h1><p>Private project inquiry form.</p></main>' },
   { path: 'partners/outsourcing/game-vision-pack', title: 'Game Vision Pack - Flat Reality Partners', description: 'A focused foundation for positioning, scope and creative direction.' },
-  { path: 'partners/outsourcing/retainer-plus', title: 'Retainer Plus | Flat Reality Partners', description: 'Reserve flexible game development capacity, specialists and coordinated production teams with Flat Reality Partners.', canonical: `${origin}/partners/outsourcing/retainer-plus/`, indexable: true, priority: '0.75', changefreq: 'monthly', body: `<main><p>Flat Reality Partners · Outsourcing</p><h1>Build the capacity you need.</h1><p>From individual specialists to coordinated production teams, Retainer Plus helps studios expand development capacity without expanding overhead.</p><h2>What Can We Support?</h2><p>Game Design and Narrative, Unity Development and Prototyping, 2D Art and UI, Audio and Sound, Production Management, Inclusive Design and Accessibility.</p><h2>Available Retainers</h2><p>Specialists, coordinated production teams and flexible capacity.</p><a href="/partners/outsourcing/retainer-plus/new-inquiry/">Request a Quote</a></main>` },
+  { path: 'partners/outsourcing/retainer-plus', title: 'Retainer Plus | Flat Reality Partners', description: 'Reserve flexible game development capacity, specialists and coordinated production teams with Flat Reality Partners.', canonical: `${origin}/partners/outsourcing/retainer-plus/`, indexable: true, priority: '0.75', changefreq: 'monthly', schema: serviceList(retainerCatalogue, origin + "/partners/outsourcing/retainer-plus/"), body: `<main><p>Flat Reality Partners · Outsourcing</p><h1>Build the capacity you need.</h1><p>From individual specialists to coordinated production teams, Retainer Plus helps studios expand development capacity without expanding overhead.</p><h2>What Can We Support?</h2><p>Game Design and Narrative, Unity Development and Prototyping, 2D Art and UI, Audio and Sound, Production Management, Inclusive Design and Accessibility.</p><h2>Available Retainers</h2>${retainerCatalogueHtml}<a href="/partners/outsourcing/retainer-plus/new-inquiry/">Request a Quote</a></main>` },
   { path: 'partners/outsourcing/retainer-plus/new-inquiry', title: 'Retainer Plus Inquiry | Flat Reality Partners', description: 'Configure long-term game production support with Flat Reality Partners.', canonical: `${origin}/partners/outsourcing/retainer-plus/new-inquiry/`, robots: 'noindex, nofollow, noarchive', body: '<main><h1>Retainer Plus Inquiry</h1><p>Private production capacity inquiry form.</p></main>' },
   { path: 'partners/tech', title: 'Technologies - Flat Reality Partners', description: 'Tools that simplify development and empower creators.' },
   { path: 'partners/tech/phantomui', title: 'Phantom UI - Flat Reality Partners', description: 'Dialogue systems and production-ready UI technology for Unity.' },

@@ -57,6 +57,7 @@ export async function loadRetainerOfferings() {
   try {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/retainer_offerings?select=id,type,category,title,description,tags,roles,availability,checked_at,reason_code&order=category.asc,title.asc`, {
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` },
+      signal: AbortSignal.timeout(6000)
     })
     if (!response.ok) return getRetainerOfferings()
     const rows = await response.json()
