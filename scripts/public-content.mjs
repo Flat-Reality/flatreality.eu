@@ -1,5 +1,7 @@
 import { services, workflowSteps } from '../src/partners-outsourcing-data.js'
 
+import { fixedPriceCatalog } from '../src/partners-fixed-price.js'
+
 export function publicContent(escape, news) {
   const games = `
     <article>
@@ -47,6 +49,7 @@ export function publicContent(escape, news) {
       <h1>Game Development Outsourcing</h1>
       <p>Flat Reality Partners offers flexible game development and production support for defined deliverables, production modules and ongoing collaboration.</p>
       <nav aria-label="Outsourcing"><a href="/partners/outsourcing/new-inquiry/">Start a Project</a><a href="/partners/outsourcing/retainer-plus/">Retainer Plus</a><a href="/partners/case-studies/">Case studies</a></nav>
+      ${fixedPriceCatalog()}
       <section><h2>Our Capabilities</h2>${capabilities}</section>
       <section><h2>How We Work</h2><ol>${process}</ol></section>
       <section><h2>Powered by Technology</h2><img src="/assets/images/PartnersTechnologyBackground.png" alt="Illustration for Flat Reality development technology"><p>Flat Reality Partners builds tools including Phantom UI and the Flat Reality SDK and offers implementation support.</p></section>

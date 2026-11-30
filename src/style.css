@@ -349,3 +349,134 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   object-position: 48% 43%;
 }
 .seo-prerender .channel-byline img { height: 36px; }
+
+#fixed-price { scroll-margin-top: clamp(82px, 11vw, 145px); }
+.outsourcing-collaboration .collaboration-grid article a[href="#fixed-price"] { margin-top: 18px; }
+.fixed-price {
+  background: #f7f7f4;
+}
+.fixed-price__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.fixed-price__card {
+  background: white;
+  color: #111;
+  border: 1px solid #ddd;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px #0001;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.fixed-price__card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.fixed-price__card > a:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 4px;
+}
+.fixed-price__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1797 / 1348;
+  object-fit: contain;
+  border-radius: 17px 17px 0 0;
+  border-bottom: 1px solid #eee;
+}
+.fixed-price__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+.fixed-price__copy h3 { margin: 0; font-size: clamp(22px, 2.4vw, 31px); line-height: 1.06; }
+.fixed-price__copy p { margin: 14px 0 24px; color: #555; line-height: 1.42; }
+.fixed-price__badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  background: #efe6ff;
+  color: #4f00a3;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.fixed-price__meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  margin-top: auto;
+}
+.fixed-price__meta b { font-size: 1.35rem; }
+.fixed-price__meta span { display: inline-flex; gap: 6px; align-items: center; }
+.fixed-price__meta img, .upwork-dialog__logo { object-fit: contain; }
+.fixed-price__cta { margin-top: 18px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.inquiry-fixed-price-note a { display: inline-block; margin-top: 8px; font-weight: 700; text-decoration: underline; }
+.inquiry-fixed-price-note[hidden] { display: none; }
+
+.upwork-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(24px, 6vw, 40px);
+  border: 1px solid #ddd;
+  border-radius: 18px;
+  color: #111;
+  background: white;
+  box-shadow: 0 18px 70px #0004;
+}
+.upwork-dialog::backdrop { background: #0009; }
+.upwork-dialog h2 { margin: 14px 0; font-size: clamp(25px, 5vw, 34px); line-height: 1.06; }
+.upwork-dialog p { line-height: 1.45; }
+.upwork-dialog__close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  font-size: 1.5rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.upwork-dialog__close:hover { background: #f2f2f2; }
+.upwork-dialog__service { font-weight: 700; margin-top: 22px; }
+.upwork-dialog__tiers { margin: 10px 0 22px; padding: 0; list-style: none; }
+.upwork-dialog__tiers li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+.upwork-dialog__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.upwork-dialog__actions > a:last-child { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fixed-price__card:hover { transform: scale(1.025); box-shadow: 0 14px 36px #0002; }
+}
+@media (max-width: 880px) {
+  .fixed-price__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .fixed-price__grid { grid-template-columns: 1fr; }
+}
+.seo-prerender .fixed-price { padding: 0; background: none; }
+.seo-prerender .fixed-price__card a { color: #111; }

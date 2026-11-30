@@ -1,6 +1,8 @@
 import { caseStudies, services, workflowSteps } from './partners-outsourcing-data.js'
 import { getInquiryDraft, mergeInquiryDraft, saveInquiryDraft, toggleInquiryService } from './partners-inquiry-store.js'
 
+import { bindUpworkDialog, fixedPriceCatalog, upworkDialog } from './partners-fixed-price.js'
+
 let controller
 
 const escapeHtml = value => String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char])
@@ -27,10 +29,12 @@ export function outsourcingPage({ header, footer, partnersHref }) {
     <section class="outsourcing-hero"><div><h1>Build more.<br>Without building a bigger team.</h1><p>Flexible game development services, built around your project.</p><a class="outline outline--white" href="#inquiry">Start a Project</a></div></section>
 
     <section class="outsourcing-section outsourcing-collaboration"><header><h2>Ways to Collaborate</h2><p>Every project is different. Choose the kind of support that works for you.</p></header><div class="collaboration-grid">
-      <article><span aria-hidden="true">◇</span><h3>A Defined Deliverable</h3><b>One clear scope. One concrete result.</b><p>Perfect for game design documents, reviews, art assets, technical features and other focused tasks.</p><a href="${partnersHref('/outsourcing/new-inquiry')}" data-route data-collaboration="One-time Project">Start with a Deliverable ${arrow}</a></article>
+      <article><span aria-hidden="true">◇</span><h3>A Defined Deliverable</h3><b>One clear scope. One concrete result.</b><p>Perfect for game design documents, reviews, art assets, technical features and other focused tasks.</p><a href="${partnersHref('/outsourcing/new-inquiry')}" data-route data-collaboration="One-time Project">Start with a Deliverable ${arrow}</a><a href="#fixed-price">Browse fixed-price services ${arrow}</a></article>
       <article><span aria-hidden="true">▦</span><h3>A Production Module</h3><b>A coordinated part of your development.</b><p>From playable prototypes to production milestones, we can take ownership of a defined part of your project.</p><a href="${partnersHref('/outsourcing/new-inquiry')}" data-route data-collaboration="Production Module">Explore Production Support ${arrow}</a></article>
       <a class="collaboration-retainer" href="${partnersHref('/outsourcing/retainer-plus')}" data-route><video autoplay muted loop playsinline aria-hidden="true"><source src="/assets/videos/RetainerPlusBG.mp4" type="video/mp4"></video><span><h3>More than a one-off project.</h3><p>Need ongoing development capacity? Discover Retainer Plus for long-term collaboration and continuous production support.</p><b>Explore Retainer Plus ${external}</b></span></a>
     </div></section>
+
+    ${fixedPriceCatalog()}
 
     <section class="outsourcing-section outsourcing-capabilities"><header><h2>Our Capabilities</h2><p>Explore the ways we can support your next project.</p></header><div class="outsourcing-service-grid">${services.map(serviceCard).join('')}</div></section>
 
@@ -46,6 +50,7 @@ export function outsourcingPage({ header, footer, partnersHref }) {
 
     <section class="outsourcing-section outsourcing-network"><div><h2>Looking for projects as an independent specialist?</h2><p>Join our network of independent creators and professionals working on meaningful game development projects.</p><a class="outline outline--white" href="${partnersHref('/network/independent-partner')}" data-route>Become an Independent Partner ${external}</a></div></section>
   </main>${footer()}
+  ${upworkDialog()}
   <div class="service-drawer-layer" data-service-drawer-layer hidden><button class="service-drawer-scrim" type="button" data-close-drawer aria-label="Close service details"></button><aside class="service-drawer" role="dialog" aria-modal="true" aria-labelledby="service-drawer-title"><button class="service-drawer__close" type="button" data-close-drawer aria-label="Close service details">×</button><div data-service-drawer-content></div></aside></div>
   </div>`
 }
@@ -81,6 +86,7 @@ export function initOutsourcing() {
   const { signal } = controller
   const root = document.querySelector('.outsourcing-page')
   if (!root) return
+  bindUpworkDialog(root, signal)
   root.dataset.outsourcingReady = 'true'
   const layer = root.querySelector('[data-service-drawer-layer]')
   const drawer = root.querySelector('.service-drawer')
