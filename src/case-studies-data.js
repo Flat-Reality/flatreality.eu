@@ -2,7 +2,7 @@
 // Metrics are historical, self-reported case-study figures, not live Steam statistics.
 export const caseStudyProjects = [
   {
-    slug: 'the-nick', title: 'The Nick: Chapter 1', discipline: 'Game design · Narrative · Unity development',
+    slug: 'the-nick', title: 'The Nick (Legacy)', discipline: 'Game design · Narrative · Unity development',
     headline: 'Tension without a weapon.',
     description: 'Building a meta-horror experience through environmental interaction, player vulnerability and an interface that knows when to disappear.',
     client: 'Flat Reality Studio', relationship: 'Internal studio production', team: '6 specialists', engine: 'Unity 6', period: 'January 2023 — March 2025', status: 'Chapter 1 demo released', platform: 'Steam · itch.io', genre: 'RPG / Meta horror',

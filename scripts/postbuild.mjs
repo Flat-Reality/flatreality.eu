@@ -344,7 +344,7 @@ const articlesMarkdown = articles.map(article => [
 const llmsFull = [llms.trimEnd(),
   '## Studio and games',
   'Flat Reality is an independent European game studio founded in 2019 and based in Madrid, Spain.',
-  '- [The Nick: Chapter 1](https://thenick.flatreality.eu/): A meta-horror experience.\n- [RAIN HEART](https://rainheart.flatreality.eu/): A psychological horror game about identity.',
+  '- [The Nick (Legacy)](https://thenick.flatreality.eu/): A meta-horror experience.\n- [RAIN HEART](https://rainheart.flatreality.eu/): A psychological horror game about identity.',
   '## Game development services',
   servicesMarkdown,
   ...(articlesMarkdown ? ['## Latest FR Channel articles', articlesMarkdown] : [])

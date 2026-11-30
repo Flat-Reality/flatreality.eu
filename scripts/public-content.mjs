@@ -5,8 +5,8 @@ import { fixedPriceCatalog } from '../src/partners-fixed-price.js'
 export function publicContent(escape, news) {
   const games = `
     <article>
-      <h3>The Nick: Chapter 1</h3>
-      <img src="/assets/images/TheNickCover.jpeg" alt="The Nick: Chapter 1 cover artwork">
+      <h3>The Nick (Legacy)</h3>
+      <img src="/assets/images/TheNickCover.jpeg" alt="The Nick (Legacy) cover artwork">
       <p>A meta-horror experience from Flat Reality.</p>
       <a href="https://thenick.flatreality.eu/">Visit The Nick</a>
     </article>

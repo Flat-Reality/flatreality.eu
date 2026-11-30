@@ -83,7 +83,7 @@ export const additionalServices = [
 export const allServices = [...services, ...additionalServices]
 
 const legacyCaseStudies = [
-  { title: 'The Nick: Chapter 1', image: '/assets/images/TheNickCover.jpeg', url: 'https://app.notion.com/p/THE-NICK-CHAPTER-1-Case-34e81de178f380d28283c87b33664388' },
+  { title: 'The Nick (Legacy)', image: '/assets/images/TheNickCover.jpeg', url: 'https://app.notion.com/p/THE-NICK-CHAPTER-1-Case-34e81de178f380d28283c87b33664388' },
   { title: 'RAIN HEART', image: '/assets/images/RAINHEARTCover.jpg', url: 'https://app.notion.com/p/RAIN-HEART-Case-35181de178f380e5880bfd012e3eadaf?source=copy_link' },
   { title: 'DARK TIMES', image: '/assets/images/ChannelInterference.gif', url: 'https://app.notion.com/p/DARK-TIMES-Case-35181de178f38054a9e1e06f3e8f2edc?source=copy_link' },
   { title: 'GONE BY DAWN', image: '/assets/images/ChannelInterference.gif', url: 'https://app.notion.com/p/GONE-BY-DOWN-Case-35181de178f380f5a235ddab17df86e8?source=copy_link' },
