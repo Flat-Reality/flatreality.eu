@@ -1,0 +1,206 @@
+const translations = `
+Language|Idioma
+All games|Todos los juegos
+Independent Partner|Colaborador independiente
+Open navigation|Abrir navegación
+Mobile navigation|Navegación móvil
+Your privacy, your call|Tu privacidad, tu decisión
+Always active|Siempre activas
+Essential|Esenciales
+Anonymous measurement|Medición anónima
+Remember choices|Recordar preferencias
+Campaign measurement|Medición de campañas
+Essential storage keeps the site working. Optional categories stay off unless you choose them.|El almacenamiento esencial permite que el sitio funcione. Las categorías opcionales se mantienen desactivadas hasta que las elijas.
+No services selected yet.|Aún no se han seleccionado servicios.
+Choose at least one service to continue.|Selecciona al menos un servicio para continuar.
+Choose one answer in each group to continue.|Selecciona una respuesta en cada grupo para continuar.
+Selected Services|Servicios seleccionados
+Collaboration Model|Modalidad de colaboración
+Current Stage|Fase actual
+Budget|Presupuesto
+Timeline|Plazo
+Edit selections|Editar selección
+Not selected|Sin seleccionar
+Concept / Idea|Concepto o idea
+Prototype|Prototipo
+In Production|En producción
+Released / Live|Publicado
+As Soon As Possible|Lo antes posible
+Within a Month|En un mes
+1–3 Months|De 1 a 3 meses
+Under €500|Menos de 500 €
+€500–€2,000|500–2.000 €
+€2,000–€10,000|2.000–10.000 €
+€10,000+|Más de 10.000 €
+Starter|Inicial
+Standard|Estándar
+Advanced|Avanzado
+Consultation & report|Consulta e informe
+Flat Reality - Games Should Say Something|Flat Reality - Los juegos deberían decir algo
+Games - Flat Reality|Juegos - Flat Reality
+Privacy Policy - Flat Reality|Política de privacidad - Flat Reality
+Game Development Outsourcing & Production Services — Flat Reality Partners|Servicios de desarrollo y producción de videojuegos — Flat Reality Partners
+Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.|Flat Reality es un estudio europeo independiente que crea videojuegos expresivos para dejar una huella duradera.
+Flat Reality Partners is the B2B division of Flat Reality. We help game studios and creative teams with game development, Unity tools and production support through defined deliverables, production modules and ongoing collaboration.|Flat Reality Partners es la división B2B de Flat Reality. Ayudamos a estudios y equipos creativos con desarrollo de videojuegos, herramientas de Unity y apoyo a la producción mediante entregables, módulos de producción y colaboración continua.
+Flat Reality Partners offers flexible game development and production support for defined deliverables, production modules and ongoing collaboration.|Flat Reality Partners ofrece desarrollo de videojuegos y apoyo a la producción para entregables definidos, módulos de producción y colaboraciones continuas.
+Studio|Estudio
+Games|Juegos
+Careers|Empleo
+Get Help|Ayuda
+Our socials|Redes sociales
+Location|Ubicación
+Contact|Contacto
+Privacy|Privacidad
+Sitemap|Mapa del sitio
+Health Warning|Advertencia de salud
+Privacy Policy|Política de privacidad
+Cookie settings|Configuración de cookies
+Cookies|Cookies
+Accept all|Aceptar todo
+Save choices|Guardar preferencias
+Essential only|Solo esenciales
+Preferences|Preferencias
+Analytics|Analítica
+Marketing|Marketing
+Add to Wishlist|Añadir a la lista de deseados
+Jump to website|Visitar la web
+Made by|Hecho por
+us|nosotros
+Coming In 2027|Disponible en 2027
+Games Should Say|Los juegos deberían decir
+Something|algo
+Games Should Say Something|Los juegos deberían decir algo
+Games by Flat Reality|Juegos de Flat Reality
+Independent Expressive|Juegos independientes y
+Independent Expressive Games|Juegos independientes y expresivos
+What Sets Us|Lo que nos
+Apart|distingue
+To Tell Something|Contar algo
+Be genuinely expressive|Expresarnos con autenticidad
+People Come First|Las personas son lo primero
+Build With Integrity|Crear con integridad
+Madrid, Spain|Madrid, España
+Location • Headquarters|Ubicación · Sede
+Explore more|Ver más
+Latest News|Últimas noticias
+Coming soon|Próximamente
+Come back soon|Vuelve pronto
+Receiving transmission…|Recibiendo la transmisión…
+Outsourcing|Servicios externos
+Technologies|Tecnologías
+Network|Red de colaboradores
+Create More.|Crea más.
+Manage Less.|Gestiona menos.
+Create More. Manage Less.|Crea más. Gestiona menos.
+Contact us|Contáctanos
+Designed for creative work|Diseñado para el trabajo creativo
+Browse our services|Ver nuestros servicios
+Contact us directly|Contacta directamente
+Browse our Careers|Ver ofertas de empleo
+Browse open roles|Ver puestos disponibles
+Apply to be an Independent Partner|Solicitar ser colaborador independiente
+Become an Independent Partner|Conviértete en colaborador independiente
+Ways to Collaborate|Formas de colaborar
+A Defined Deliverable|Un entregable definido
+A Production Module|Un módulo de producción
+Start a Project|Iniciar un proyecto
+Start with a Deliverable|Empezar con un entregable
+Build more.|Crea más.
+Without building a bigger team.|Sin ampliar tu equipo.
+Game Development Outsourcing|Servicios externos de desarrollo de videojuegos
+Our Capabilities|Nuestras especialidades
+Selected Work|Proyectos destacados
+Powered by Technology|Impulsado por la tecnología
+Built with the tools we create.|Desarrollado con nuestras propias herramientas.
+How We Work|Cómo trabajamos
+Add to Inquiry|Añadir a la solicitud
+Continue to Inquiry|Continuar con la solicitud
+Fixed-price services|Servicios de precio fijo
+Browse fixed-price services|Ver servicios de precio fijo
+Popular|Popular
+View service|Ver servicio
+Game Design Consultation|Consultoría de diseño de videojuegos
+Game Concept Document|Documento de concepto de videojuego
+Game Design Document|Documento de diseño de videojuego
+You’re heading to Upwork|Ahora te dirigiremos a Upwork
+You can learn more about this service on Upwork. There’s no obligation to make a decision right now.|Podrás conocer mejor este servicio en Upwork. No tienes que tomar ninguna decisión ahora.
+Continue to Upwork|Ir a Upwork
+Contact us by email|Contactar por correo electrónico
+One-time Project|Proyecto puntual
+Production Module|Módulo de producción
+Ongoing Support|Colaboración continua
+Not Sure Yet|Aún no lo sé
+Close|Cerrar
+Continue|Continuar
+Back|Atrás
+Start Over|Empezar de nuevo
+Welcome back!|¡Te damos la bienvenida de nuevo!
+Continue Your Inquiry|Continuar con tu solicitud
+Need a defined deliverable?|¿Necesitas un entregable definido?
+Explore fixed-price game design services with upfront pricing.|Descubre servicios de diseño de videojuegos con precios definidos de antemano.
+What do you need help with?|¿En qué necesitas ayuda?
+Select all that apply.|Selecciona todas las opciones que correspondan.
+How would you like to collaborate?|¿Cómo te gustaría colaborar?
+Tell us about your project.|Cuéntanos sobre tu proyecto.
+What stage is your project at?|¿En qué fase está tu proyecto?
+What's your approximate budget?|¿Cuál es tu presupuesto aproximado?
+When would you like to get started?|¿Cuándo te gustaría empezar?
+Almost there.|Ya casi está.
+Project Description|Descripción del proyecto
+Your Name|Tu nombre
+Studio / Organization|Estudio u organización
+Email Address|Correo electrónico
+Optional Project Link|Enlace al proyecto (opcional)
+Optional|Opcional
+Inquiry Summary|Resumen de la solicitud
+Send Inquiry|Enviar solicitud
+Inquiry sent.|Solicitud enviada.
+Case Study|Caso de estudio
+Case Studies|Casos de estudio
+Health & Content Warning|Advertencia de salud y contenido
+Game Design & Narrative|Diseño y narrativa de videojuegos
+Unity Development & Prototyping|Desarrollo y prototipado en Unity
+2D Art & UI|Arte 2D e interfaces
+Audio & Sound|Audio y sonido
+Production Management|Gestión de producción
+Inclusive Design & Accessibility|Diseño inclusivo y accesibilidad
+Implementation Support|Soporte de implementación
+Something Else|Otro servicio
+A psychological horror game about identity.|Un videojuego de terror psicológico sobre la identidad.
+Teaser announcement for a new psychological horror about identity|Avance de un nuevo juego de terror psicológico sobre la identidad
+Meta Horror is awaiting an update...|Meta Horror está a la espera de una actualización...
+Founded in 2019, Flat Reality is an european game studio creating expressive games that leave a lasting impression.|Flat Reality es un estudio europeo de videojuegos fundado en 2019. Creamos juegos expresivos que dejan una huella duradera.
+Founded in 2019, Flat Reality is an independent European game studio based in Madrid, Spain. We create expressive games through gameplay, atmosphere, music and narrative.|Flat Reality es un estudio europeo independiente de videojuegos fundado en 2019 y con sede en Madrid, España. Creamos juegos expresivos a través de la jugabilidad, la atmósfera, la música y la narrativa.
+We believe games are one of the most powerful forms of storytelling. Through gameplay, atmosphere, music, and narrative, we create experiences that explore meaningful ideas and evoke genuine emotion.|Creemos que los videojuegos son una de las formas más potentes de contar historias. Usamos la jugabilidad, la atmósfera, la música y la narrativa para explorar ideas y despertar emociones.
+Every project begins with the same simple belief that games should say something.|Cada proyecto parte de la misma convicción: los juegos deberían decir algo.
+Flexible game development services, built around your project.|Servicios flexibles de desarrollo de videojuegos adaptados a tu proyecto.
+Every project is different. Choose the kind of support that works for you.|Cada proyecto es distinto. Elige el tipo de apoyo que mejor encaje contigo.
+One clear scope. One concrete result.|Un alcance claro. Un resultado concreto.
+Perfect for game design documents, reviews, art assets, technical features and other focused tasks.|Ideal para documentos de diseño, revisiones, recursos artísticos, funciones técnicas y otras tareas concretas.
+A coordinated part of your development.|Una parte coordinada de tu desarrollo.
+Explore Production Support|Ver servicios de producción
+Explore Retainer Plus|Conocer Retainer Plus
+More than a one-off project.|Más que un proyecto puntual.
+Choose a defined deliverable with upfront pricing. Compare packages and order through Upwork when you’re ready.|Elige un entregable con un precio claro desde el principio. Compara paquetes y contrata en Upwork cuando quieras.
+Get expert feedback on your game, prototype or GDD in a 30–60 minute consultation, plus a PDF report with prioritized improvements.|Recibe asesoramiento experto sobre tu juego, prototipo o GDD en una consulta de 30 a 60 minutos y un informe PDF con mejoras priorizadas.
+Turn an early idea into a clear game concept your team can evaluate, discuss and plan around.|Convierte una idea inicial en un concepto claro que tu equipo pueda evaluar, debatir y planificar.
+Give your team a production-ready PDF that defines the gameplay loop, mechanics, systems and progression.|Entrega a tu equipo un PDF listo para producción que define el bucle de juego, las mecánicas, los sistemas y la progresión.
+Explore the ways we can support your next project.|Descubre cómo podemos apoyar tu próximo proyecto.
+Design meaningful gameplay systems, compelling mechanics and stories that shape the player experience.|Diseñamos sistemas de juego, mecánicas e historias que dan forma a la experiencia del jugador.
+From experimental prototypes to production-ready gameplay systems, we help bring interactive ideas to life.|Damos vida a ideas interactivas, desde prototipos experimentales hasta sistemas listos para producción.
+Create distinctive visual assets and interfaces that support your game's creative direction.|Creamos recursos visuales e interfaces que refuerzan la dirección creativa de tu juego.
+Build atmosphere, identity and responsive audio experiences for your game.|Damos a tu juego identidad y atmósfera con experiencias sonoras interactivas.
+Keep your development organized with structured planning, coordination and transparent workflows.|Organizamos el desarrollo con planificación, coordinación y procesos transparentes.
+Create more thoughtful and inclusive player experiences through accessible design, meaningful representation and considerate storytelling.|Creamos experiencias más inclusivas mediante el diseño accesible, la representación y una narrativa cuidadosa.
+`.trim()
+const es = new Map(translations.split('\n').map(line => line.split('|')))
+export function translate(text) {
+  const key = text.trim().replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&nbsp;', ' ')
+  const local = es.get(key) || es.get(key.replaceAll(' | ', ' — ')) || key.replace(/^From (\$\d+)$/, 'Desde $1').replace(/^(\d+) days$/, '$1 días')
+  return local === key ? text : text.replace(text.trim(), () => local)
+}
+export function basePath(path) { return path.replace(/^\/es(?=\/|$)/i, '') || '/' }
+export function localPath(path, language) {
+  const base = basePath(path)
+  return language === 'es' && !/^\/admin(?:\/|$)/.test(base) ? '/es' + base : base
+}

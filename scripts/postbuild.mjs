@@ -1,3 +1,4 @@
+import { localPath, translate } from '../src/locale.js'
 import { channelByline } from '../src/channel-authors.js'
 import { services } from '../src/partners-outsourcing-data.js'
 import { publicContent } from './public-content.mjs'
@@ -192,7 +193,7 @@ function renderRoute(route) {
   const body = route.body || `<main><p>Flat Reality Partners</p><h1>${escapeHtml(route.title.replace(' - Flat Reality Partners', ''))}</h1><p>${escapeHtml(route.description)}</p><p>This page is being prepared.</p><a href="/partners/">Return to Flat Reality Partners</a></main>`
   const image = absoluteUrl(route.image) || defaultImage
   const schemas = [route.schema, breadcrumbSchema(route.path, route.title)].filter(Boolean)
-  let html = template
+  let html = template.replace('<html lang="en">', '<html lang="' + (route.language || 'en') + '">')
     .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="${/^partners(?:\/|$)/.test(route.path) ? 'image/jpeg' : 'image/png'}" href="/assets/logos/${/^partners(?:\/|$)/.test(route.path) ? 'PartnersLogo.jpg' : 'StudioLogo.png'}" />`)
     .replace(/<link rel="apple-touch-icon"[^>]*>/, `<link rel="apple-touch-icon" href="/assets/logos/${/^partners(?:\/|$)/.test(route.path) ? 'PartnersLogo.jpg' : 'StudioLogo.png'}" />`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(route.title)}</title>`)
@@ -212,6 +213,11 @@ function renderRoute(route) {
     .replace('<div id="app"></div>', `<div id="app"><div class="seo-prerender">${body}</div></div>`)
     .replace('</head>', `${schemas.map(jsonLd).join('')}<style>.seo-prerender{min-height:100vh;padding:120px max(24px,8vw);background:#090909;color:#fff;font-family:Arial,sans-serif}.seo-prerender main{max-width:960px}.seo-prerender section{opacity:1;transform:none}.seo-prerender h1{font-size:clamp(40px,7vw,96px);line-height:1}.seo-prerender h2{font-size:clamp(28px,4vw,48px)}.seo-prerender p,.seo-prerender li{max-width:720px;font-size:18px;line-height:1.6}.seo-prerender nav{display:flex;gap:16px 24px;flex-wrap:wrap}.seo-prerender a{color:inherit}.seo-prerender img{max-width:100%;height:auto}.seo-prerender figure{margin:32px 0}.seo-prerender figcaption{margin-top:8px;color:#bbb}</style></head>`)
 
+  if (route.alternates) {
+    const links = Object.entries(route.alternates).map(([lang, url]) =>
+      '<link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(url) + '" />').join('')
+    html = html.replace('</head>', links + '</head>')
+  }
   if (route.article) {
     html = html.replace('</head>', `<meta property="article:published_time" content="${escapeHtml(publishedDate(route.article))}" /><meta property="article:modified_time" content="${escapeHtml(modifiedDate(route.article))}" /><meta property="article:section" content="${escapeHtml(categoryName(route.article))}" /><meta property="article:author" content="Flat Reality" /></head>`)
   }
@@ -224,6 +230,29 @@ routes.push({path:'partners/case-studies',title:'Case Study | Flat Reality Partn
 routes.push({path:'partners/portfolio',title:'Case Study | Flat Reality Partners',description:'Explore the Flat Reality Partners portfolio.',canonical:`${origin}/partners/case-studies/`,robots:'noindex, follow',indexable:false,image:defaultImage,body:portfolioBody()})
 
 routes.push({path:independentPartnerPath.replace(/^\/|\/$/g,''),...independentPartnerSeo,indexable:true,body:independentPartnerBody(),images:[independentPartnerSeo.image]})
+
+const spanishRoutes = routes.filter(route => route.path !== 'admin').map(route => {
+  const english = route.canonical || origin + '/' + (route.path ? route.path + '/' : '')
+  const spanish = origin + localPath(new URL(english).pathname, 'es')
+  const localizedBody = route.article ? route.body : route.body?.replace(/>([^<]+)</g, (_, value) => '>' + translate(value) + '<')
+  const body = localizedBody?.replace(/href="(\/(?!\/)[^"]*)"/g, (_, href) => {
+    const url = new URL(href, origin)
+    return 'href="' + localPath(url.pathname, 'es') + url.search + url.hash + '"'
+  })
+  if (!route.article && route.indexable) route.alternates = { en: english, es: spanish, 'x-default': english }
+  return {
+    ...route,
+    path: route.path ? 'es/' + route.path : 'es',
+    language: 'es',
+    canonical: route.article ? english : spanish,
+    indexable: route.indexable && !route.article,
+    robots: route.article ? 'index, follow, max-image-preview:large' : route.robots,
+    title: route.article ? route.title : translate(route.title),
+    description: route.article ? route.description : translate(route.description),
+    body
+  }
+})
+routes.push(...spanishRoutes)
 
 for (const route of routes) {
   if (!route.path) {

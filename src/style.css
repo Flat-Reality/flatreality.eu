@@ -480,3 +480,24 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
 }
 .seo-prerender .fixed-price { padding: 0; background: none; }
 .seo-prerender .fixed-price__card a { color: #111; }
+
+.footer-language {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+.footer-language select {
+  padding: .35rem .6rem;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  background: #161616;
+  color: #fff;
+  font: inherit;
+}
+@media (max-width: 800px) {
+  .mobile-nav { overflow-y: auto; gap: 12px; }
+  .mobile-nav details { border-bottom: 1px solid #8886; padding-block: 12px; }
+  .mobile-nav summary { cursor: pointer; }
+  .mobile-nav details a { display: block; font-size: 18px; margin: 12px 0 0 20px; }
+}

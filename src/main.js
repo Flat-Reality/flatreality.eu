@@ -1,3 +1,5 @@
+import { basePath, localPath, translate } from './locale.js'
+import { changeLanguage, chooseInitialLanguage, currentLanguage, localize } from './locale-browser.js'
 import { andyScarlett } from './channel-authors.js'
 import { healthcareBody, healthcareSeo } from './rainheart-healthcare.js'
 import './style.css'
@@ -48,7 +50,7 @@ function brandTransition(fromPartners, navigate) {
 
 function header(partners = false) {
   const gamesActive = !partners && (
-    location.pathname.toLowerCase().startsWith('/games') ||
+    basePath(location.pathname).toLowerCase().startsWith('/games') ||
     host === 'thenick.flatreality.eu' ||
     host === 'rainheart.flatreality.eu'
   )
@@ -59,12 +61,17 @@ function header(partners = false) {
     <div class="mega" data-mega="games"><small>Games</small><a href="https://thenick.flatreality.eu" target="_blank">The Nick ${ext}</a><a href="https://store.steampowered.com/app/4397540/RAIN_HEART/" target="_blank">RAIN HEART ${ext}</a></div>
     <div class="mega" data-mega="partners"><small>FR Partners</small><a href="${partnersHref('/outsourcing')}" data-route>Outsourcing</a><a href="${partnersHref('/tech')}" data-route>Technologies</a><a href="${partnersHref('/#network')}" data-route>Network</a></div>
     <div class="mega" data-mega="careers"><small>Careers</small><a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer">Browse open roles ${ext}</a><a href="${partnersHref('/network/independent-partner')}" data-route>Prefer independent collaboration? Explore our Partner Network ${ext}</a></div>
-    <div class="mobile-nav"><a href="${studioHref('/')}" data-route>Studio</a><a href="${studioHref('/channel/')}" data-route>FR Channel</a><a href="https://thenick.flatreality.eu">The Nick</a><a href="https://rainheart.flatreality.eu">RAIN HEART</a><a href="${partnersHref('/')}" data-route>FR Partners</a><a href="https://www.linkedin.com/company/flatreality/jobs/">Careers</a><a href="${partnersHref('/network/independent-partner')}" data-route>Independent Partner</a></div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <details><summary>Studio</summary><a href="${studioHref('/')}" data-route>Studio</a><a href="/channel/" data-route>FR Channel</a></details>
+      <details><summary>Games</summary><a href="/games/" data-route>All games</a><a href="https://thenick.flatreality.eu">The Nick</a><a href="https://rainheart.flatreality.eu">RAIN HEART</a></details>
+      <details><summary>FR Partners</summary><a href="/partners/" data-route>FR Partners</a><a href="/partners/outsourcing/" data-route>Outsourcing</a><a href="/partners/tech/" data-route>Technologies</a><a href="/partners/#network" data-route>Network</a></details>
+      <details><summary>Careers</summary><a href="https://www.linkedin.com/company/flatreality/jobs/">Browse open roles</a><a href="/partners/network/independent-partner/" data-route>Independent Partner</a></details>
+    </nav>
   </header>`
 }
 
 function footer() {
-  return `<footer class="footer" data-footer><div class="footer-brand"><img src="${A}/logos/LightTransparentLogo.png" alt=""><b>Flat Reality</b></div><div class="footer-cols"><div><h3>Sitemap</h3><a href="${studioHref('/')}" data-route>Studio</a><a href="${studioHref('/games/')}" data-route>Games</a><a href="${studioHref('/channel/')}" data-route>FR Channel</a><a href="${partnersHref('/')}" data-route>FR Partners</a></div><div><h3>Get Help</h3><a href="mailto:contact@flatreality.eu">Contact</a><a href="${studioHref('/privacy/')}" data-route>Privacy</a><a href="/rainheart/healthcare/" data-route>RAIN HEART Health Warning</a></div><div><h3>Our socials</h3><a href="https://www.linkedin.com/company/flatreality/" target="_blank">LinkedIn</a><a href="https://instagram.com/flat.reality" target="_blank">Instagram</a><a href="https://bsky.app/profile/flatreality.bsky.social" target="_blank">Bluesky</a><a href="https://www.tiktok.com/@flat.reality" target="_blank">TikTok</a><a href="https://discord.flatreality.eu" target="_blank">Discord</a><a href="https://www.youtube.com/channel/UCLTCUyuodEMx6v9jFJLUylg" target="_blank">YouTube</a><a href="https://www.threads.com/@flat.reality" target="_blank">Threads</a></div><div class="footer-place"><h3>Location</h3><a href="https://maps.google.com/?q=Madrid%2C+Spain">Madrid ${ext}</a></div></div><p class="copyright">© FLAT REALITY ENTERTAINMENT GROUP 2019 - 2026. All trademarks are the property of their respective owners.</p></footer>`
+  return `<footer class="footer" data-footer><div class="footer-brand"><img src="${A}/logos/LightTransparentLogo.png" alt=""><b>Flat Reality</b></div><div class="footer-cols"><div><h3>Sitemap</h3><a href="${studioHref('/')}" data-route>Studio</a><a href="${studioHref('/games/')}" data-route>Games</a><a href="${studioHref('/channel/')}" data-route>FR Channel</a><a href="${partnersHref('/')}" data-route>FR Partners</a></div><div><h3>Get Help</h3><a href="mailto:contact@flatreality.eu">Contact</a><a href="${studioHref('/privacy/')}" data-route>Privacy</a><a href="/rainheart/healthcare/" data-route>Health Warning</a></div><div><h3>Our socials</h3><a href="https://www.linkedin.com/company/flatreality/" target="_blank">LinkedIn</a><a href="https://instagram.com/flat.reality" target="_blank">Instagram</a><a href="https://bsky.app/profile/flatreality.bsky.social" target="_blank">Bluesky</a><a href="https://www.tiktok.com/@flat.reality" target="_blank">TikTok</a><a href="https://discord.flatreality.eu" target="_blank">Discord</a><a href="https://www.youtube.com/channel/UCLTCUyuodEMx6v9jFJLUylg" target="_blank">YouTube</a><a href="https://www.threads.com/@flat.reality" target="_blank">Threads</a></div><div class="footer-place"><h3>Location</h3><a href="https://maps.google.com/?q=Madrid%2C+Spain">Madrid ${ext}</a></div></div><label class="footer-language"><span>Language</span><select data-site-language aria-label="Language"><option value="en"${currentLanguage() === "en" ? " selected" : ""}>English</option><option value="es"${currentLanguage() === "es" ? " selected" : ""}>Español</option></select></label><p class="copyright">© FLAT REALITY ENTERTAINMENT GROUP 2019 - 2026. All trademarks are the property of their respective owners.</p></footer>`
 }
 
 function channel(partners = false) {
@@ -183,8 +190,14 @@ function adminPage() {
 }
 
 function applySeo({title,description,canonical,robots='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',image,imageAlt='Flat Reality',type='website',structuredData=[]}) {
+  if (currentLanguage() === 'es') {
+    const url = new URL(canonical)
+    if (url.hostname === 'flatreality.eu' && !basePath(location.pathname).startsWith('/channel/')) canonical = url.origin + localPath(url.pathname, 'es')
+    if (!basePath(location.pathname).startsWith('/channel/')) title = translate(title)
+    description = translate(description)
+  }
   document.title = title
-  const partnersIcon = /^\/partners(?:\/|$)/i.test(location.pathname)
+  const partnersIcon = /^\/partners(?:\/|$)/i.test(basePath(location.pathname))
   const iconHref = partnersIcon ? '/assets/logos/PartnersLogo.jpg' : '/assets/logos/StudioLogo.png'
   document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(node => { node.href = iconHref; if (node.rel === 'icon') node.type = partnersIcon ? 'image/jpeg' : 'image/png' })
   const socialImage = image || 'https://flatreality.eu/assets/images/FlatRealityCover.png'
@@ -211,7 +224,7 @@ function applySeo({title,description,canonical,robots='index, follow, max-snippe
 function cookies(force = false) {
   if (!force && localStorage.getItem('fr-cookie-consent')) return
   document.querySelector('.cookie-layer')?.remove()
-  const el = document.createElement('div'); el.className = 'cookie-layer'; el.innerHTML = `<div class="cookie"><button class="cookie-x">×</button><small>Your privacy, your call</small><h2>Cookies</h2><p>Essential storage keeps the site working. Optional categories stay off unless you choose them.</p><label><span><b>Essential</b><small>Always active</small></span><input type="checkbox" checked disabled></label><label><span><b>Preferences</b><small>Remember choices</small></span><input name="preferences" type="checkbox"></label><label><span><b>Analytics</b><small>Anonymous measurement</small></span><input name="analytics" type="checkbox"></label><label><span><b>Marketing</b><small>Campaign measurement</small></span><input name="marketing" type="checkbox"></label><div><button class="outline accept">Accept all</button><button class="outline save">Save choices</button><button class="essential">Essential only</button></div><a href="/privacy" data-route>Privacy policy ${ext}</a></div>`; document.body.append(el)
+  const el = document.createElement('div'); el.className = 'cookie-layer'; el.innerHTML = `<div class="cookie"><button class="cookie-x">×</button><small>Your privacy, your call</small><h2>Cookies</h2><p>Essential storage keeps the site working. Optional categories stay off unless you choose them.</p><label><span><b>Essential</b><small>Always active</small></span><input type="checkbox" checked disabled></label><label><span><b>Preferences</b><small>Remember choices</small></span><input name="preferences" type="checkbox"></label><label><span><b>Analytics</b><small>Anonymous measurement</small></span><input name="analytics" type="checkbox"></label><label><span><b>Marketing</b><small>Campaign measurement</small></span><input name="marketing" type="checkbox"></label><div><button class="outline accept">Accept all</button><button class="outline save">Save choices</button><button class="essential">Essential only</button></div><a href="${localPath('/privacy/', currentLanguage())}" data-route>Privacy Policy ${ext}</a></div>`; document.body.append(el)
   const save = all => {
     const previous = JSON.parse(localStorage.getItem('fr-cookie-consent') || 'null')
     const consent = {essential:true,preferences:all||el.querySelector('[name=preferences]').checked,analytics:all||el.querySelector('[name=analytics]').checked,marketing:all||el.querySelector('[name=marketing]').checked}
@@ -236,6 +249,9 @@ function cookies(force = false) {
 }
 
 function bind() {
+  localize(document.querySelector("#app"))
+  const languageSelect = document.querySelector("[data-site-language]")
+  if (languageSelect) languageSelect.onchange = () => changeLanguage(languageSelect.value)
   pageEvents?.abort();pageEvents=new AbortController();clearInterval(heroTimer)
   const signal=pageEvents.signal
   const hd=document.querySelector('[data-header]');const surface=document.querySelector('.page-surface');const ft=document.querySelector('[data-footer]');let prev=scrollY
@@ -254,13 +270,13 @@ function bind() {
   burger.onclick=()=>setMenu(!hd.classList.contains('menu-open'))
   hd.querySelectorAll('.mobile-nav a').forEach(link=>link.addEventListener('click',()=>setMenu(false),{signal}))
   addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)},{signal})
-  document.querySelectorAll('[data-route]').forEach(a=>a.onclick=e=>{const u=new URL(a.href);if(u.origin!==location.origin)return;e.preventDefault();const currentPartner=location.pathname.toLowerCase().startsWith('/partners');const targetPartner=u.pathname.toLowerCase().startsWith('/partners');const navigate=()=>{history.pushState({},'',u.pathname+u.hash);render();if(!u.hash)scrollTo(0,0)};if(currentPartner!==targetPartner&&!matchMedia('(max-width:800px)').matches){closeMega();brandTransition(targetPartner,navigate)}else{document.body.classList.add('leaving');setTimeout(navigate,260)}})
+  document.querySelectorAll('[data-route]').forEach(a=>a.onclick=e=>{const u=new URL(a.href);if(u.origin!==location.origin)return;e.preventDefault();const currentPartner=basePath(location.pathname).toLowerCase().startsWith('/partners');const targetPartner=basePath(u.pathname).toLowerCase().startsWith('/partners');const navigate=()=>{history.pushState({},'',u.pathname+u.hash);render();if(!u.hash)scrollTo(0,0)};if(currentPartner!==targetPartner&&!matchMedia('(max-width:800px)').matches){closeMega();brandTransition(targetPartner,navigate)}else{document.body.classList.add('leaving');setTimeout(navigate,260)}})
   document.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>cookies(true))
   const slides=[...document.querySelectorAll('.hero-slide')];if(slides.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;heroTimer=setInterval(()=>{slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active')},6500)}
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});document.querySelectorAll('section,.values article').forEach(x=>io.observe(x))
 }
 
-function render(){document.body.classList.remove('leaving');const p=location.pathname.toLowerCase().replace(/\/$/,'')||'/';const partnerRoute=p.startsWith('/partners')?(p.slice(9)||'/'):null;let page,seo,afterRender
+function render(){document.body.classList.remove('leaving');const p=basePath(location.pathname).toLowerCase().replace(/\/$/,'')||'/';const partnerRoute=p.startsWith('/partners')?(p.slice(9)||'/'):null;let page,seo,afterRender
   if(p==='/admin'){page=adminPage();seo={title:'FR Channel Administration',description:'Private Flat Reality publishing workspace.',canonical:'https://flatreality.eu/admin/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-admin';afterRender=()=>import('./admin.js').then(({initAdmin})=>initAdmin())}
   else if(p==='/channel'){page=channelPage();seo={title:'Flat Reality Channel | News from Flat Reality',description:'The latest news, stories and transmissions from Flat Reality Studio, RAIN HEART, The Nick and FR Partners.',canonical:'https://flatreality.eu/channel/'};document.body.className='theme-studio';afterRender=hydrateChannelIndex}
   else if(p.startsWith('/channel/')){const slug=p.slice(9);page=articlePage();seo={title:'Receiving transmission | FR Channel',description:'News and stories from Flat Reality.',canonical:`https://flatreality.eu/channel/${slug}/`,robots:'noindex, follow'};document.body.className='theme-studio';afterRender=()=>hydrateArticle(slug,applySeo)}
@@ -277,7 +293,7 @@ function render(){document.body.classList.remove('leaving');const p=location.pat
   else if(p.startsWith('/privacy')){page=privacy();seo={title:'Privacy Policy - Flat Reality',description:'Privacy, cookies and data rights at Flat Reality.',canonical:'https://flatreality.eu/privacy/'};document.body.className='theme-privacy'}
   else{page=studio();seo={title:'Flat Reality - Games Should Say Something',description:'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.',canonical:'https://flatreality.eu/'};document.body.className='theme-studio';afterRender=()=>hydrateHomeChannel(false)}
   if (partnerRoute === '/portfolio' || partnerRoute === '/case-studies') {
-    if (partnerRoute === '/portfolio') history.replaceState({}, '', `/partners/case-studies/${location.search}${location.hash}`)
+    if (partnerRoute === '/portfolio') history.replaceState({}, '', localPath('/partners/case-studies/', currentLanguage()) + location.search + location.hash)
     page=portfolioPage({header,footer}); seo={title:'Case Study | Flat Reality Partners',description:'Explore Flat Reality Partners case studies: game design, Unity development, production and key art for client projects and studio productions.',canonical:'https://flatreality.eu/partners/case-studies/',robots:'index, follow, max-image-preview:large',image:'https://flatreality.eu/assets/images/FlatRealityCover.png'}; document.body.className='theme-partners'; afterRender=undefined
   }
   if (partnerRoute?.startsWith('/case-studies/')) {
@@ -285,7 +301,7 @@ function render(){document.body.classList.remove('leaving');const p=location.pat
     if (project) { page=caseStudyPage(project,{header,footer}); seo={title:`${project.title} — Case Study | Flat Reality Partners`,description:project.description,canonical:`https://flatreality.eu/partners/case-studies/${project.slug}/`,robots:'noindex, follow',image:`https://flatreality.eu${caseStudyCover(project) || '/assets/images/FlatRealityCover.png'}`}; document.body.className='theme-partners'; afterRender=initCaseStudy }
   }
   const inquiryRoute=partnerRoute==='/outsourcing/new-inquiry'||partnerRoute==='/outsourcing/retainer-plus/new-inquiry'
-  document.querySelector('#app').innerHTML=page;applySeo(seo);if(p!=='/admin'&&!inquiryRoute)bind();const hydration=afterRender?.();if(p!=='/admin'&&!inquiryRoute&&hydration?.then)hydration.then(()=>bind()).catch(()=>{})
+  document.documentElement.lang = currentLanguage();document.querySelector('#app').innerHTML=page;localize(document.querySelector('#app'));applySeo(seo);if(p!=='/admin'&&!inquiryRoute)bind();const hydration=afterRender?.();if(p!=='/admin'&&!inquiryRoute&&hydration?.then)hydration.then(()=>bind()).catch(()=>{})
   let revealed=false
   const reveal=()=>{if(revealed)return;revealed=true;document.body.classList.add('ready');if(location.hash)document.querySelector(location.hash)?.scrollIntoView();else scrollTo(0,0)}
   if(matchMedia('(max-width:800px)').matches){
@@ -294,4 +310,10 @@ function render(){document.body.classList.remove('leaving');const p=location.pat
     Promise.race([Promise.all([document.fonts?.ready||Promise.resolve(),mediaReady]),new Promise(resolve=>setTimeout(resolve,1600))]).then(reveal)
   }else reveal()
 }
+chooseInitialLanguage();
+new MutationObserver(records => {
+  for (const { addedNodes } of records) for (const node of addedNodes) {
+    if (node.nodeType === Node.ELEMENT_NODE) localize(node)
+  }
+}).observe(document.body, { childList: true, subtree: true });
 addEventListener('popstate',render);render();if(!location.pathname.toLowerCase().startsWith('/admin')&&!location.pathname.toLowerCase().includes('/new-inquiry'))setTimeout(()=>cookies(),2500)
