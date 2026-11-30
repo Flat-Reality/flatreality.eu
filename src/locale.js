@@ -9,6 +9,7 @@ Complimentary Flat Reality Partners services on request, and discounts|Servicios
 If we publish your game, we only take a percentage of sales. There are no upfront fees and you keep your IP.|Si publicamos tu juego, solo cobramos un porcentaje de las ventas. No hay costes por adelantado y conservas tu propiedad intelectual.
 Send your pitch to|Envía tu propuesta a
 Pitch your game to Flat Reality. We consider projects individually and can offer release, marketing, XBOX porting and game design support.|Presenta tu juego a Flat Reality. Valoramos cada proyecto por separado y podemos ofrecer apoyo en lanzamiento, marketing, adaptación a XBOX y diseño de videojuegos.
+Publishing|Publicación
 Language|Idioma
 All games|Todos los juegos
 Independent Partner|Colaborador independiente
