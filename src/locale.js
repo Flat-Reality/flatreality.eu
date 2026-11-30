@@ -1,4 +1,14 @@
 const translations = `
+Flat Reality does not currently offer full-scale publishing or have a standard submission process. We can review your pitch individually if your game reflects who we are and brings our vision to life: Games Should Say Something.|Por el momento, Flat Reality no ofrece servicios integrales de publicación ni cuenta con un proceso estándar para recibir propuestas. Podemos valorar tu propuesta de forma individual si tu juego refleja quiénes somos y da vida a nuestra visión: Games Should Say Something.
+We do not currently offer a full range of publishing services or funding, but we may be able to help with:|Por ahora no ofrecemos un catálogo completo de servicios de publicación ni financiación, pero podemos ayudarte en lo siguiente:
+Marketing support and release preparation|Apoyo de marketing y preparación del lanzamiento
+Porting to XBOX|Adaptación a XBOX
+Game design and supporting documentation|Diseño de videojuegos y documentación de apoyo
+Introducing your game to creators and media outlets in our network|Presentación de tu juego a creadores de contenido y medios de nuestra red
+Complimentary Flat Reality Partners services on request, and discounts|Servicios gratuitos de Flat Reality Partners previa solicitud y descuentos
+If we publish your game, we only take a percentage of sales. There are no upfront fees and you keep your IP.|Si publicamos tu juego, solo cobramos un porcentaje de las ventas. No hay costes por adelantado y conservas tu propiedad intelectual.
+Send your pitch to|Envía tu propuesta a
+Pitch your game to Flat Reality. We consider projects individually and can offer release, marketing, XBOX porting and game design support.|Presenta tu juego a Flat Reality. Valoramos cada proyecto por separado y podemos ofrecer apoyo en lanzamiento, marketing, adaptación a XBOX y diseño de videojuegos.
 Language|Idioma
 All games|Todos los juegos
 Independent Partner|Colaborador independiente

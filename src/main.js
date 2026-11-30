@@ -2,6 +2,7 @@ import { basePath, localPath, translate } from './locale.js'
 import { changeLanguage, chooseInitialLanguage, currentLanguage, localize } from './locale-browser.js'
 import { andyScarlett } from './channel-authors.js'
 import { healthcareBody, healthcareSeo } from './rainheart-healthcare.js'
+import { publishingMain, publishingSeo } from './publishing.js'
 import './style.css'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
@@ -290,6 +291,7 @@ function render(){document.body.classList.remove('leaving');const p=basePath(loc
   else if(host==='rainheart.flatreality.eu'){page=productPlaceholder('RAIN HEART');seo={title:'RAIN HEART - Flat Reality',description:'A psychological horror about identity from Flat Reality.',canonical:'https://rainheart.flatreality.eu/',robots:'noindex, follow'};document.body.className='theme-studio'}
   else if(p==='/games'){page=gamesPage();seo={title:'Games - Flat Reality',description:'Explore expressive games by Flat Reality, including The Nick and RAIN HEART.',canonical:'https://flatreality.eu/games/'};document.body.className='theme-studio'}
   else if(p==='/rainheart/healthcare'){page=`<div class="site privacy" id="top">${header()}<main class="page-surface"><section class="legal-head"><span>RAIN HEART · Health &amp; Content Warning</span><h1>Health &amp; Content Warning</h1></section><article class="legal legal--full">${healthcareBody}</article></main>${footer()}</div>`;seo=healthcareSeo;document.body.className='theme-privacy'}
+  else if(p==='/publishing'){page=`<div class="site privacy" id="top">${header()}${publishingMain}${footer()}</div>`;seo=publishingSeo;document.body.className='theme-privacy'}
   else if(p.startsWith('/privacy')){page=privacy();seo={title:'Privacy Policy - Flat Reality',description:'Privacy, cookies and data rights at Flat Reality.',canonical:'https://flatreality.eu/privacy/'};document.body.className='theme-privacy'}
   else{page=studio();seo={title:'Flat Reality - Games Should Say Something',description:'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.',canonical:'https://flatreality.eu/'};document.body.className='theme-studio';afterRender=()=>hydrateHomeChannel(false)}
   if (partnerRoute === '/portfolio' || partnerRoute === '/case-studies') {
