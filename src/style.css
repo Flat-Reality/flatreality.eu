@@ -516,8 +516,15 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
 }
 @media (max-width: 800px) {
   .mobile-nav { overflow-y: auto; gap: 12px; }
-  .mobile-nav details { border-bottom: 1px solid #8886; padding-block: 12px; }
-  .mobile-nav summary { cursor: pointer; }
+  .mobile-nav details { flex: 0 0 auto; border-bottom: 1px solid #8886; }
+  .mobile-nav summary {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding-block: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .mobile-nav details[open] { padding-bottom: 12px; }
   .mobile-nav details a { display: block; font-size: 18px; margin: 12px 0 0 20px; }
 }
 
