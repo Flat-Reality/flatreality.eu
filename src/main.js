@@ -58,15 +58,16 @@ function header(partners = false) {
   return `<header class="header ${partners ? 'header--partners' : ''}" data-header>
     <a class="brand" href="${partners ? partnersHref('/') : studioHref('/')}" data-route><span class="brand-glow"><img src="${partners ? `${A}/logos/LogoBlackTransparent.png` : `${A}/logos/StudioLogo.png`}" alt=""></span><span>Flat Reality${partners ? ' <b>Partners</b>' : ''}</span></a>
     <nav class="nav"><a class="${!partners && !gamesActive ? 'active' : ''}" href="${studioHref('/')}" data-route>Studio</a><a class="${gamesActive ? 'active' : ''}" href="${studioHref('/games')}" data-menu="games" data-route>Games</a><a class="${partners ? 'active' : ''}" href="${partnersHref('/')}" data-menu="partners" data-route>FR Partners</a><a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer" data-menu="careers">Careers</a></nav>
-    <button class="burger" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
+    <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i></button>
     <div class="mega" data-mega="games"><small>Games</small><a href="https://thenick.flatreality.eu" target="_blank">The Nick ${ext}</a><a href="https://store.steampowered.com/app/4397540/RAIN_HEART/" target="_blank">RAIN HEART ${ext}</a></div>
     <div class="mega" data-mega="partners"><small>FR Partners</small><a href="${partnersHref('/outsourcing')}" data-route>Outsourcing</a><a href="${partnersHref('/tech')}" data-route>Technologies</a><a href="${partnersHref('/#network')}" data-route>Network</a></div>
     <div class="mega" data-mega="careers"><small>Careers</small><a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer">Browse open roles ${ext}</a><a href="${partnersHref('/network/independent-partner')}" data-route>Prefer independent collaboration? Explore our Partner Network ${ext}</a></div>
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-      <details><summary>Studio</summary><a href="${studioHref('/')}" data-route>Studio</a><a href="/channel/" data-route>FR Channel</a></details>
-      <details><summary>Games</summary><a href="/games/" data-route>All games</a><a href="https://thenick.flatreality.eu">The Nick</a><a href="https://rainheart.flatreality.eu">RAIN HEART</a></details>
-      <details><summary>FR Partners</summary><a href="/partners/" data-route>FR Partners</a><a href="/partners/outsourcing/" data-route>Outsourcing</a><a href="/partners/tech/" data-route>Technologies</a><a href="/partners/#network" data-route>Network</a></details>
-      <details><summary>Careers</summary><a href="https://www.linkedin.com/company/flatreality/jobs/">Browse open roles</a><a href="/partners/network/independent-partner/" data-route>Independent Partner</a></details>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" inert>
+      <span class="mobile-nav-label" aria-hidden="true">Main menu</span>
+      <a href="${studioHref('/')}" data-route>Studio</a>
+      <a href="${studioHref('/games/')}" data-route>Games</a>
+      <a href="${partnersHref('/')}" data-route>FR Partners</a>
+      <a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer">Careers</a>
     </nav>
   </header>`
 }
@@ -249,6 +250,63 @@ function cookies(force = false) {
   el.querySelector('.accept').onclick=()=>save(true); el.querySelector('.save').onclick=()=>save(false); el.querySelector('.essential').onclick=()=>{el.querySelectorAll('input:not(:disabled)').forEach(i=>i.checked=false);save(false)};el.querySelector('.cookie-x').onclick=()=>el.remove()
 }
 
+function bindHeroCarousel(hero, signal) {
+  const slides = [...hero.querySelectorAll('.hero-slide')]
+  if (slides.length < 2) return
+
+  let active = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')))
+  let start
+  let swipeEndedAt = -Infinity
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  const showSlide = offset => {
+    active = (active + offset + slides.length) % slides.length
+    slides.forEach((slide, index) => {
+      slide.inert = index !== active
+      slide.classList.toggle('active', index === active)
+    })
+  }
+  const scheduleAutoplay = () => {
+    clearInterval(heroTimer)
+    if (!reducedMotion.matches) {
+      heroTimer = setInterval(() => {
+        if (!start && !hero.contains(document.activeElement)) showSlide(1)
+      }, 6500)
+    }
+  }
+
+  hero.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return
+    swipeEndedAt = -Infinity
+    start = event
+  }, { signal })
+  const cancelSwipe = event => {
+    if (event.pointerId === start?.pointerId) start = null
+  }
+  hero.addEventListener('pointercancel', cancelSwipe, { signal })
+  hero.addEventListener('pointerleave', cancelSwipe, { signal })
+  hero.addEventListener('pointerup', event => {
+    if (event.pointerId !== start?.pointerId) return
+    const x = event.clientX - start.clientX
+    const y = event.clientY - start.clientY
+    start = null
+    if (Math.abs(x) >= 38 && Math.abs(x) > Math.abs(y) * 1.35) {
+      swipeEndedAt = performance.now()
+      showSlide(x < 0 ? 1 : -1)
+      scheduleAutoplay()
+    }
+  }, { signal })
+  hero.addEventListener('dragstart', event => event.preventDefault(), { signal })
+  hero.addEventListener('click', event => {
+    if (event.detail === 0 || performance.now() - swipeEndedAt > 450) return
+    event.preventDefault()
+    event.stopPropagation()
+  }, { capture: true, signal })
+  reducedMotion.addEventListener('change', scheduleAutoplay, { signal })
+  showSlide(0)
+  scheduleAutoplay()
+}
+
 function bind() {
   localize(document.querySelector("#app"))
   const languageSelect = document.querySelector("[data-site-language]")
@@ -267,17 +325,27 @@ function bind() {
   hd.onmouseleave=scheduleMegaClose
   hd.addEventListener('focusout',()=>setTimeout(()=>{if(!hd.contains(document.activeElement))closeMega()},0),{signal})
   const burger=hd.querySelector('.burger')
-  const setMenu=open=>{hd.classList.toggle('menu-open',open);document.documentElement.classList.toggle('nav-open',open);burger.setAttribute('aria-expanded',String(open))}
+  const mobileNav=hd.querySelector('.mobile-nav')
+  const setMenu=open=>{
+    if (!open && mobileNav.contains(document.activeElement)) burger.focus()
+    hd.classList.toggle('menu-open',open)
+    document.documentElement.classList.toggle('nav-open',open)
+    mobileNav.inert=!open
+    burger.setAttribute('aria-expanded',String(open))
+    const label=open ? 'Close navigation' : 'Open navigation'
+    burger.setAttribute('aria-label',currentLanguage()==='es' ? translate(label) : label)
+  }
   burger.onclick=()=>setMenu(!hd.classList.contains('menu-open'))
   hd.querySelectorAll('.mobile-nav a').forEach(link=>link.addEventListener('click',()=>setMenu(false),{signal}))
   addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)},{signal})
   document.querySelectorAll('[data-route]').forEach(a=>a.onclick=e=>{const u=new URL(a.href);if(u.origin!==location.origin)return;e.preventDefault();const currentPartner=basePath(location.pathname).toLowerCase().startsWith('/partners');const targetPartner=basePath(u.pathname).toLowerCase().startsWith('/partners');const navigate=()=>{history.pushState({},'',u.pathname+u.hash);render();if(!u.hash)scrollTo(0,0)};if(currentPartner!==targetPartner&&!matchMedia('(max-width:800px)').matches){closeMega();brandTransition(targetPartner,navigate)}else{document.body.classList.add('leaving');setTimeout(navigate,260)}})
   document.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>cookies(true))
-  const slides=[...document.querySelectorAll('.hero-slide')];if(slides.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;heroTimer=setInterval(()=>{slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active')},6500)}
+  const hero=document.querySelector('[data-hero]')
+  if(hero)bindHeroCarousel(hero,signal)
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});document.querySelectorAll('section,.values article').forEach(x=>io.observe(x))
 }
 
-function render(){document.body.classList.remove('leaving');const p=basePath(location.pathname).toLowerCase().replace(/\/$/,'')||'/';const partnerRoute=p.startsWith('/partners')?(p.slice(9)||'/'):null;let page,seo,afterRender
+function render(){document.body.classList.remove('leaving');document.documentElement.classList.remove('nav-open');const p=basePath(location.pathname).toLowerCase().replace(/\/$/,'')||'/';const partnerRoute=p.startsWith('/partners')?(p.slice(9)||'/'):null;let page,seo,afterRender
   if(p==='/admin'){page=adminPage();seo={title:'FR Channel Administration',description:'Private Flat Reality publishing workspace.',canonical:'https://flatreality.eu/admin/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-admin';afterRender=()=>import('./admin.js').then(({initAdmin})=>initAdmin())}
   else if(p==='/channel'){page=channelPage();seo={title:'Flat Reality Channel | News from Flat Reality',description:'The latest news, stories and transmissions from Flat Reality Studio, RAIN HEART, The Nick and FR Partners.',canonical:'https://flatreality.eu/channel/'};document.body.className='theme-studio';afterRender=hydrateChannelIndex}
   else if(p.startsWith('/channel/')){const slug=p.slice(9);page=articlePage();seo={title:'Receiving transmission | FR Channel',description:'News and stories from Flat Reality.',canonical:`https://flatreality.eu/channel/${slug}/`,robots:'noindex, follow'};document.body.className='theme-studio';afterRender=()=>hydrateArticle(slug,applySeo)}

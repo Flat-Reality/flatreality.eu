@@ -514,18 +514,52 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
 @media (max-width: 800px) {
   .footer-cols .footer-language { font-size: 14px; margin: 7px 0; }
 }
-@media (max-width: 800px) {
-  .mobile-nav { overflow-y: auto; gap: 12px; }
-  .mobile-nav details { flex: 0 0 auto; border-bottom: 1px solid #8886; }
-  .mobile-nav summary {
-    box-sizing: border-box;
-    min-height: 48px;
-    padding-block: 12px;
-    cursor: pointer;
-    touch-action: manipulation;
+.hero[data-hero] { touch-action: pan-y pinch-zoom; }
+
+@media (min-width: 961px) {
+  .header.glass:has(.mega.open) { backdrop-filter: none; }
+  .header .mega { background: rgb(10 10 10 / 78%); backdrop-filter: blur(28px) saturate(155%); }
+  .header--partners .mega { background: rgb(255 255 255 / 78%); }
+}
+
+@media (max-width: 960px) {
+  .header.menu-open, .header--partners.menu-open {
+    transform: none;
+    background: #f9f9f8;
+    backdrop-filter: none;
   }
-  .mobile-nav details[open] { padding-bottom: 12px; }
-  .mobile-nav details a { display: block; font-size: 18px; margin: 12px 0 0 20px; }
+  .header.menu-open .brand { visibility: hidden; }
+  .header.menu-open .burger { background: #171717; color: #fff; border-radius: 50%; }
+  .header .mobile-nav {
+    background: rgb(249 249 248 / 86%);
+    backdrop-filter: blur(28px) saturate(145%);
+    color: #171717;
+    gap: clamp(8px, 2dvh, 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: opacity .32s var(--ease), transform .32s var(--ease), visibility .32s;
+  }
+  .header.menu-open .mobile-nav {
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
+  .mobile-nav-label { color: #585858; font-size: 14px; font-weight: 500; }
+  .header .mobile-nav a {
+    display: block;
+    flex: none;
+    min-height: 48px;
+    border: 0;
+    font-size: clamp(36px, 10vw, 56px);
+    line-height: 1.12;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero[data-hero] .hero-slide {
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
 }
 
 /* The artwork occupies the central 320px of the 512px Xbox icon. */
