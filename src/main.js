@@ -313,7 +313,19 @@ function bind() {
   pageEvents?.abort();pageEvents=new AbortController();clearInterval(heroTimer)
   const signal=pageEvents.signal
   const hd=document.querySelector('[data-header]');const surface=document.querySelector('.page-surface');const ft=document.querySelector('[data-footer]');let prev=scrollY
-  const updateScroll=()=>{const y=scrollY;hd.classList.toggle('hidden',y>prev&&y>120);hd.classList.toggle('glass',y>16);prev=y;const start=surface.offsetTop+surface.offsetHeight-innerHeight;const distance=Math.max(240,Math.min(640,ft.offsetHeight*.7));const progress=Math.max(0,Math.min(1,(y-start)/distance));surface.style.setProperty('--surface-scale',String(1-progress*.035));surface.style.setProperty('--surface-radius',`${progress*30}px`);surface.style.setProperty('--surface-lift',`${progress*24}px`)}
+  const footerReveal = matchMedia('(min-width: 961px) and (min-height: 760px)')
+  const updateScroll=()=>{
+    const y=scrollY
+    hd.classList.toggle('hidden',y>prev&&y>120)
+    hd.classList.toggle('glass',y>16)
+    prev=y
+    const start=surface.offsetTop+surface.offsetHeight-innerHeight
+    const distance=Math.max(240,Math.min(640,ft.offsetHeight*.7))
+    const progress=footerReveal.matches ? Math.max(0,Math.min(1,(y-start)/distance)) : 0
+    surface.style.setProperty('--surface-scale',String(1-progress*.035))
+    surface.style.setProperty('--surface-radius',`${progress*30}px`)
+    surface.style.setProperty('--surface-lift',`${progress*24}px`)
+  }
   addEventListener('scroll',updateScroll,{passive:true,signal});addEventListener('resize',updateScroll,{passive:true,signal});updateScroll()
   const megaPanels=[...document.querySelectorAll('.mega')]
   let megaCloseTimer

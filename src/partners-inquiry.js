@@ -4,7 +4,7 @@ import { clearInquiryDraft, emptyInquiry, getInquiryDraft, hasMeaningfulDraft, s
 import { saveContactProfile } from './retainer-plus-store.js'
 
 let controller
-const arrow = '<span aria-hidden="true">→</span>'
+const arrow = '<span class="inquiry-arrow" aria-hidden="true"></span>'
 const escapeHtml = value => String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char])
 
 function optionButton(value, group, selected = false) {

@@ -166,6 +166,12 @@ Optional Project Link|Enlace al proyecto (opcional)
 Optional|Opcional
 Inquiry Summary|Resumen de la solicitud
 Send Inquiry|Enviar solicitud
+I have read the|He leído la
+Flat Reality Privacy Policy|Política de privacidad de Flat Reality
+and understand how my inquiry data will be processed.|y entiendo cómo se tratarán los datos de mi solicitud.
+I would like to receive marketing news about opportunities for Flat Reality Partners.|Quiero recibir comunicaciones comerciales sobre oportunidades de Flat Reality Partners.
+Optional. You can unsubscribe at any time.|Opcional. Puedes darte de baja en cualquier momento.
+Your unfinished inquiry may be saved locally on this device for up to 30 days. It is removed after successful submission.|Tu solicitud sin terminar puede guardarse en este dispositivo durante un máximo de 30 días. Se elimina una vez enviada correctamente.
 Inquiry sent.|Solicitud enviada.
 Case Study|Caso de estudio
 Case Studies|Casos de estudio

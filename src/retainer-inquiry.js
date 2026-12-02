@@ -4,7 +4,7 @@ import { capacityOptions, durationOptions, engagementModels, experienceLevels, f
 import { clearContactProfile, clearRetainerDraft, emptyRetainerDraft, getContactProfile, getRetainerDraft, hasMeaningfulRetainerDraft, saveContactProfile, saveRetainerDraft } from './retainer-plus-store.js'
 
 let controller
-const arrow = '<span aria-hidden="true">→</span>'
+const arrow = '<span class="inquiry-arrow" aria-hidden="true"></span>'
 const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char])
 const option = (value, group, selected = false) => `<button class="inquiry-option ${selected ? 'selected' : ''}" type="button" data-retainer-option="${group}" data-option-value="${escapeHtml(value)}" aria-pressed="${selected}"><span>${escapeHtml(value)}</span><i aria-hidden="true">✓</i></button>`
 const engagementOption = (model, selected = false) => `<button class="inquiry-option inquiry-option--engagement ${selected ? 'selected' : ''}" type="button" data-retainer-option="engagementModel" data-option-value="${escapeHtml(model.id)}" aria-pressed="${selected}"><span><b>${escapeHtml(model.title)}</b><small>${escapeHtml(model.description)}</small></span><i aria-hidden="true">✓</i></button>`
