@@ -559,6 +559,26 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   .header.menu-open .mobile-nav {
     transition: opacity 1s var(--ease), transform 1s var(--ease);
   }
+  .header:not(.header--partners) .mobile-nav {
+    background:
+      radial-gradient(ellipse at 0% 20%, rgb(118 40 255 / 5%), transparent 48%),
+      radial-gradient(ellipse at 0% 68%, rgb(0 168 224 / 4%), transparent 40%),
+      linear-gradient(90deg, rgb(5 5 5 / 74%), rgb(5 5 5 / 86%));
+    opacity: 1;
+    transform: translateX(-8px);
+    transition: transform .36s var(--ease), visibility 0s .36s;
+  }
+  .header:not(.header--partners).menu-open .mobile-nav {
+    transform: none;
+    transition-delay: 0s;
+  }
+  .header:not(.header--partners) .mobile-nav::before {
+    right: 24%;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    -webkit-mask-image: linear-gradient(90deg, #000 12%, #0009 62%, transparent);
+    mask-image: linear-gradient(90deg, #000 12%, #0009 62%, transparent);
+  }
   .header .mobile-nav a {
     display: block;
     flex: none;
