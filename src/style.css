@@ -533,16 +533,27 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   .header.menu-open .burger { background: #f9f9f8; color: #171717; border-radius: 50%; }
   .header--partners.menu-open .burger { background: #171717; color: #fff; }
   .header .mobile-nav {
-    background: rgb(5 5 5 / 78%);
-    backdrop-filter: blur(28px) saturate(145%);
+    --menu-tint: 5 5 5;
+    background: linear-gradient(90deg, rgb(var(--menu-tint) / 74%), rgb(var(--menu-tint) / 86%));
     color: #fff;
     gap: clamp(8px, 2dvh, 20px);
     overflow-y: auto;
     overscroll-behavior: contain;
     transition: opacity .32s var(--ease), transform .32s var(--ease), visibility .32s;
   }
+  .header .mobile-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(30px) saturate(145%);
+    backdrop-filter: blur(30px) saturate(145%);
+    -webkit-mask-image: linear-gradient(90deg, #000 12%, #000b 52%, #0003);
+    mask-image: linear-gradient(90deg, #000 12%, #000b 52%, #0003);
+  }
   .header--partners .mobile-nav {
-    background: rgb(249 249 248 / 78%);
+    --menu-tint: 249 249 248;
     color: #171717;
   }
   .header.menu-open .mobile-nav {
