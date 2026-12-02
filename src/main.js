@@ -63,7 +63,6 @@ function header(partners = false) {
     <div class="mega" data-mega="partners"><small>FR Partners</small><a href="${partnersHref('/outsourcing')}" data-route>Outsourcing</a><a href="${partnersHref('/tech')}" data-route>Technologies</a><a href="${partnersHref('/#network')}" data-route>Network</a></div>
     <div class="mega" data-mega="careers"><small>Careers</small><a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer">Browse open roles ${ext}</a><a href="${partnersHref('/network/independent-partner')}" data-route>Prefer independent collaboration? Explore our Partner Network ${ext}</a></div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" inert>
-      <span class="mobile-nav-label" aria-hidden="true">Main menu</span>
       <a href="${studioHref('/')}" data-route>Studio</a>
       <a href="${studioHref('/games/')}" data-route>Games</a>
       <a href="${partnersHref('/')}" data-route>FR Partners</a>

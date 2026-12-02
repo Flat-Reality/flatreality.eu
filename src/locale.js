@@ -15,7 +15,6 @@ All games|Todos los juegos
 Independent Partner|Colaborador independiente
 Open navigation|Abrir navegación
 Close navigation|Cerrar navegación
-Main menu|Menú principal
 Mobile navigation|Navegación móvil
 Your privacy, your call|Tu privacidad, tu decisión
 Always active|Siempre activas
