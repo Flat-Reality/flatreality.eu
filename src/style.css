@@ -534,18 +534,12 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   .header--partners.menu-open .burger { background: #171717; color: #fff; }
   .header .mobile-nav {
     --menu-tint: 5 5 5;
-    --menu-surface: linear-gradient(90deg, rgb(var(--menu-tint) / 74%), rgb(var(--menu-tint) / 86%));
-    background: var(--menu-surface);
+    background: linear-gradient(90deg, rgb(var(--menu-tint) / 74%), rgb(var(--menu-tint) / 86%));
     color: #fff;
     gap: clamp(8px, 2dvh, 20px);
     overflow-y: auto;
     overscroll-behavior: contain;
     transition: opacity .32s var(--ease), transform .32s var(--ease), visibility .32s;
-  }
-  .header:not(.header--partners) .mobile-nav {
-    background:
-      linear-gradient(90deg, rgb(118 40 255 / 18%), rgb(0 217 255 / 12%)),
-      var(--menu-surface);
   }
   .header .mobile-nav::before {
     content: '';
