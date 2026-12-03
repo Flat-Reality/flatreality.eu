@@ -741,6 +741,10 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   }
 }
 @media (max-width: 800px) {
+  .footer-brand img {
+    /* Compensate for the transparent margins in the logo PNG. */
+    margin-inline: -18px -4px;
+  }
   .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
   .footer .copyright { margin-inline: 0; font-size: 11px; }
   .contact > a { font-size: clamp(17px, 5.5vw, 23px); }
