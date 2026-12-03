@@ -11,6 +11,25 @@ Send your pitch to|Envía tu propuesta a
 Pitch your game to Flat Reality. We consider projects individually and can offer release, marketing, XBOX porting and game design support.|Presenta tu juego a Flat Reality. Valoramos cada proyecto por separado y podemos ofrecer apoyo en lanzamiento, marketing, adaptación a XBOX y diseño de videojuegos.
 Publishing|Publicación
 Discipline|Especialidad
+Flat Reality Channel newsletter|Boletín de Flat Reality Channel
+Manage your Flat Reality Channel subscription.|Gestiona tu suscripción a Flat Reality Channel.
+Get new posts by email|Recibe los nuevos artículos por correo
+New announcements and stories from Flat Reality Channel, straight to your inbox.|Recibe en tu correo los anuncios y las historias de Flat Reality Channel.
+Email address|Correo electrónico
+Subscribe|Suscribirme
+I agree to receive Flat Reality Channel emails and have read the|Acepto recibir correos de Flat Reality Channel y he leído la
+Subscriptions are temporarily unavailable.|Las suscripciones no están disponibles en este momento.
+Enter a valid email address and tick the consent box.|Introduce un correo válido y marca la casilla de consentimiento.
+Please try again in a minute.|Vuelve a intentarlo en un minuto.
+Check your inbox for a confirmation link if this address still needs to be confirmed.|Si aún falta confirmar esta dirección, recibirás un enlace en tu correo.
+Confirm subscription|Confirmar suscripción
+Unsubscribe|Cancelar suscripción
+Back to Flat Reality Channel|Volver a Flat Reality Channel
+Your subscription is confirmed.|Tu suscripción está confirmada.
+You’re unsubscribed.|Has cancelado tu suscripción.
+Open the link from your newsletter email to continue.|Abre el enlace del correo del boletín para continuar.
+This link has expired. You can subscribe again from the Channel page.|Este enlace ha caducado. Puedes volver a suscribirte desde la página de Flat Reality Channel.
+If you subscribe to Flat Reality Channel, we use your email address, preferred language and subscription confirmation date to send announcements about new posts. We use Supabase to store subscriptions and Resend to deliver the emails. You can withdraw your consent using the unsubscribe link in any newsletter.|Si te suscribes a Flat Reality Channel, usamos tu correo electrónico, tu idioma preferido y la fecha de confirmación de la suscripción para avisarte de nuevos artículos. Usamos Supabase para guardar las suscripciones y Resend para enviar los correos. Puedes retirar tu consentimiento con el enlace de baja de cualquier boletín.
 Language|Idioma
 All games|Todos los juegos
 Independent Partner|Colaborador independiente

@@ -34,7 +34,7 @@ function once(key, name, params={}) {
   if (!visit || visit.sent.has(key)) return
   visit.sent.add(key); trackEvent(name,params)
 }
-function articleParams() { return { article_slug:visit.path.split('/')[2],article_category:document.querySelector('.channel-article>header>p')?.textContent?.slice(0,60) || 'unknown' } }
+function articleParams() { return { article_slug:visit.path.split('/')[2],article_category:document.querySelector('.channel-article')?.dataset.articleCategory || 'unknown' } }
 function summary() {
   if (!visit?.article || !visit.seconds) return
   trackEvent('channel_read_summary',{...articleParams(),page_path:visit.path,active_seconds:Math.round(visit.seconds),max_depth:Math.round(visit.depth),estimated_read_seconds:visit.estimate})

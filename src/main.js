@@ -6,8 +6,10 @@ import { publishingMain, publishingSeo } from './publishing.js'
 import './style.css'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
-initAnalytics()
+const newsletterActionRoute = '/channel/newsletter'
+if (basePath(location.pathname).replace(/\/$/, '') !== newsletterActionRoute) initAnalytics()
 import { channelCategories, emptyChannelCard, hydrateArticle, hydrateChannelIndex, hydrateHomeChannel } from './channel.js'
+import { bindNewsletterAction, bindNewsletterForm, channelNewsletterForm, newsletterActionBody } from './newsletter.js'
 import { initOutsourcing, outsourcingPage } from './partners-outsourcing.js'
 import { initInquiry, inquiryPage } from './partners-inquiry.js'
 import { initRetainerPlus, retainerPlusPage } from './retainer-plus.js'
@@ -157,6 +159,7 @@ function channelPage() {
   return `<div class="site studio channel-index" id="top">${header()}<main class="page-surface">
     <section class="channel-index-hero"><h1>Flat Reality Channel</h1></section>
     <section class="channel-latest"><header><h2>Latest News</h2></header><div data-channel-latest>${emptyChannelCard()}</div></section>
+    ${channelNewsletterForm()}
     ${sections}
   </main>${footer()}</div>`
 }
@@ -358,7 +361,8 @@ function bind() {
 
 function render(){document.body.classList.remove('leaving');document.documentElement.classList.remove('nav-open');const p=basePath(location.pathname).toLowerCase().replace(/\/$/,'')||'/';const partnerRoute=p.startsWith('/partners')?(p.slice(9)||'/'):null;let page,seo,afterRender
   if(p==='/admin'){page=adminPage();seo={title:'FR Channel Administration',description:'Private Flat Reality publishing workspace.',canonical:'https://flatreality.eu/admin/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-admin';afterRender=()=>import('./admin.js').then(({initAdmin})=>initAdmin())}
-  else if(p==='/channel'){page=channelPage();seo={title:'Flat Reality Channel | News from Flat Reality',description:'The latest news, stories and transmissions from Flat Reality Studio, RAIN HEART, The Nick and FR Partners.',canonical:'https://flatreality.eu/channel/'};document.body.className='theme-studio';afterRender=hydrateChannelIndex}
+  else if(p==='/channel'){page=channelPage();seo={title:'Flat Reality Channel | News from Flat Reality',description:'The latest news, stories and transmissions from Flat Reality Studio, RAIN HEART, The Nick and FR Partners.',canonical:'https://flatreality.eu/channel/'};document.body.className='theme-studio';afterRender=()=>{void bindNewsletterForm();return hydrateChannelIndex()}}
+  else if(p===newsletterActionRoute){page=`<div class="site channel-index" id="top">${header()}<main class="page-surface">${newsletterActionBody()}</main>${footer()}</div>`;seo={title:'Flat Reality Channel newsletter',description:'Manage your Flat Reality Channel subscription.',canonical:`https://flatreality.eu${localPath('/channel/newsletter/',currentLanguage())}`,robots:'noindex, nofollow'};document.body.className='theme-studio';afterRender=bindNewsletterAction}
   else if(p.startsWith('/channel/')){const slug=p.slice(9);page=articlePage();seo={title:'Receiving transmission | FR Channel',description:'News and stories from Flat Reality.',canonical:`https://flatreality.eu/channel/${slug}/`,robots:'noindex, follow'};document.body.className='theme-studio';afterRender=()=>hydrateArticle(slug,applySeo)}
   else if(partnerRoute==='/outsourcing/retainer-plus/new-inquiry'){page=retainerInquiryPage();seo={title:'Retainer Plus Inquiry | Flat Reality Partners',description:'Configure long-term game production support with Flat Reality Partners.',canonical:'https://flatreality.eu/partners/outsourcing/retainer-plus/new-inquiry/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-partners theme-inquiry';afterRender=initRetainerInquiry}
   else if(partnerRoute==='/outsourcing/retainer-plus'||partnerRoute==='/outsourcing/retainer'||partnerRoute==='/outsourcing/retainerplus'){page=retainerPlusPage({header,footer});seo={title:'Retainer Plus | Flat Reality Partners',description:'Reserve flexible game development capacity, specialists and coordinated production teams with Flat Reality Partners.',canonical:'https://flatreality.eu/partners/outsourcing/retainer-plus/'};document.body.className='theme-partners';afterRender=initRetainerPlus}
@@ -384,7 +388,7 @@ function render(){document.body.classList.remove('leaving');document.documentEle
   const inquiryRoute=partnerRoute==='/outsourcing/new-inquiry'||partnerRoute==='/outsourcing/retainer-plus/new-inquiry'
   document.documentElement.lang = currentLanguage();document.querySelector('#app').innerHTML=page;localize(document.querySelector('#app'));applySeo(seo);if(p!=='/admin'&&!inquiryRoute)bind();const hydration=afterRender?.();if(p!=='/admin'&&!inquiryRoute&&hydration?.then)hydration.then(()=>bind()).catch(()=>{})
   let revealed=false
-  const reveal=()=>{if(revealed)return;revealed=true;document.body.classList.add('ready');if(location.hash)document.querySelector(location.hash)?.scrollIntoView();else scrollTo(0,0)}
+  const reveal=()=>{if(revealed)return;revealed=true;document.body.classList.add('ready');if(location.hash&&p!==newsletterActionRoute)document.getElementById(location.hash.slice(1))?.scrollIntoView();else scrollTo(0,0)}
   if(matchMedia('(max-width:800px)').matches){
     const critical=document.querySelector('.hero-slide.active img,.hero-slide.active video,.partners-hero video,.catalog-games img')
     const mediaReady=!critical||critical.complete||critical.readyState>=2?Promise.resolve():new Promise(resolve=>{critical.addEventListener('load',resolve,{once:true});critical.addEventListener('loadeddata',resolve,{once:true});critical.addEventListener('error',resolve,{once:true})})
@@ -397,4 +401,4 @@ new MutationObserver(records => {
     if (node.nodeType === Node.ELEMENT_NODE) localize(node)
   }
 }).observe(document.body, { childList: true, subtree: true });
-addEventListener('popstate',render);render();if(!location.pathname.toLowerCase().startsWith('/admin')&&!location.pathname.toLowerCase().includes('/new-inquiry'))setTimeout(()=>cookies(),2500)
+addEventListener('popstate',render);render();if(!location.pathname.toLowerCase().startsWith('/admin')&&!location.pathname.toLowerCase().includes('/new-inquiry')&&basePath(location.pathname).replace(/\/$/, '')!==newsletterActionRoute)setTimeout(()=>cookies(),2500)
