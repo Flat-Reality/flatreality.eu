@@ -10,6 +10,7 @@ If we publish your game, we only take a percentage of sales. There are no upfron
 Send your pitch to|Envía tu propuesta a
 Pitch your game to Flat Reality. We consider projects individually and can offer release, marketing, XBOX porting and game design support.|Presenta tu juego a Flat Reality. Valoramos cada proyecto por separado y podemos ofrecer apoyo en lanzamiento, marketing, adaptación a XBOX y diseño de videojuegos.
 Publishing|Publicación
+Discipline|Especialidad
 Language|Idioma
 All games|Todos los juegos
 Independent Partner|Colaborador independiente
