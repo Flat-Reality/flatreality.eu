@@ -891,6 +891,37 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
 
 .phantom-tool--dialogue-system .phantom-tool__description { margin-top: 0; }
 
+.phantom-tool__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+}
+
+.phantom-media-card {
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 20px #0002;
+}
+
+.phantom-media-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.phantom-media-card :is(strong, figcaption) {
+  display: block;
+  padding: 16px 20px;
+  font-size: clamp(17px, 2vw, 25px);
+  font-weight: 700;
+}
+
+a.phantom-media-card:hover strong { text-decoration: underline; }
+
 @media (min-width: 801px) {
   .phantom-tool--game-intro .phantom-tool__layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
   .phantom-tool--game-intro .phantom-tool__media { grid-area: 1 / 1; }
@@ -977,7 +1008,6 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
 }
 
 .technology-card__preview { position: relative; }
-.technology-card__preview a,
 .technology-card__preview img,
 .technology-card__preview iframe {
   position: absolute;
@@ -989,31 +1019,11 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
 }
 
 .technology-card__preview img { object-fit: cover; }
-.technology-card__preview:has(iframe) a { visibility: hidden; }
-.technology-card__caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 5px 36px 26px;
-}
+.technology-card__preview iframe { pointer-events: none; }
+.technology-card--dialogue strong { position: static; padding: 8px 36px 26px; }
+.technology-card--dialogue .ext img { filter: none; }
 
-.technology-card__caption strong { position: static; }
-.technology-card__caption .ext img { filter: none; }
-.technology-card__toggle {
-  min-height: 44px;
-  border: 0;
-  padding: 0 2px;
-  color: #e0e0e0;
-  background: none;
-  font: inherit;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  cursor: pointer;
-}
-
-.technology-card--phantom strong {
+.technology-card--phantom .technology-card__brand {
   inset: 0;
   display: grid;
   grid-template-columns: 1.6em auto 1.6em;
@@ -1038,6 +1048,7 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   .phantom-hero > nav a { min-height: 28px; }
   .phantom-tool__layout,
   .phantom-tool--dialogue-system .phantom-tool__copy,
+  .phantom-tool__gallery,
   .phantom-games__grid,
   .phantom-resources { grid-template-columns: minmax(0, 1fr); }
   .phantom-tool__tagline { margin-top: 16px; }
@@ -1045,6 +1056,5 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   .phantom-tool__steps li { padding: 18px 20px; }
   .phantom-tool__specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phantom-games .game-card { height: min(94vw, 410px); min-height: 0; }
-  .technology-card__caption { padding: 2px 18px 12px 20px; }
-  .technology-card__toggle { font-size: 12px; }
+  .technology-card--dialogue strong { padding: 8px 18px 20px 20px; }
 }

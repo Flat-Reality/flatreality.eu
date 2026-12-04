@@ -17,13 +17,13 @@ The Pixel Editor workspace in Unity.|Espacio de trabajo de Pixel Editor en Unity
 Unity Editor extension. No third-party runtime dependencies.|Extensión del editor de Unity. Sin dependencias de terceros en tiempo de ejecución.
 Give the silence a voice.|Dale voz al silencio.
 Reveal a warning piece by piece with a typewriter effect, a character portrait and TextMeshPro. Use Unity Localization to deliver it in the player’s language.|Revela una advertencia poco a poco con efecto de escritura, el retrato del personaje y TextMeshPro. Usa Unity Localization para mostrarla en el idioma del jugador.
-A dialogue scene with a character portrait and on-screen text.|Escena de diálogo con un retrato y texto en pantalla.
+Character portraits|Retratos de personajes
+Custom dialogue panels|Paneles de diálogo personalizados
+Pixel-art dialogue|Diálogo en pixel art
 Built-in and URP. HDRP is listed as incompatible.|Built-in y URP. HDRP figura como incompatible.
 TextMeshPro and Unity Localization support. No third-party dependencies included.|Compatible con TextMeshPro y Unity Localization. El paquete no incluye dependencias de terceros.
 Watch the trailer|Ver el tráiler
 Dialogue System trailer|Tráiler de Dialogue System
-Pause preview|Pausar vista previa
-Play preview|Reproducir vista previa
 Tools that simplify development and empower creators.|Herramientas para simplificar el desarrollo y facilitar el trabajo creativo.
 Set the tone before the menu.|Marca el tono antes del menú.
 Add a skippable intro to your startup scene and play it after the Unity splash screen.|Añade una introducción que se pueda saltar a tu escena inicial y reprodúcela después de la pantalla de inicio de Unity.

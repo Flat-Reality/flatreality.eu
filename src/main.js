@@ -98,17 +98,9 @@ function studio() {
 function partnerCard(title, href, media = '', cls = '') { return `<a class="service-card ${cls}" href="${href}" data-route>${media}<strong>${title} ${ext}</strong></a>` }
 
 function technologyCard({ title, href, image, preview }) {
-  if (preview) return `<article class="service-card technology-card--dialogue">
-    <div class="technology-card__preview" data-phantom-preview>
-      <a href="${href}" aria-label="Dialogue System" data-route><img src="${image}" alt="" loading="lazy"></a>
-    </div>
-    <div class="technology-card__caption">
-      <a href="${href}" data-route><strong>${title} ${ext}</strong></a>
-      <button type="button" class="technology-card__toggle" data-phantom-preview-toggle hidden>Pause preview</button>
-    </div>
-  </article>`
+  if (preview) return partnerCard(title, href, `<div class="technology-card__preview" data-phantom-preview><img src="${image}" alt="" loading="lazy"></div>`, 'technology-card--dialogue')
   if (image) return partnerCard(title, href, `<img src="${image}" alt="" loading="lazy">`, 'technology-card--pixel')
-  return partnerCard(`<img class="technology-card__logo" src="${A}/icons/PhantomUIIcon.png" alt="" loading="lazy"><span>${title}</span>`, href, '', 'technology-card--phantom')
+  return partnerCard(title, href, `<strong class="technology-card__brand" aria-hidden="true"><img class="technology-card__logo" src="${A}/icons/PhantomUIIcon.png" alt="" loading="lazy"><span>${title}</span></strong>`, 'technology-card--phantom')
 }
 
 function partners() {
@@ -371,7 +363,7 @@ function bind() {
   document.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>cookies(true))
   const hero=document.querySelector('[data-hero]')
   if(hero)bindHeroCarousel(hero,signal)
-  bindPhantomPreview(currentLanguage() === 'es' ? translate : value => value, signal)
+  bindPhantomPreview(currentLanguage() === 'es' ? translate : value => value)
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});document.querySelectorAll('section,.values article').forEach(x=>io.observe(x))
 }
 

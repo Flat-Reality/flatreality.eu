@@ -38,8 +38,11 @@ export const phantomTools = [
     tagline: 'Give the silence a voice.',
     description: 'Reveal a warning piece by piece with a typewriter effect, a character portrait and TextMeshPro. Use Unity Localization to deliver it in the player’s language.',
     image: `${media}/dialogue-system.jpg`,
-    imageHeight: 675,
-    imageCaption: 'A dialogue scene with a character portrait and on-screen text.',
+    screenshots: [
+      [`${media}/dialogue-system.jpg`, 'Character portraits'],
+      [`${media}/dialogue-system-scene.jpg`, 'Custom dialogue panels'],
+      [`${media}/dialogue-system-interface.jpg`, 'Pixel-art dialogue'],
+    ],
     store: `${assetStore}/packages/tools/gui/phantom-ui-dialogue-system-lightweight-tmp-narrative-framework-275199`,
     unity: '6000.0.34f1',
     pipelines: 'Built-in and URP. HDRP is listed as incompatible.',
@@ -80,6 +83,19 @@ export const phantomUiSeo = {
   imageAlt: 'Phantom UI Dialogue System',
 }
 
+function dialogueGallery(tool) {
+  return `<div class="phantom-tool__gallery">
+    <a class="phantom-media-card" href="${trailer}">
+      <img src="${phantomUiSeo.image.slice(origin.length)}" alt="" loading="lazy" decoding="async">
+      <strong>Watch the trailer ${linkIcon}</strong>
+    </a>
+    ${tool.screenshots.map(([src, caption]) => `<figure class="phantom-media-card">
+      <img src="${src}" alt="" loading="lazy" decoding="async">
+      <figcaption>${caption}</figcaption>
+    </figure>`).join('')}
+  </div>`
+}
+
 function toolSection(tool) {
   const stepsTag = tool.id === 'pixel-editor' ? 'ol' : 'ul'
   return `<section class="phantom-tool phantom-tool--${tool.id}" id="${tool.id}" aria-labelledby="${tool.id}-title">
@@ -93,14 +109,13 @@ function toolSection(tool) {
           <p class="phantom-tool__description">${tool.description}</p>
           <div class="phantom-tool__actions">
             <a class="outline" href="${tool.store}"><span>${purchase}</span>${linkIcon}</a>
-            ${tool === dialogue ? `<a class="phantom-text-link" href="${trailer}"><span>Watch the trailer</span>${linkIcon}</a>` : ''}
           </div>
         </div>
       </header>
-      <figure class="phantom-tool__media">
+      ${tool.screenshots ? dialogueGallery(tool) : `<figure class="phantom-tool__media">
         <img src="${tool.image}" width="1200" height="${tool.imageHeight}" alt="" loading="lazy" decoding="async">
         <figcaption>${tool.imageCaption}</figcaption>
-      </figure>
+      </figure>`}
     </div>
     ${tool.steps ? `<${stepsTag} class="phantom-tool__steps">${tool.steps.map(([title, detail]) =>
       `<li><h3>${title}</h3><p>${detail}</p></li>`).join('')}</${stepsTag}>` : ''}
@@ -145,29 +160,16 @@ export function phantomUiBody() {
   </section>`
 }
 
-export function bindPhantomPreview(translate, signal) {
+export function bindPhantomPreview(translate) {
   const preview = document.querySelector('[data-phantom-preview]')
-  const toggle = document.querySelector('[data-phantom-preview-toggle]')
-  if (!preview || !toggle) return
+  if (!preview || preview.querySelector('iframe') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  function setPlaying(playing) {
-    if (playing && !preview.querySelector('iframe')) {
-      const frame = document.createElement('iframe')
-      frame.title = translate('Dialogue System trailer')
-      frame.loading = 'lazy'
-      frame.allow = 'autoplay; encrypted-media'
-      frame.referrerPolicy = 'strict-origin-when-cross-origin'
-      frame.src = `https://www.youtube-nocookie.com/embed/${trailerId}?autoplay=1&mute=1&loop=1&playlist=${trailerId}&controls=0&playsinline=1`
-      preview.append(frame)
-    } else if (!playing) {
-      preview.querySelector('iframe')?.remove()
-    }
-    toggle.textContent = translate(playing ? 'Pause preview' : 'Play preview')
-  }
-
-  if (toggle.hidden) {
-    setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    toggle.hidden = false
-  }
-  toggle.addEventListener('click', () => setPlaying(!preview.querySelector('iframe')), { signal })
+  const frame = document.createElement('iframe')
+  frame.title = translate('Dialogue System trailer')
+  frame.tabIndex = -1
+  frame.loading = 'lazy'
+  frame.allow = 'autoplay; encrypted-media'
+  frame.referrerPolicy = 'strict-origin-when-cross-origin'
+  frame.src = `https://www.youtube-nocookie.com/embed/${trailerId}?autoplay=1&mute=1&loop=1&playlist=${trailerId}&controls=0&playsinline=1&disablekb=1`
+  preview.append(frame)
 }
