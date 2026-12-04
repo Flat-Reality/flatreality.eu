@@ -920,6 +920,7 @@ body:before{display:none!important}.mobile-loader{display:none}.ext{display:inli
   font-weight: 700;
 }
 
+a.phantom-media-card img { object-fit: contain; }
 a.phantom-media-card:hover strong { text-decoration: underline; }
 
 @media (min-width: 801px) {
