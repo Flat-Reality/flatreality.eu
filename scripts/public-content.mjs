@@ -1,6 +1,7 @@
 import { services, workflowSteps } from '../src/partners-outsourcing-data.js'
 
 import { fixedPriceCatalog } from '../src/partners-fixed-price.js'
+import { phantomTechnologyCards } from '../src/phantom-ui.js'
 
 export function publicContent(escape, news) {
   const games = `
@@ -43,6 +44,7 @@ export function publicContent(escape, news) {
       <p>Flat Reality Partners is the B2B division of Flat Reality. We help game studios and creative teams with game development, Unity tools and production support through defined deliverables, production modules and ongoing collaboration.</p>
       <nav aria-label="Partner services"><a href="/partners/outsourcing/">Outsourcing and capabilities</a><a href="/partners/outsourcing/retainer-plus/">Retainer Plus</a><a href="/partners/case-studies/">Case studies</a><a href="/partners/network/independent-partner/">Independent Partner network</a></nav>
       <section><h2>Game development capabilities</h2>${capabilities}</section>
+      <section><h2>Technologies</h2><ul>${phantomTechnologyCards.map(({ title, href }) => `<li><a href="${href}">${title}</a></li>`).join('')}</ul></section>
       <p>Contact <a href="mailto:contact@flatreality.eu">contact@flatreality.eu</a>.</p>
     </main>`,
     outsourcing: `<main>

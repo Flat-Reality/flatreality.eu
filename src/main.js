@@ -3,6 +3,8 @@ import { changeLanguage, chooseInitialLanguage, currentLanguage, localize } from
 import { andyScarlett } from './channel-authors.js'
 import { healthcareBody, healthcareSeo } from './rainheart-healthcare.js'
 import { publishingMain, publishingSeo } from './publishing.js'
+import { bindPhantomPreview, phantomTechnologyCards, phantomUiBody, phantomUiPath, phantomUiSeo } from './phantom-ui.js'
+import { studioGameCards } from './studio-game-cards.js'
 import './style.css'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
@@ -85,7 +87,7 @@ function channel(partners = false) {
 function studio() {
   return `<div class="site studio" id="top">${header()}<main class="page-surface">
     <section class="hero" data-hero><article class="hero-slide hero-slide--rain active"><img src="${A}/images/RAINHEARTCover.jpg" alt="RAIN HEART"><div class="scrim"></div><div class="studio-hero-copy rain-hero-copy"><img src="${A}/logos/RAINHEARTLogo.png" alt="RAIN HEART"><h1>Teaser announcement for a new psychological horror about identity</h1><a class="outline outline--white" href="https://rainheart.flatreality.eu" target="_blank">Add to Wishlist</a></div></article><article class="hero-slide"><img src="${A}/images/TheNickCover.jpeg" alt=""><div class="scrim"></div><div class="studio-hero-copy"><img src="${A}/logos/TheNickLogo.png" alt="The Nick"><h1>Meta Horror is awaiting an update...</h1><a class="outline outline--white" href="https://thenick.flatreality.eu" target="_blank">Jump to website</a></div></article></section>
-    <section class="made"><h2>Made by <em>us</em></h2><div class="wide-track"><a class="game-card" href="https://thenick.flatreality.eu" target="_blank"><video autoplay muted loop playsinline poster="${A}/images/TheNickCover.jpeg"><source src="${A}/videos/TheNick.MP4" type="video/mp4"></video><span class="platforms"><img src="${A}/icons/windows-white-icon 1.png"><img src="${A}/icons/SteamDeckLightIcon.png"><img src="${A}/icons/AppleLightIcon.png"></span><strong>The Nick (Legacy) ${ext}</strong></a><a class="game-card" href="https://store.steampowered.com/app/4397540/RAIN_HEART/" target="_blank"><img src="${A}/images/RAINHEARTCover.jpg" alt="RAIN HEART"><span class="platforms platforms--rain"><img src="${A}/icons/windows-white-icon 1.png" alt="Windows"><img src="${A}/icons/SteamDeckLightIcon.png" alt="Steam Deck"><img src="${A}/icons/AppleLightIcon.png" alt="macOS"><img class="platform-icon--xbox" src="${A}/icons/XboxBlackIcon.png" alt="XBOX"></span><b class="coming">Coming In 2027</b><strong>RAIN HEART ${ext}</strong></a></div></section>
+    <section class="made"><h2>Made by <em>us</em></h2><div class="wide-track">${studioGameCards()}</div></section>
     <section class="motto"><img src="${A}/images/MAD_GAMES_SHOW-SABADO-TARDE-2539-scaled.jpg" alt=""><div></div><h2>Games Should Say<br>Something</h2></section>
     <section class="about"><h2>Independent Expressive <em>Games</em></h2><div class="about-copy"><p>Founded in 2019, Flat Reality is an european game studio creating expressive games that leave a lasting impression.</p><p>We believe games are one of the most powerful forms of storytelling. Through gameplay, atmosphere, music, and narrative, we create experiences that explore meaningful ideas and evoke genuine emotion.</p><p>Every project begins with the same simple belief that games should say something.</p></div><h2 class="values-title">What Sets Us <em>Apart</em></h2><div class="values"><article><h3>To Tell Something</h3><p>Every game deserves a reason to exist. We create experiences that leave players with something to think about long after the credits roll.</p></article><article><h3>Be genuinely expressive</h3><p>We value honest ideas over safe ideas. The games we make should reflect curiosity, emotion, and a clear creative voice.</p></article><article><h3>People Come First</h3><p>Behind every great game are people. We foster a culture of respect, trust, and support where everyone has the freedom to do their best work.</p></article><article><h3>Build With Integrity</h3><p>Every game deserves a reason to exist. We create experiences that leave players with something to think about long after the credits roll.</p></article></div></section>
     <section class="location"><video autoplay muted loop playsinline><source src="${A}/videos/Madrid.mp4" type="video/mp4"></video><div class="scrim"></div><div><h2>Madrid, Spain</h2><p><b>Location • Headquarters</b><br><br>Here, under the sunny skies, is where our headquarters are located. Embracing culture and diversity, we are inspired to create and work.</p></div></section>
@@ -95,12 +97,26 @@ function studio() {
 
 function partnerCard(title, href, media = '', cls = '') { return `<a class="service-card ${cls}" href="${href}" data-route>${media}<strong>${title} ${ext}</strong></a>` }
 
+function technologyCard({ title, href, image, preview }) {
+  if (preview) return `<article class="service-card technology-card--dialogue">
+    <div class="technology-card__preview" data-phantom-preview>
+      <a href="${href}" aria-label="Dialogue System" data-route><img src="${image}" alt="" loading="lazy"></a>
+    </div>
+    <div class="technology-card__caption">
+      <a href="${href}" data-route><strong>${title} ${ext}</strong></a>
+      <button type="button" class="technology-card__toggle" data-phantom-preview-toggle hidden>Pause preview</button>
+    </div>
+  </article>`
+  if (image) return partnerCard(title, href, `<img src="${image}" alt="" loading="lazy">`, 'technology-card--pixel')
+  return partnerCard(title, href, `<div class="technology-card__brand phantom-graphite"><img src="${A}/icons/PhantomUIIcon.png" alt="" loading="lazy"></div>`, 'dark technology-card--phantom')
+}
+
 function partners() {
   return `<div class="site partners" id="top">${header(true)}<main class="page-surface">
     <section class="partners-hero"><video autoplay muted loop playsinline><source src="${A}/videos/PartnersIntro.mp4" type="video/mp4"></video><div class="scrim"></div><div class="partners-hero-copy"><h1>Create More.<br>Manage Less.</h1><a class="outline outline--white" href="#contact">Contact us</a></div><nav><a href="#outsourcing">Outsourcing ${ext}</a><a href="#technologies">Technologies ${ext}</a><a href="#network">Network ${ext}</a></nav></section>
     <section class="partner-intro"><h2>Designed for creative work</h2><p>Flat Reality Partners is the B2B division of Flat Reality, helping game studios and creative teams build better products through modular services, technologies and trusted partnerships. From game development and Unity tools to production infrastructure, we create solutions that let creators focus on creating—not managing.</p><div class="logos logos--partners"><img src="${A}/logos/Valve logo 1.png" alt="Valve"><img src="${A}/logos/Unity Logo.png" alt="Unity"><b>GS</b><b>ST–RV</b></div></section>
     <section class="services" id="outsourcing"><header><img src="${A}/icons/PartnersIcon.png"><h2>Outsourcing</h2></header><p>Flexible game development and production support.</p><div class="service-track">${partnerCard('Browse our services',partnersHref('/outsourcing'))}${partnerCard('Retainer+',partnersHref('/outsourcing/retainer-plus'),`<video autoplay muted loop playsinline><source src="${A}/videos/RetainerPlusBG.mp4" type="video/mp4"></video>`,'dark')}</div></section>
-    <section class="services" id="technologies"><header><img src="${A}/icons/PartnersIcon.png"><h2>Technologies</h2></header><p>Tools that simplify development and empower creators.</p><div class="service-track">${partnerCard('Phantom UI: Dialogue System',partnersHref('/tech/phantomui'),'<i class="phantom"></i>','dark')}${partnerCard('Emerald Core',partnersHref('/tech'),'<i class="emerald"></i>')}</div></section>
+    <section class="services" id="technologies"><header><img src="${A}/icons/PartnersIcon.png"><h2>Technologies</h2></header><p>Tools that simplify development and empower creators.</p><div class="service-track">${phantomTechnologyCards.map(technologyCard).join('')}</div></section>
     <section class="services" id="network"><header><img src="${A}/icons/PartnersIcon.png"><h2>Network</h2></header><p>A trusted ecosystem of independent professionals and partners.</p><div class="service-track">${partnerCard('Apply to be an Independent Partner',partnersHref('/network/independent-partner'),`<img src="${A}/images/IPkeyart.png" alt="An independent creator facing a city of tall architectural structures">`)}${partnerCard('Browse our Careers','https://www.linkedin.com/company/flatreality/jobs/')}</div></section>
     <section class="contact" id="contact"><h2>Contact us directly</h2><a href="mailto:contact@flatreality.eu"><img src="${A}/icons/EmailDarkIcon.png"><span>contact@flatreality.eu</span>${ext}</a><a href="https://www.upwork.com/agencies/1978795012604336421/" target="_blank"><img src="${A}/icons/upwork_icon_231982 1.png"><span>Flat Reality Partners</span>${ext}</a></section>
     ${channel(true)}
@@ -136,8 +152,7 @@ const catalogPages = {
   '/outsourcing/game-vision-pack': ['Game Vision Pack','A focused foundation for positioning, scope and creative direction.'],
   '/outsourcing/retainer': ['Retainer+','Reliable, ongoing production capacity without management overhead.'],
   '/outsourcing/retainerplus': ['Retainer+','Reliable, ongoing production capacity without management overhead.'],
-  '/tech': ['Technologies','Tools that simplify development and empower creators.'],
-  '/tech/phantomui': ['Phantom UI','Dialogue systems and production-ready UI technology for Unity.']
+  '/tech': ['Technologies','Tools that simplify development and empower creators.']
 }
 
 function catalogPage(path) {
@@ -356,6 +371,7 @@ function bind() {
   document.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>cookies(true))
   const hero=document.querySelector('[data-hero]')
   if(hero)bindHeroCarousel(hero,signal)
+  bindPhantomPreview(currentLanguage() === 'es' ? translate : value => value, signal)
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});document.querySelectorAll('section,.values article').forEach(x=>io.observe(x))
 }
 
@@ -369,6 +385,7 @@ function render(){document.body.classList.remove('leaving');document.documentEle
   else if(partnerRoute==='/outsourcing/new-inquiry'){page=inquiryPage();seo={title:'Start a Project | Flat Reality Partners',description:'Tell Flat Reality Partners about your game development project.',canonical:'https://flatreality.eu/partners/outsourcing/new-inquiry/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-partners theme-inquiry';afterRender=initInquiry}
   else if(partnerRoute==='/outsourcing'){page=outsourcingPage({header,footer,partnersHref});seo={title:'Game Development Outsourcing & Production Services | Flat Reality Partners',description:'Flexible game development outsourcing for indie studios and creative teams. Explore Unity development, game design, art, audio and production support.',canonical:'https://flatreality.eu/partners/outsourcing/'};document.body.className='theme-partners';afterRender=initOutsourcing}
   else if(partnerRoute==='/network/independent-partner'){page=independentPartnerPage({header,footer});seo=independentPartnerSeo;document.body.className='theme-partners'}
+  else if(p===phantomUiPath.slice(0,-1)){page=`<div class="site partners phantom-ui" id="top">${header(true)}<main class="page-surface">${phantomUiBody()}</main>${footer()}</div>`;seo=phantomUiSeo;document.body.className='theme-partners'}
   else if(partnerRoute!==null){page=partnerRoute==='/'?partners():catalogPage(partnerRoute);seo={title:partnerRoute==='/'?'Flat Reality Partners - Create More. Manage Less.':`${catalogPages[partnerRoute]?.[0]||'FR Partners'} - Flat Reality Partners`,description:catalogPages[partnerRoute]?.[1]||'Creative production services and technologies from Flat Reality Partners.',canonical:`https://flatreality.eu/partners${partnerRoute==='/'?'/':`${partnerRoute}/`}`,robots:partnerRoute==='/'?undefined:'noindex, follow'};document.body.className='theme-partners';afterRender=()=>hydrateHomeChannel(true)}
   else if(host==='thenick.flatreality.eu'){page=productPlaceholder('The Nick');seo={title:'The Nick - Flat Reality',description:'Meta Horror is awaiting an update.',canonical:'https://thenick.flatreality.eu/',robots:'noindex, follow'};document.body.className='theme-studio'}
   else if(host==='rainheart.flatreality.eu'){page=productPlaceholder('RAIN HEART');seo={title:'RAIN HEART - Flat Reality',description:'A psychological horror about identity from Flat Reality.',canonical:'https://rainheart.flatreality.eu/',robots:'noindex, follow'};document.body.className='theme-studio'}

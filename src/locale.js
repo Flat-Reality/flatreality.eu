@@ -1,4 +1,53 @@
 const translations = `
+Phantom UI - Unity Tools for Pixel Art and Horror — Flat Reality Partners|Phantom UI - Herramientas de Unity para pixel art y terror · Flat Reality Partners
+Build pixel-art and horror games faster in Unity with Phantom UI. Explore Pixel Editor, Dialogue System and Game Intro from Flat Reality Partners.|Crea juegos de pixel art y terror más rápido en Unity con Phantom UI. Descubre Pixel Editor, Dialogue System y Game Intro de Flat Reality Partners.
+Build pixel-art and horror games faster in Unity.|Crea juegos de pixel art y terror más rápido en Unity.
+Explore the tools|Explorar las herramientas
+Phantom UI tools|Herramientas de Phantom UI
+Purchase on Unity Asset Store|Comprar en Unity Asset Store
+Keep pixel edits inside Unity.|Edita tus píxeles sin salir de Unity.
+Open sprites, sprite sheets and textures directly in the Unity Editor. Paint with a brush, fill an area, erase pixels or sample colors from the original art.|Abre sprites, hojas de sprites y texturas directamente en el editor de Unity. Pinta con el pincel, rellena áreas, borra píxeles o toma muestras de color del original.
+Recolor a pickup icon or clean up a sprite sheet without interrupting your work in the scene.|Cambia el color del icono de un objeto recogible o retoca una hoja de sprites sin interrumpir el trabajo en la escena.
+Select|Selecciona
+Open a texture from the Inspector or the Assets menu.|Abre una textura desde el Inspector o el menú Assets.
+Paint|Pinta
+Choose a cell size, sample a color and edit on the pixel grid.|Elige el tamaño de celda, toma una muestra de color y edita sobre la cuadrícula de píxeles.
+Save|Guarda
+Overwrite the PNG or save a copy. Unity reimports the result automatically.|Sobrescribe el PNG o guarda una copia. Unity vuelve a importar el resultado automáticamente.
+The Pixel Editor workspace in Unity.|Espacio de trabajo de Pixel Editor en Unity.
+Unity Editor extension. No third-party runtime dependencies.|Extensión del editor de Unity. Sin dependencias de terceros en tiempo de ejecución.
+Give every line its own pace.|Dale a cada línea su propio ritmo.
+Build dialogue with TextMeshPro, typewriter text, character portraits and sound. Keep lines in reusable ScriptableObjects and use Unity Localization for translated dialogue.|Crea diálogos con TextMeshPro, efecto de escritura, retratos y sonido. Guarda las líneas en ScriptableObjects reutilizables y usa Unity Localization para traducirlas.
+Give a horror encounter a voice by revealing a warning line by line, pairing it with the speaker’s portrait and switching the text with the player’s language.|Dale voz a un encuentro de terror mostrando una advertencia línea a línea con el retrato del personaje y el texto en el idioma del jugador.
+A dialogue scene with a character portrait and on-screen text.|Escena de diálogo con un retrato y texto en pantalla.
+Built-in and URP. HDRP is listed as incompatible.|Built-in y URP. HDRP figura como incompatible.
+TextMeshPro and Unity Localization support. No third-party dependencies included.|Compatible con TextMeshPro y Unity Localization. El paquete no incluye dependencias de terceros.
+Watch the trailer|Ver el tráiler
+Dialogue System trailer|Tráiler de Dialogue System
+Pause preview|Pausar vista previa
+Play preview|Reproducir vista previa
+Tools that simplify development and empower creators.|Herramientas para simplificar el desarrollo y facilitar el trabajo creativo.
+Set the mood before the menu.|Crea ambiente antes de llegar al menú.
+Play a skippable intro after the Unity splash screen. Add it to your existing startup scene and set when it plays and how players can skip it.|Reproduce una introducción que se puede saltar después de la pantalla de inicio de Unity. Añádela a tu escena inicial y configura cuándo se reproduce y cómo saltarla.
+Video|Vídeo
+Play a studio bumper and continue when the clip ends.|Reproduce la cortinilla del estudio y continúa cuando termine el vídeo.
+Show an animated logo or a short pixel-art loop for a set duration.|Muestra un logotipo animado o un bucle breve de pixel art durante el tiempo que elijas.
+Still image|Imagen fija
+Hold a title card or studio credit on screen before continuing.|Deja en pantalla el título o los créditos del estudio antes de continuar.
+The Game Intro setup wizard in Unity.|Asistente de configuración de Game Intro en Unity.
+Unity Input System, Unity UI and TextMeshPro.|Unity Input System, Unity UI y TextMeshPro.
+Unity version in Asset Store|Versión de Unity en Asset Store
+Render pipelines|Canalizaciones de renderizado
+Built-in, URP and HDRP|Built-in, URP y HDRP
+Requirements|Requisitos
+License|Licencia
+Extension Asset · Standard Unity Asset Store EULA|Extension Asset · EULA estándar de Unity Asset Store
+Used in|Utilizado en
+Setup and support|Instalación y soporte
+Flat Reality Partners on Unity Asset Store|Flat Reality Partners en Unity Asset Store
+Download Unity Hub|Descargar Unity Hub
+Unity’s package import guide|Guía de importación de paquetes de Unity
+Contact support|Contactar con soporte
 Flat Reality does not currently offer full-scale publishing or have a standard submission process. We can review your pitch individually if your game reflects who we are and brings our vision to life: Games Should Say Something.|Por el momento, Flat Reality no ofrece servicios integrales de publicación ni cuenta con un proceso estándar para recibir propuestas. Podemos valorar tu propuesta de forma individual si tu juego refleja quiénes somos y da vida a nuestra visión: Games Should Say Something.
 We do not currently offer a full range of publishing services or funding, but we may be able to help with:|Por ahora no ofrecemos un catálogo completo de servicios de publicación ni financiación, pero podemos ayudarte en lo siguiente:
 Marketing support and release preparation|Apoyo de marketing y preparación del lanzamiento
