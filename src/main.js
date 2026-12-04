@@ -108,7 +108,7 @@ function technologyCard({ title, href, image, preview }) {
     </div>
   </article>`
   if (image) return partnerCard(title, href, `<img src="${image}" alt="" loading="lazy">`, 'technology-card--pixel')
-  return partnerCard(title, href, `<div class="technology-card__brand phantom-graphite"><img src="${A}/icons/PhantomUIIcon.png" alt="" loading="lazy"></div>`, 'dark technology-card--phantom')
+  return partnerCard(`<img class="technology-card__logo" src="${A}/icons/PhantomUIIcon.png" alt="" loading="lazy"><span>${title}</span>`, href, '', 'technology-card--phantom')
 }
 
 function partners() {
