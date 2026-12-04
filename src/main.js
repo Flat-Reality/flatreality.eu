@@ -5,6 +5,7 @@ import { healthcareBody, healthcareSeo } from './rainheart-healthcare.js'
 import { publishingMain, publishingSeo } from './publishing.js'
 import { bindPhantomPreview, phantomTechnologyCards, phantomUiBody, phantomUiPath, phantomUiSeo } from './phantom-ui.js'
 import { studioGameCards } from './studio-game-cards.js'
+import { linkIcon as ext } from './site-icons.js'
 import './style.css'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
@@ -20,7 +21,6 @@ import privacyPolicyText from './privacy-policy-en.txt?raw'
 import { caseStudyPage, findCaseStudy, caseStudyCover, initCaseStudy, portfolioPage } from './case-studies.js'
 
 const A = '/assets'
-const ext = `<span class="ext" aria-hidden="true"><img src="${A}/icons/LinkIcon.png" alt=""></span>`
 const host = location.hostname.toLowerCase()
 const localHost = host === 'localhost' || host === '127.0.0.1'
 let pageEvents

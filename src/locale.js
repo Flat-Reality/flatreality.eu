@@ -5,20 +5,18 @@ Build pixel-art and horror games faster in Unity.|Crea juegos de pixel art y ter
 Explore the tools|Explorar las herramientas
 Phantom UI tools|Herramientas de Phantom UI
 Purchase on Unity Asset Store|Comprar en Unity Asset Store
-Keep pixel edits inside Unity.|Edita tus píxeles sin salir de Unity.
-Open sprites, sprite sheets and textures directly in the Unity Editor. Paint with a brush, fill an area, erase pixels or sample colors from the original art.|Abre sprites, hojas de sprites y texturas directamente en el editor de Unity. Pinta con el pincel, rellena áreas, borra píxeles o toma muestras de color del original.
-Recolor a pickup icon or clean up a sprite sheet without interrupting your work in the scene.|Cambia el color del icono de un objeto recogible o retoca una hoja de sprites sin interrumpir el trabajo en la escena.
+Every pixel, right in Unity.|Cada píxel, en Unity.
+Recolor a pickup icon, touch up a sprite sheet or paint directly on a texture in the Unity Editor.|Cambia el color de un icono, retoca una hoja de sprites o pinta directamente sobre una textura en el editor de Unity.
 Select|Selecciona
-Open a texture from the Inspector or the Assets menu.|Abre una textura desde el Inspector o el menú Assets.
+Open a texture from the Inspector.|Abre una textura desde el Inspector.
 Paint|Pinta
-Choose a cell size, sample a color and edit on the pixel grid.|Elige el tamaño de celda, toma una muestra de color y edita sobre la cuadrícula de píxeles.
+Brush, fill or erase on the pixel grid.|Pinta, rellena o borra sobre la cuadrícula.
 Save|Guarda
-Overwrite the PNG or save a copy. Unity reimports the result automatically.|Sobrescribe el PNG o guarda una copia. Unity vuelve a importar el resultado automáticamente.
+Update the PNG or save a copy.|Actualiza el PNG o guarda una copia.
 The Pixel Editor workspace in Unity.|Espacio de trabajo de Pixel Editor en Unity.
 Unity Editor extension. No third-party runtime dependencies.|Extensión del editor de Unity. Sin dependencias de terceros en tiempo de ejecución.
-Give every line its own pace.|Dale a cada línea su propio ritmo.
-Build dialogue with TextMeshPro, typewriter text, character portraits and sound. Keep lines in reusable ScriptableObjects and use Unity Localization for translated dialogue.|Crea diálogos con TextMeshPro, efecto de escritura, retratos y sonido. Guarda las líneas en ScriptableObjects reutilizables y usa Unity Localization para traducirlas.
-Give a horror encounter a voice by revealing a warning line by line, pairing it with the speaker’s portrait and switching the text with the player’s language.|Dale voz a un encuentro de terror mostrando una advertencia línea a línea con el retrato del personaje y el texto en el idioma del jugador.
+Give the silence a voice.|Dale voz al silencio.
+Reveal a warning piece by piece with a typewriter effect, a character portrait and TextMeshPro. Use Unity Localization to deliver it in the player’s language.|Revela una advertencia poco a poco con efecto de escritura, el retrato del personaje y TextMeshPro. Usa Unity Localization para mostrarla en el idioma del jugador.
 A dialogue scene with a character portrait and on-screen text.|Escena de diálogo con un retrato y texto en pantalla.
 Built-in and URP. HDRP is listed as incompatible.|Built-in y URP. HDRP figura como incompatible.
 TextMeshPro and Unity Localization support. No third-party dependencies included.|Compatible con TextMeshPro y Unity Localization. El paquete no incluye dependencias de terceros.
@@ -27,15 +25,16 @@ Dialogue System trailer|Tráiler de Dialogue System
 Pause preview|Pausar vista previa
 Play preview|Reproducir vista previa
 Tools that simplify development and empower creators.|Herramientas para simplificar el desarrollo y facilitar el trabajo creativo.
-Set the mood before the menu.|Crea ambiente antes de llegar al menú.
-Play a skippable intro after the Unity splash screen. Add it to your existing startup scene and set when it plays and how players can skip it.|Reproduce una introducción que se puede saltar después de la pantalla de inicio de Unity. Añádela a tu escena inicial y configura cuándo se reproduce y cómo saltarla.
+Set the tone before the menu.|Marca el tono antes del menú.
+Add a skippable intro to your startup scene and play it after the Unity splash screen.|Añade una introducción que se pueda saltar a tu escena inicial y reprodúcela después de la pantalla de inicio de Unity.
 Video|Vídeo
-Play a studio bumper and continue when the clip ends.|Reproduce la cortinilla del estudio y continúa cuando termine el vídeo.
-Show an animated logo or a short pixel-art loop for a set duration.|Muestra un logotipo animado o un bucle breve de pixel art durante el tiempo que elijas.
+Play a studio bumper.|Reproduce la cortinilla del estudio.
+Loop a pixel-art logo.|Reproduce un logotipo de pixel art en bucle.
 Still image|Imagen fija
-Hold a title card or studio credit on screen before continuing.|Deja en pantalla el título o los créditos del estudio antes de continuar.
+Hold a title card.|Deja el título en pantalla.
 The Game Intro setup wizard in Unity.|Asistente de configuración de Game Intro en Unity.
 Unity Input System, Unity UI and TextMeshPro.|Unity Input System, Unity UI y TextMeshPro.
+Compatibility and requirements|Compatibilidad y requisitos
 Unity version in Asset Store|Versión de Unity en Asset Store
 Render pipelines|Canalizaciones de renderizado
 Built-in, URP and HDRP|Built-in, URP y HDRP

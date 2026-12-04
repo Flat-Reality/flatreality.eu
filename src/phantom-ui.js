@@ -1,4 +1,5 @@
 import { studioGameCards } from './studio-game-cards.js'
+import { linkIcon } from './site-icons.js'
 
 const origin = 'https://flatreality.eu'
 const media = '/assets/phantom-ui'
@@ -16,13 +17,12 @@ export const phantomTools = [
   {
     id: 'pixel-editor',
     name: 'Pixel Editor',
-    tagline: 'Keep pixel edits inside Unity.',
-    description: 'Open sprites, sprite sheets and textures directly in the Unity Editor. Paint with a brush, fill an area, erase pixels or sample colors from the original art.',
-    example: 'Recolor a pickup icon or clean up a sprite sheet without interrupting your work in the scene.',
+    tagline: 'Every pixel, right in Unity.',
+    description: 'Recolor a pickup icon, touch up a sprite sheet or paint directly on a texture in the Unity Editor.',
     steps: [
-      ['Select', 'Open a texture from the Inspector or the Assets menu.'],
-      ['Paint', 'Choose a cell size, sample a color and edit on the pixel grid.'],
-      ['Save', 'Overwrite the PNG or save a copy. Unity reimports the result automatically.'],
+      ['Select', 'Open a texture from the Inspector.'],
+      ['Paint', 'Brush, fill or erase on the pixel grid.'],
+      ['Save', 'Update the PNG or save a copy.'],
     ],
     image: `${media}/pixel-editor-workspace.jpg`,
     imageHeight: 800,
@@ -35,9 +35,8 @@ export const phantomTools = [
   {
     id: 'dialogue-system',
     name: 'Dialogue System',
-    tagline: 'Give every line its own pace.',
-    description: 'Build dialogue with TextMeshPro, typewriter text, character portraits and sound. Keep lines in reusable ScriptableObjects and use Unity Localization for translated dialogue.',
-    example: 'Give a horror encounter a voice by revealing a warning line by line, pairing it with the speaker’s portrait and switching the text with the player’s language.',
+    tagline: 'Give the silence a voice.',
+    description: 'Reveal a warning piece by piece with a typewriter effect, a character portrait and TextMeshPro. Use Unity Localization to deliver it in the player’s language.',
     image: `${media}/dialogue-system.jpg`,
     imageHeight: 675,
     imageCaption: 'A dialogue scene with a character portrait and on-screen text.',
@@ -49,12 +48,12 @@ export const phantomTools = [
   {
     id: 'game-intro',
     name: 'Game Intro',
-    tagline: 'Set the mood before the menu.',
-    description: 'Play a skippable intro after the Unity splash screen. Add it to your existing startup scene and set when it plays and how players can skip it.',
+    tagline: 'Set the tone before the menu.',
+    description: 'Add a skippable intro to your startup scene and play it after the Unity splash screen.',
     steps: [
-      ['Video', 'Play a studio bumper and continue when the clip ends.'],
-      ['GIF', 'Show an animated logo or a short pixel-art loop for a set duration.'],
-      ['Still image', 'Hold a title card or studio credit on screen before continuing.'],
+      ['Video', 'Play a studio bumper.'],
+      ['GIF', 'Loop a pixel-art logo.'],
+      ['Still image', 'Hold a title card.'],
     ],
     image: `${media}/game-intro.jpg`,
     imageHeight: 800,
@@ -82,47 +81,51 @@ export const phantomUiSeo = {
 }
 
 function toolSection(tool) {
-  return `<section class="phantom-tool" id="${tool.id}" aria-labelledby="${tool.id}-title">
+  const stepsTag = tool.id === 'pixel-editor' ? 'ol' : 'ul'
+  return `<section class="phantom-tool phantom-tool--${tool.id}" id="${tool.id}" aria-labelledby="${tool.id}-title">
     <div class="phantom-tool__layout">
-      <div class="phantom-tool__copy">
-        <h2 id="${tool.id}-title">${tool.name}</h2>
-        <p class="phantom-tool__tagline">${tool.tagline}</p>
-        <p>${tool.description}</p>
-        ${tool.example ? `<p>${tool.example}</p>` : ''}
-        <div class="phantom-tool__actions">
-          <a class="outline" href="${tool.store}">${purchase}</a>
-          ${tool === dialogue ? `<a class="phantom-text-link" href="${trailer}">Watch the trailer</a>` : ''}
+      <header class="phantom-tool__copy">
+        <div>
+          <h2 id="${tool.id}-title">${tool.name}</h2>
+          <p class="phantom-tool__tagline">${tool.tagline}</p>
         </div>
-      </div>
+        <div>
+          <p class="phantom-tool__description">${tool.description}</p>
+          <div class="phantom-tool__actions">
+            <a class="outline" href="${tool.store}"><span>${purchase}</span>${linkIcon}</a>
+            ${tool === dialogue ? `<a class="phantom-text-link" href="${trailer}"><span>Watch the trailer</span>${linkIcon}</a>` : ''}
+          </div>
+        </div>
+      </header>
       <figure class="phantom-tool__media">
         <img src="${tool.image}" width="1200" height="${tool.imageHeight}" alt="" loading="lazy" decoding="async">
         <figcaption>${tool.imageCaption}</figcaption>
       </figure>
     </div>
-    ${tool.steps ? `<ol class="phantom-tool__steps">${tool.steps.map(([title, detail]) =>
-      `<li><h3>${title}</h3><p>${detail}</p></li>`).join('')}</ol>` : ''}
-    <dl class="phantom-tool__specs">
-      <div><dt>Unity version in Asset Store</dt><dd>${tool.unity}</dd></div>
-      <div><dt>Render pipelines</dt><dd>${tool.pipelines}</dd></div>
-      <div><dt>Requirements</dt><dd>${tool.requirements}</dd></div>
-      <div><dt>License</dt><dd>${standardLicense}</dd></div>
-    </dl>
+    ${tool.steps ? `<${stepsTag} class="phantom-tool__steps">${tool.steps.map(([title, detail]) =>
+      `<li><h3>${title}</h3><p>${detail}</p></li>`).join('')}</${stepsTag}>` : ''}
+    <details class="phantom-tool__details">
+      <summary>Compatibility and requirements</summary>
+      <dl class="phantom-tool__specs">
+        <div><dt>Unity version in Asset Store</dt><dd>${tool.unity}</dd></div>
+        <div><dt>Render pipelines</dt><dd>${tool.pipelines}</dd></div>
+        <div><dt>Requirements</dt><dd>${tool.requirements}</dd></div>
+        <div><dt>License</dt><dd>${standardLicense}</dd></div>
+      </dl>
+    </details>
   </section>`
 }
 
 export function phantomUiBody() {
-  return `<section class="phantom-hero">
-    <div class="phantom-hero__copy">
-      <h1>Phantom UI</h1>
+  return `<section class="partners-hero phantom-hero">
+    <div class="partners-hero-copy">
+      <h1><img src="${logo}" width="176" height="176" alt=""><span>Phantom UI</span></h1>
       <p>Build pixel-art and horror games faster in Unity.</p>
-      <a class="outline" href="#tools">Explore the tools</a>
+      <a class="outline outline--white" href="#tools"><span>Explore the tools</span>${linkIcon}</a>
     </div>
-    <div class="phantom-hero__visual phantom-graphite">
-      <img src="${logo}" width="176" height="176" alt="">
-      <nav aria-label="Phantom UI tools">
-        ${phantomTools.map(tool => `<a href="#${tool.id}">${tool.name}<span aria-hidden="true">↓</span></a>`).join('')}
-      </nav>
-    </div>
+    <nav aria-label="Phantom UI tools">
+      ${phantomTools.map(tool => `<a href="#${tool.id}">${tool.name} ${linkIcon}</a>`).join('')}
+    </nav>
   </section>
   <div class="phantom-catalog" id="tools">
     ${phantomTools.map(toolSection).join('')}
@@ -134,10 +137,10 @@ export function phantomUiBody() {
   <section class="phantom-resources" aria-labelledby="phantom-resources-title">
     <h2 id="phantom-resources-title">Setup and support</h2>
     <div>
-      <a class="phantom-text-link" href="${assetStore}/publishers/96257">Flat Reality Partners on Unity Asset Store</a>
-      <a class="phantom-text-link" href="https://unity.com/download">Download Unity Hub</a>
-      <a class="phantom-text-link" href="https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/managing-packages-window/upm-ui-actions-ap/upm-ui-import">Unity’s package import guide</a>
-      <a class="phantom-text-link" href="mailto:support@flatreality.eu">Contact support</a>
+      <a class="phantom-text-link" href="${assetStore}/publishers/96257"><span>Flat Reality Partners on Unity Asset Store</span>${linkIcon}</a>
+      <a class="phantom-text-link" href="https://unity.com/download"><span>Download Unity Hub</span>${linkIcon}</a>
+      <a class="phantom-text-link" href="https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/managing-packages-window/upm-ui-actions-ap/upm-ui-import"><span>Unity’s package import guide</span>${linkIcon}</a>
+      <a class="phantom-text-link" href="mailto:support@flatreality.eu"><span>Contact support</span>${linkIcon}</a>
     </div>
   </section>`
 }

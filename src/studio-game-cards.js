@@ -1,5 +1,6 @@
+import { linkIcon as ext } from './site-icons.js'
+
 const A = '/assets'
-const ext = `<span class="ext" aria-hidden="true"><img src="${A}/icons/LinkIcon.png" alt=""></span>`
 
 const cards = {
   'the-nick': `<a class="game-card" href="https://thenick.flatreality.eu" target="_blank"><video autoplay muted loop playsinline poster="${A}/images/TheNickCover.jpeg"><source src="${A}/videos/TheNick.MP4" type="video/mp4"></video><span class="platforms"><img src="${A}/icons/windows-white-icon 1.png"><img src="${A}/icons/SteamDeckLightIcon.png"><img src="${A}/icons/AppleLightIcon.png"></span><strong>The Nick (Legacy) ${ext}</strong></a>`,
