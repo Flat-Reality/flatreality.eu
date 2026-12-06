@@ -296,6 +296,13 @@ for (const route of routes) {
   await writeFile(`${directory}/index.html`, renderRoute(route))
 }
 
+// Keep the app's privacy-policy URL stable while using the site's canonical policy page.
+for (const prefix of ['', 'es/']) {
+  const directory = `dist/${prefix}privacy-policy`
+  await mkdir(directory, { recursive: true })
+  await writeFile(`${directory}/index.html`, await readFile(`dist/${prefix}privacy/index.html`))
+}
+
 const notFound = template
   .replace(/<title>[^<]*<\/title>/, '<title>Page not found - Flat Reality</title>')
   .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, follow" />')
