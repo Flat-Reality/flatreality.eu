@@ -9,6 +9,7 @@ const from = "Flat Reality Channel <channel@flatreality.eu>";
 const origins = new Set([site, "https://www.flatreality.eu", "http://localhost:5173", "http://127.0.0.1:5173"]);
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const emailPattern = /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/;
+const topics = new Set(["all", "partners", "studio"]);
 type Delivery = { article_id: string; subscriber_id: string; article: Article; email: string; locale: string; token: string };
 
 function headers(req: Request) {
@@ -82,13 +83,9 @@ Deno.serve(async (req) => {
         if (error) throw new Error(error.code);
         return json({ ok: true });
       }
-      const { error } = await db.from(subscribers).update({ confirmed_at: new Date().toISOString() }).eq("token", token)
-        .is("confirmed_at", null).gte("requested_at", new Date(Date.now() - 86400000).toISOString());
+      const { data: confirmed, error } = await db.rpc("channel_newsletter_confirm", { p_token: token });
       if (error) throw new Error(error.code);
-      const { data, error: lookupError } = await db.from(subscribers).select("id")
-        .eq("token", token).not("confirmed_at", "is", null).maybeSingle();
-      if (lookupError) throw new Error(lookupError.code);
-      return data ? json({ ok: true }) : json({ error: "expired" }, 410);
+      return confirmed ? json({ ok: true }) : json({ error: "expired" }, 410);
     }
     if (action !== "channel-newsletter" && action !== "deliver") return json({ error: "not_found" }, 404);
     const { data: credentials, error } = await db.rpc("channel_newsletter_credentials");
@@ -108,9 +105,14 @@ Deno.serve(async (req) => {
     const body = JSON.parse(raw);
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
     const locale = body?.locale === "es" ? "es" : "en";
+    const topic = body?.topic ?? "all";
     if (body?.website) return json({ ok: true });
-    if (body?.consent !== true || email.length > 254 || !emailPattern.test(email)) return json({ error: "invalid_request" }, 400);
-    const { data: token, error: requestError } = await db.rpc("channel_newsletter_request", { p_email: email, p_locale: locale });
+    if (body?.consent !== true || email.length > 254 || !emailPattern.test(email) || !topics.has(topic)) {
+      return json({ error: "invalid_request" }, 400);
+    }
+    const { data: token, error: requestError } = await db.rpc("channel_newsletter_request", {
+      p_email: email, p_locale: locale, p_topic: topic,
+    });
     if (requestError?.code === "P4290") return json({ error: "rate_limit" }, 429);
     if (requestError) throw new Error(requestError.code);
     if (token) await send(key, email, newsletterEmail(locale, link("confirm", token, locale)), `channel-confirm/${token}`);

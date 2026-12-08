@@ -62,7 +62,11 @@ Discipline|Especialidad
 Flat Reality Channel newsletter|Boletín de Flat Reality Channel
 Manage your Flat Reality Channel subscription.|Gestiona tu suscripción a Flat Reality Channel.
 Get new posts by email|Recibe los nuevos artículos por correo
-New announcements and stories from Flat Reality Channel, straight to your inbox.|Recibe en tu correo los anuncios y las historias de Flat Reality Channel.
+Choose what you want to receive. We’ll send you the latest matching post once you confirm your subscription.|Elige qué quieres recibir. Te enviaremos el artículo más reciente de tu selección cuando confirmes la suscripción.
+What should we send you?|¿Qué quieres recibir?
+All news|Todas las noticias
+FR Partners only|Solo FR Partners
+Studio and games|Estudio y juegos
 Email address|Correo electrónico
 Subscribe|Suscribirme
 I agree to receive Flat Reality Channel emails and have read the|Acepto recibir correos de Flat Reality Channel y he leído la
@@ -77,7 +81,7 @@ Your subscription is confirmed.|Tu suscripción está confirmada.
 You’re unsubscribed.|Has cancelado tu suscripción.
 Open the link from your newsletter email to continue.|Abre el enlace del correo del boletín para continuar.
 This link has expired. You can subscribe again from the Channel page.|Este enlace ha caducado. Puedes volver a suscribirte desde la página de Flat Reality Channel.
-If you subscribe to Flat Reality Channel, we use your email address, preferred language and subscription confirmation date to send announcements about new posts. We use Supabase to store subscriptions and Resend to deliver the emails. You can withdraw your consent using the unsubscribe link in any newsletter.|Si te suscribes a Flat Reality Channel, usamos tu correo electrónico, tu idioma preferido y la fecha de confirmación de la suscripción para avisarte de nuevos artículos. Usamos Supabase para guardar las suscripciones y Resend para enviar los correos. Puedes retirar tu consentimiento con el enlace de baja de cualquier boletín.
+If you subscribe to Flat Reality Channel, we use your email address, preferred language, selected news category and subscription confirmation date to send you posts. We use Supabase to store subscriptions and Resend to deliver the emails. You can withdraw your consent using the unsubscribe link in any newsletter.|Si te suscribes a Flat Reality Channel, usamos tu correo electrónico, tu idioma preferido, la categoría de noticias elegida y la fecha de confirmación de la suscripción para enviarte artículos. Usamos Supabase para guardar las suscripciones y Resend para enviar los correos. Puedes retirar tu consentimiento con el enlace de baja de cualquier boletín.
 Language|Idioma
 All games|Todos los juegos
 Independent Partner|Colaborador independiente

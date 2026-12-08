@@ -58,7 +58,7 @@ If you contact Flat Reality, we process your email address, name, message, attac
 
 If you separately opt in while submitting a Partners inquiry, we may use your name and email address to send marketing news about opportunities for Flat Reality Partners. This is optional, does not affect our response to your inquiry, and may be withdrawn at any time through the unsubscribe method in a message or by contacting legal@flatreality.eu.
 
-If you subscribe to Flat Reality Channel, we use your email address, preferred language and subscription confirmation date to send announcements about new posts. We use Supabase to store subscriptions and Resend to deliver the emails. You can withdraw your consent using the unsubscribe link in any newsletter.
+If you subscribe to Flat Reality Channel, we use your email address, preferred language, selected news category and subscription confirmation date to send you posts. We use Supabase to store subscriptions and Resend to deliver the emails. You can withdraw your consent using the unsubscribe link in any newsletter.
 
 3.6. Purchases and platforms
 
