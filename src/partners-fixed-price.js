@@ -1,7 +1,6 @@
 const upworkIcon = '/assets/icons/upwork_icon_231982%201.png'
 const projectCatalog = 'https://www.upwork.com/services/product/'
 
-// Public listing prices and delivery estimates verified on November 30, 2026.
 export const fixedPriceOffers = [
   {
     id: 'game-design-consultation',
@@ -10,7 +9,7 @@ export const fixedPriceOffers = [
     description: 'Get expert feedback on your game, prototype or GDD in a 30–60 minute consultation, plus a PDF report with prioritized improvements.',
     url: projectCatalog + 'consulting-hr-an-expert-game-design-consultation-improvement-report-2090019185460074214',
     popular: true,
-    tiers: [{ name: 'Consultation & report', price: 39, days: 5 }]
+    tiers: [{ name: 'Consultation & report', price: 59, days: 5 }]
   },
   {
     id: 'game-concept-document',
@@ -19,7 +18,7 @@ export const fixedPriceOffers = [
     description: 'Turn an early idea into a clear game concept your team can evaluate, discuss and plan around.',
     url: projectCatalog + 'design-a-streamlined-game-concept-document-for-your-game-2091127052476764292',
     tiers: [
-      { name: 'Starter', price: 29, days: 3 },
+      { name: 'Starter', price: 49, days: 3 },
       { name: 'Standard', price: 89, days: 5 },
       { name: 'Advanced', price: 159, days: 10 }
     ]
@@ -31,7 +30,7 @@ export const fixedPriceOffers = [
     description: 'Give your team a production-ready PDF that defines the gameplay loop, mechanics, systems and progression.',
     url: projectCatalog + 'design-a-professional-game-design-document-gdd-2089785634962545420',
     tiers: [
-      { name: 'Starter', price: 39, days: 5 },
+      { name: 'Starter', price: 59, days: 5 },
       { name: 'Standard', price: 119, days: 10 },
       { name: 'Advanced', price: 249, days: 21 }
     ]
@@ -53,8 +52,8 @@ export function fixedPriceCatalog() {
             <h3 id="offer-${offer.id}">${offer.title}</h3>
             <p>${offer.description}</p>
             <div class="fixed-price__meta">
-              <b>${offer.tiers.length > 1 ? 'From ' : ''}$${offer.tiers[0].price}</b>
-              <span><img src="${upworkIcon}" alt="" width="20" height="20"> Upwork</span>
+              <b>From $${offer.tiers[0].price}</b>
+              <span><img src="${upworkIcon}" alt="Upwork" width="20" height="20"></span>
             </div>
             <span class="fixed-price__cta">View service <span aria-hidden="true">→</span></span>
           </div>
