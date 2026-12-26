@@ -1,3 +1,4 @@
+import { articleCategories, categoryName } from './channel-categories.js'
 import { andyScarlett } from './channel-authors.js'
 import { CHANNEL_ADMIN_ENDPOINT } from './lib/supabase-config.js'
 import { supabase } from './lib/supabase.js'
@@ -119,7 +120,7 @@ function renderArticleList(articles) {
     const category = document.createElement('small')
     const status = document.createElement('em')
     title.textContent = article.title
-    category.textContent = article.category.replace('-', ' ')
+    category.textContent = categoryName(article)
     status.textContent = article.status
     status.className = article.status
     label.append(title, category)
@@ -151,7 +152,10 @@ async function loadArticle(article) {
   customSlug = true
   cover = { url: article.cover_url || '', path: article.cover_path || '' }
   document.querySelector('[name=title]').value = article.title
-  document.querySelector('[name=category]').value = article.category
+  const categories = articleCategories(article)
+  for (const input of form.querySelectorAll('[name=categories]')) {
+    input.checked = categories.includes(input.value)
+  }
   document.querySelector('[name=slug]').value = article.slug
   document.querySelector('[name=published_at]').value = localDateValue(article.published_at || new Date())
   document.querySelector('[name=rain-heart]').checked = article.delivery_channels?.includes('rain-heart') || false
@@ -181,6 +185,15 @@ function newArticle() {
 
 async function saveArticle(status) {
   const form = document.querySelector('[data-channel-form]')
+  const categories = new FormData(form).getAll('categories')
+  if (!categories.length) {
+    form.querySelector('[name=categories]').focus()
+    showNotice('Select at least one category.', true)
+    return
+  }
+  // Keep the existing primary category for clients that only read one.
+  const primary = categories.indexOf(currentArticle?.category)
+  if (primary > 0) categories.unshift(...categories.splice(primary, 1))
   if (status === 'published' && !form.reportValidity()) return
   if (status === 'draft' && !form.elements.title.value.trim()) form.elements.title.value = 'Untitled transmission'
   if (!form.elements.slug.value.trim()) form.elements.slug.value = slugify(form.elements.title.value)
@@ -198,7 +211,7 @@ async function saveArticle(status) {
     const { article } = await adminRequest({
       action: 'save', id: currentArticle?.id, status,
       title: form.elements.title.value,
-      category: form.elements.category.value,
+      categories,
       slug: form.elements.slug.value,
       excerpt, content,
       cover_url: cover.url, cover_path: cover.path,

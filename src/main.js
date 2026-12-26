@@ -7,11 +7,14 @@ import { bindPhantomPreview, phantomTechnologyCards, phantomUiBody, phantomUiPat
 import { studioGameCards } from './studio-game-cards.js'
 import { linkIcon as ext } from './site-icons.js'
 import './style.css'
+import './rainheart.css'
+import { rainHeartBody, rainHeartSeo, bindRainHeart } from './rainheart.js'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
 const newsletterActionRoute = '/channel/newsletter'
 if (basePath(location.pathname).replace(/\/$/, '') !== newsletterActionRoute) initAnalytics()
-import { channelCategories, emptyChannelCard, hydrateArticle, hydrateChannelIndex, hydrateHomeChannel } from './channel.js'
+import { channelCategories } from './channel-categories.js'
+import { emptyChannelCard, hydrateArticle, hydrateChannelIndex, hydrateHomeChannel } from './channel.js'
 import { bindNewsletterAction, bindNewsletterForm, channelNewsletterForm, newsletterActionBody } from './newsletter.js'
 import { initOutsourcing, outsourcingPage } from './partners-outsourcing.js'
 import { initInquiry, inquiryPage } from './partners-inquiry.js'
@@ -63,7 +66,7 @@ function header(partners = false) {
     <a class="brand" href="${partners ? partnersHref('/') : studioHref('/')}" data-route><span class="brand-glow"><img src="${partners ? `${A}/logos/LogoBlackTransparent.png` : `${A}/logos/StudioLogo.png`}" alt=""></span><span>Flat Reality${partners ? ' <b>Partners</b>' : ''}</span></a>
     <nav class="nav"><a class="${!partners && !gamesActive ? 'active' : ''}" href="${studioHref('/')}" data-route>Studio</a><a class="${gamesActive ? 'active' : ''}" href="${studioHref('/games')}" data-menu="games" data-route>Games</a><a class="${partners ? 'active' : ''}" href="${partnersHref('/')}" data-menu="partners" data-route>FR Partners</a><a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer" data-menu="careers">Careers</a></nav>
     <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i></button>
-    <div class="mega" data-mega="games"><small>Games</small><a href="https://thenick.flatreality.eu" target="_blank">The Nick ${ext}</a><a href="https://store.steampowered.com/app/4397540/RAIN_HEART/" target="_blank">RAIN HEART ${ext}</a></div>
+    <div class="mega" data-mega="games"><small>Games</small><a href="https://thenick.flatreality.eu" target="_blank">The Nick ${ext}</a><a href="/games/rainheart/" target="_blank" rel="noopener">RAIN HEART ${ext}</a></div>
     <div class="mega" data-mega="partners"><small>FR Partners</small><a href="${partnersHref('/outsourcing')}" data-route>Outsourcing</a><a href="${partnersHref('/tech')}" data-route>Technologies</a><a href="${partnersHref('/#network')}" data-route>Network</a></div>
     <div class="mega" data-mega="careers"><small>Careers</small><a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer">Browse open roles ${ext}</a><a href="${partnersHref('/network/independent-partner')}" data-route>Prefer independent collaboration? Explore our Partner Network ${ext}</a></div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" inert>
@@ -79,19 +82,19 @@ function footer() {
   return `<footer class="footer" data-footer><div class="footer-brand"><img src="${A}/logos/LightTransparentLogo.png" alt=""><b>Flat Reality</b></div><div class="footer-cols"><div><h3>Sitemap</h3><a href="${studioHref('/')}" data-route>Studio</a><a href="${studioHref('/games/')}" data-route>Games</a><a href="${studioHref('/channel/')}" data-route>FR Channel</a><a href="${partnersHref('/')}" data-route>FR Partners</a><a href="${studioHref('/publishing/')}" data-route>Publishing</a><label class="footer-language"><span aria-hidden="true">${currentLanguage() === 'es' ? 'Idioma (ES)' : 'Language (EN)'}</span><select data-site-language aria-label="Language"><option value="en" lang="en"${currentLanguage() === 'en' ? ' selected' : ''}>English</option><option value="es" lang="es"${currentLanguage() === 'es' ? ' selected' : ''}>Español</option></select></label></div><div><h3>Get Help</h3><a href="mailto:contact@flatreality.eu">Contact</a><a href="${studioHref('/privacy/')}" data-route>Privacy</a><a href="/rainheart/healthcare/" data-route>Health Warning</a></div><div><h3>Our socials</h3><a href="https://www.linkedin.com/company/flatreality/" target="_blank">LinkedIn</a><a href="https://instagram.com/flat.reality" target="_blank">Instagram</a><a href="https://bsky.app/profile/flatreality.bsky.social" target="_blank">Bluesky</a><a href="https://www.tiktok.com/@flat.reality" target="_blank">TikTok</a><a href="https://discord.flatreality.eu" target="_blank">Discord</a><a href="https://www.youtube.com/channel/UCLTCUyuodEMx6v9jFJLUylg" target="_blank">YouTube</a><a href="https://www.threads.com/@flat.reality" target="_blank">Threads</a></div><div class="footer-place"><h3>Location</h3><a href="https://maps.google.com/?q=Madrid%2C+Spain">Madrid ${ext}</a></div></div><p class="copyright">© FLAT REALITY ENTERTAINMENT GROUP 2019 - 2026. All trademarks are the property of their respective owners.</p></footer>`
 }
 
-function channel(partners = false) {
+function channel(category) {
   const categoryLink = (slug, label, active) => `<a href="/channel/#${slug}" data-route>${active ? `<b>${label}</b>` : label}</a>`
-  return `<section class="channel"><h2>Flat Reality <em>Channel</em></h2><div class="channel-row"><nav>${categoryLink('studio', 'Studio', !partners)}${categoryLink('the-nick', 'The Nick', false)}${categoryLink('rain-heart', 'RAIN HEART', false)}${categoryLink('fr-partners', 'FR Partners', partners)}</nav><a class="outline small" href="/channel/" data-route>Explore more</a></div><div class="channel-track" data-home-channel>${emptyChannelCard()}</div></section>`
+  return `<section class="channel"><h2>Flat Reality <em>Channel</em></h2><div class="channel-row"><nav>${categoryLink('studio', 'Studio', category === 'studio')}${categoryLink('the-nick', 'The Nick', false)}${categoryLink('rain-heart', 'RAIN HEART', category === 'rain-heart')}${categoryLink('fr-partners', 'FR Partners', category === 'fr-partners')}</nav><a class="outline small" href="/channel/" data-route>Explore more</a></div><div class="channel-track" data-home-channel>${emptyChannelCard()}</div></section>`
 }
 
 function studio() {
   return `<div class="site studio" id="top">${header()}<main class="page-surface">
-    <section class="hero" data-hero><article class="hero-slide hero-slide--rain active"><img src="${A}/images/RAINHEARTCover.jpg" alt="RAIN HEART"><div class="scrim"></div><div class="studio-hero-copy rain-hero-copy"><img src="${A}/logos/RAINHEARTLogo.png" alt="RAIN HEART"><h1>Teaser announcement for a new psychological horror about identity</h1><a class="outline outline--white" href="https://rainheart.flatreality.eu" target="_blank">Add to Wishlist</a></div></article><article class="hero-slide"><img src="${A}/images/TheNickCover.jpeg" alt=""><div class="scrim"></div><div class="studio-hero-copy"><img src="${A}/logos/TheNickLogo.png" alt="The Nick"><h1>Meta Horror is awaiting an update...</h1><a class="outline outline--white" href="https://thenick.flatreality.eu" target="_blank">Jump to website</a></div></article></section>
+    <section class="hero" data-hero><article class="hero-slide hero-slide--rain active"><img src="${A}/images/RAINHEARTCover.jpg" alt="RAIN HEART"><div class="scrim"></div><div class="studio-hero-copy rain-hero-copy"><img src="${A}/logos/RAINHEARTLogo.png" alt="RAIN HEART"><h1>Teaser announcement for a new psychological horror about identity</h1><a class="outline outline--white" href="/games/rainheart/#buy" target="_blank" rel="noopener">Add to Wishlist</a></div></article><article class="hero-slide"><img src="${A}/images/TheNickCover.jpeg" alt=""><div class="scrim"></div><div class="studio-hero-copy"><img src="${A}/logos/TheNickLogo.png" alt="The Nick"><h1>Meta Horror is awaiting an update...</h1><a class="outline outline--white" href="https://thenick.flatreality.eu" target="_blank">Jump to website</a></div></article></section>
     <section class="made"><h2>Made by <em>us</em></h2><div class="wide-track">${studioGameCards()}</div></section>
     <section class="motto"><img src="${A}/images/MAD_GAMES_SHOW-SABADO-TARDE-2539-scaled.jpg" alt=""><div></div><h2>Games Should Say<br>Something</h2></section>
     <section class="about"><h2>Independent Expressive <em>Games</em></h2><div class="about-copy"><p>Founded in 2019, Flat Reality is an european game studio creating expressive games that leave a lasting impression.</p><p>We believe games are one of the most powerful forms of storytelling. Through gameplay, atmosphere, music, and narrative, we create experiences that explore meaningful ideas and evoke genuine emotion.</p><p>Every project begins with the same simple belief that games should say something.</p></div><h2 class="values-title">What Sets Us <em>Apart</em></h2><div class="values"><article><h3>To Tell Something</h3><p>Every game deserves a reason to exist. We create experiences that leave players with something to think about long after the credits roll.</p></article><article><h3>Be genuinely expressive</h3><p>We value honest ideas over safe ideas. The games we make should reflect curiosity, emotion, and a clear creative voice.</p></article><article><h3>People Come First</h3><p>Behind every great game are people. We foster a culture of respect, trust, and support where everyone has the freedom to do their best work.</p></article><article><h3>Build With Integrity</h3><p>Every game deserves a reason to exist. We create experiences that leave players with something to think about long after the credits roll.</p></article></div></section>
     <section class="location"><video autoplay muted loop playsinline><source src="${A}/videos/Madrid.mp4" type="video/mp4"></video><div class="scrim"></div><div><h2>Madrid, Spain</h2><p><b>Location • Headquarters</b><br><br>Here, under the sunny skies, is where our headquarters are located. Embracing culture and diversity, we are inspired to create and work.</p></div></section>
-    ${channel(false)}
+    ${channel('studio')}
   </main>${footer()}</div>`
 }
 
@@ -111,7 +114,7 @@ function partners() {
     <section class="services" id="technologies"><header><img src="${A}/icons/PartnersIcon.png"><h2>Technologies</h2></header><p>Tools that simplify development and empower creators.</p><div class="service-track">${phantomTechnologyCards.map(technologyCard).join('')}</div></section>
     <section class="services" id="network"><header><img src="${A}/icons/PartnersIcon.png"><h2>Network</h2></header><p>A trusted ecosystem of independent professionals and partners.</p><div class="service-track">${partnerCard('Apply to be an Independent Partner',partnersHref('/network/independent-partner'),`<img src="${A}/images/IPkeyart.png" alt="An independent creator facing a city of tall architectural structures">`)}${partnerCard('Browse our Careers','https://www.linkedin.com/company/flatreality/jobs/')}</div></section>
     <section class="contact" id="contact"><h2>Contact us directly</h2><a href="mailto:contact@flatreality.eu"><img src="${A}/icons/EmailDarkIcon.png"><span>contact@flatreality.eu</span>${ext}</a><a href="https://www.upwork.com/agencies/1978795012604336421/" target="_blank"><img src="${A}/icons/upwork_icon_231982 1.png"><span>Flat Reality Partners</span>${ext}</a></section>
-    ${channel(true)}
+    ${channel('fr-partners')}
   </main>${footer()}</div>`
 }
 
@@ -153,7 +156,7 @@ function catalogPage(path) {
 }
 
 function gamesPage() {
-  return `<div class="site studio catalog" id="top">${header()}<main class="page-surface"><section class="catalog-hero catalog-hero--dark"><h1>Games</h1><p>Independent, expressive games that leave a lasting impression.</p><div class="catalog-games"><a href="https://thenick.flatreality.eu"><img src="${A}/images/TheNickCover.jpeg" alt="The Nick"><strong>The Nick ${ext}</strong></a><a href="https://rainheart.flatreality.eu"><img src="${A}/images/RAINHEARTCover.jpg" alt="RAIN HEART"><strong>RAIN HEART ${ext}</strong></a></div></section></main>${footer()}</div>`
+  return `<div class="site studio catalog" id="top">${header()}<main class="page-surface"><section class="catalog-hero catalog-hero--dark"><h1>Games</h1><p>Independent, expressive games that leave a lasting impression.</p><div class="catalog-games"><a href="https://thenick.flatreality.eu"><img src="${A}/images/TheNickCover.jpeg" alt="The Nick"><strong>The Nick ${ext}</strong></a><a href="/games/rainheart/" target="_blank" rel="noopener"><img src="${A}/images/RAINHEARTCover.jpg" alt="RAIN HEART"><strong>RAIN HEART ${ext}</strong></a></div></section></main>${footer()}</div>`
 }
 
 function productPlaceholder(product) {
@@ -188,7 +191,7 @@ function adminPage() {
       <aside class="admin-sidebar"><div class="admin-brand"><img src="${A}/logos/LogoBlackTransparent.png" alt=""><span><b>Flat Reality</b><small>Administration</small></span></div><nav><button class="active" type="button"><img src="${A}/icons/PartnersIcon.png" alt="">FR Channel</button></nav><button class="admin-new" type="button" data-new-article>＋ New transmission</button><div class="admin-article-list" data-admin-articles><p class="admin-empty">Loading transmissions…</p></div></aside>
       <main class="admin-main"><header class="admin-top"><div><h1 data-editor-heading>Create a transmission</h1></div><span>Website publishing</span></header>
         <form class="admin-editor" data-channel-form>
-          <section class="admin-panel admin-fields"><label><span>Title</span><input name="title" maxlength="160" required placeholder="A title people will remember"></label><label><span>Category</span><select name="category" required><option value="studio">Studio</option><option value="rain-heart">RAIN HEART</option><option value="the-nick">The Nick</option><option value="fr-partners">FR Partners</option></select></label><label class="admin-date"><span>Transmission date</span><input name="published_at" type="datetime-local" required><small data-publication-mode>Publishes immediately.</small></label><div class="admin-author"><label class="admin-author-toggle"><input name="show_author" type="checkbox"><span>Show author?</span></label><label data-author-choice hidden><span>Author</span><select name="author" disabled><option value="${andyScarlett.id}">${andyScarlett.name}</option></select></label></div><label class="admin-slug"><span>Article URL</span><div><b>flatreality.eu/channel/</b><input name="slug" maxlength="96" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required placeholder="article-name"><b>/</b></div></label></section>
+          <section class="admin-panel admin-fields"><label><span>Title</span><input name="title" maxlength="160" required placeholder="A title people will remember"></label><fieldset class="admin-categories"><legend>Categories</legend>${Object.entries(channelCategories).map(([key, category]) => `<label><input type="checkbox" name="categories" value="${key}" ${key === 'studio' ? 'checked' : ''}>${category.label}</label>`).join('')}</fieldset><label class="admin-date"><span>Transmission date</span><input name="published_at" type="datetime-local" required><small data-publication-mode>Publishes immediately.</small></label><div class="admin-author"><label class="admin-author-toggle"><input name="show_author" type="checkbox"><span>Show author?</span></label><label data-author-choice hidden><span>Author</span><select name="author" disabled><option value="${andyScarlett.id}">${andyScarlett.name}</option></select></label></div><label class="admin-slug"><span>Article URL</span><div><b>flatreality.eu/channel/</b><input name="slug" maxlength="96" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required placeholder="article-name"><b>/</b></div></label></section>
           <section class="admin-panel admin-cover"><div><h2>Lead with a strong image.</h2><p>JPG, PNG, WebP or GIF. Uploaded automatically to the website repository.</p><label class="admin-upload"><input type="file" data-cover-input accept="image/jpeg,image/png,image/webp,image/gif"><span>Choose cover</span></label></div><div class="admin-cover-preview" data-cover-preview><span>Cover image</span></div></section>
           <section class="admin-panel admin-story"><header><div><h2>Compose the transmission.</h2></div><p>Use the plus button for headings, lists, images, video embeds, separators, quotes and custom HTML.</p></header><div id="channel-editor"></div></section>
           <section class="admin-panel admin-delivery"><header><h2>Where should this appear?</h2></header><div class="delivery-options"><label><input name="website" type="checkbox" checked disabled><img src="${A}/logos/StudioLogo.png" alt=""><span><b>Website</b><small>Always enabled</small></span></label><label><input name="rain-heart" type="checkbox"><img src="${A}/icons/RainHeartIcon.png" alt=""><span><b>RAIN HEART</b><small>Prepared for game delivery</small></span></label><label><input name="the-nick" type="checkbox"><img src="${A}/icons/TheNickIcon.png" alt=""><span><b>The Nick</b><small>Prepared for game delivery</small></span></label></div></section>
@@ -316,6 +319,34 @@ function bindHeroCarousel(hero, signal) {
   scheduleAutoplay()
 }
 
+function closeMega() {
+  document.querySelectorAll('.mega.open').forEach(panel => panel.classList.remove('open'))
+}
+
+function bindNavigation(hd, signal) {
+  const megaPanels=[...document.querySelectorAll('.mega')]
+  let megaCloseTimer
+  const scheduleMegaClose=()=>{clearTimeout(megaCloseTimer);megaCloseTimer=setTimeout(closeMega,120)}
+  hd.querySelectorAll('.nav a').forEach(link=>{link.onmouseenter=()=>{clearTimeout(megaCloseTimer);if(!link.dataset.menu){closeMega();return}megaPanels.forEach(panel=>panel.classList.toggle('open',panel.dataset.mega===link.dataset.menu))};link.onfocus=link.onmouseenter})
+  megaPanels.forEach(panel=>{panel.onmouseenter=()=>clearTimeout(megaCloseTimer);panel.onmouseleave=scheduleMegaClose})
+  hd.onmouseleave=scheduleMegaClose
+  hd.addEventListener('focusout',()=>setTimeout(()=>{if(!hd.contains(document.activeElement))closeMega()},0),{signal})
+  const burger=hd.querySelector('.burger')
+  const mobileNav=hd.querySelector('.mobile-nav')
+  const setMenu=open=>{
+    if (!open && mobileNav.contains(document.activeElement)) burger.focus()
+    hd.classList.toggle('menu-open',open)
+    document.documentElement.classList.toggle('nav-open',open)
+    mobileNav.inert=!open
+    burger.setAttribute('aria-expanded',String(open))
+    const label=open ? 'Close navigation' : 'Open navigation'
+    burger.setAttribute('aria-label',currentLanguage()==='es' ? translate(label) : label)
+  }
+  burger.onclick=()=>setMenu(!hd.classList.contains('menu-open'))
+  hd.querySelectorAll('.mobile-nav a').forEach(link=>link.addEventListener('click',()=>setMenu(false),{signal}))
+  addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)},{signal})
+}
+
 function bind() {
   localize(document.querySelector("#app"))
   const languageSelect = document.querySelector("[data-site-language]")
@@ -338,28 +369,8 @@ function bind() {
   }
   addEventListener('scroll',updateScroll,{passive:true,signal});addEventListener('resize',updateScroll,{passive:true,signal});updateScroll()
   reducedMotion.addEventListener('change',updateScroll,{signal})
-  const megaPanels=[...document.querySelectorAll('.mega')]
-  let megaCloseTimer
-  const closeMega=()=>megaPanels.forEach(panel=>panel.classList.remove('open'))
-  const scheduleMegaClose=()=>{clearTimeout(megaCloseTimer);megaCloseTimer=setTimeout(closeMega,120)}
-  hd.querySelectorAll('.nav a').forEach(link=>{link.onmouseenter=()=>{clearTimeout(megaCloseTimer);if(!link.dataset.menu){closeMega();return}megaPanels.forEach(panel=>panel.classList.toggle('open',panel.dataset.mega===link.dataset.menu))};link.onfocus=link.onmouseenter})
-  megaPanels.forEach(panel=>{panel.onmouseenter=()=>clearTimeout(megaCloseTimer);panel.onmouseleave=scheduleMegaClose})
-  hd.onmouseleave=scheduleMegaClose
-  hd.addEventListener('focusout',()=>setTimeout(()=>{if(!hd.contains(document.activeElement))closeMega()},0),{signal})
-  const burger=hd.querySelector('.burger')
-  const mobileNav=hd.querySelector('.mobile-nav')
-  const setMenu=open=>{
-    if (!open && mobileNav.contains(document.activeElement)) burger.focus()
-    hd.classList.toggle('menu-open',open)
-    document.documentElement.classList.toggle('nav-open',open)
-    mobileNav.inert=!open
-    burger.setAttribute('aria-expanded',String(open))
-    const label=open ? 'Close navigation' : 'Open navigation'
-    burger.setAttribute('aria-label',currentLanguage()==='es' ? translate(label) : label)
-  }
-  burger.onclick=()=>setMenu(!hd.classList.contains('menu-open'))
-  hd.querySelectorAll('.mobile-nav a').forEach(link=>link.addEventListener('click',()=>setMenu(false),{signal}))
-  addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)},{signal})
+  if (hd.matches('.rh-header')) bindRainHeart(signal)
+  else bindNavigation(hd, signal)
   document.querySelectorAll('[data-route]').forEach(a=>a.onclick=e=>{const u=new URL(a.href);if(u.origin!==location.origin)return;e.preventDefault();const currentPartner=basePath(location.pathname).toLowerCase().startsWith('/partners');const targetPartner=basePath(u.pathname).toLowerCase().startsWith('/partners');const navigate=()=>{history.pushState({},'',u.pathname+u.hash);render();if(!u.hash)scrollTo(0,0)};if(currentPartner!==targetPartner&&!matchMedia('(max-width:800px)').matches){closeMega();brandTransition(targetPartner,navigate)}else{document.body.classList.add('leaving');setTimeout(navigate,260)}})
   document.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>cookies(true))
   const hero=document.querySelector('[data-hero]')
@@ -379,14 +390,20 @@ function render(){document.body.classList.remove('leaving');document.documentEle
   else if(partnerRoute==='/outsourcing'){page=outsourcingPage({header,footer,partnersHref});seo={title:'Game Development Outsourcing & Production Services | Flat Reality Partners',description:'Flexible game development outsourcing for indie studios and creative teams. Explore Unity development, game design, art, audio and production support.',canonical:'https://flatreality.eu/partners/outsourcing/'};document.body.className='theme-partners';afterRender=initOutsourcing}
   else if(partnerRoute==='/network/independent-partner'){page=independentPartnerPage({header,footer});seo=independentPartnerSeo;document.body.className='theme-partners'}
   else if(p===phantomUiPath.slice(0,-1)){page=`<div class="site partners phantom-ui" id="top">${header(true)}<main class="page-surface">${phantomUiBody()}</main>${footer()}</div>`;seo=phantomUiSeo;document.body.className='theme-partners'}
-  else if(partnerRoute!==null){page=partnerRoute==='/'?partners():catalogPage(partnerRoute);seo={title:partnerRoute==='/'?'Flat Reality Partners - Create More. Manage Less.':`${catalogPages[partnerRoute]?.[0]||'FR Partners'} - Flat Reality Partners`,description:catalogPages[partnerRoute]?.[1]||'Creative production services and technologies from Flat Reality Partners.',canonical:`https://flatreality.eu/partners${partnerRoute==='/'?'/':`${partnerRoute}/`}`,robots:partnerRoute==='/'?undefined:'noindex, follow'};document.body.className='theme-partners';afterRender=()=>hydrateHomeChannel(true)}
+  else if(partnerRoute!==null){page=partnerRoute==='/'?partners():catalogPage(partnerRoute);seo={title:partnerRoute==='/'?'Flat Reality Partners - Create More. Manage Less.':`${catalogPages[partnerRoute]?.[0]||'FR Partners'} - Flat Reality Partners`,description:catalogPages[partnerRoute]?.[1]||'Creative production services and technologies from Flat Reality Partners.',canonical:`https://flatreality.eu/partners${partnerRoute==='/'?'/':`${partnerRoute}/`}`,robots:partnerRoute==='/'?undefined:'noindex, follow'};document.body.className='theme-partners';afterRender=()=>hydrateHomeChannel('fr-partners')}
   else if(host==='thenick.flatreality.eu'){page=productPlaceholder('The Nick');seo={title:'The Nick - Flat Reality',description:'Meta Horror is awaiting an update.',canonical:'https://thenick.flatreality.eu/',robots:'noindex, follow'};document.body.className='theme-studio'}
+  else if (p === '/games/rainheart') {
+    page = `<div class="site rainheart" id="top"><main class="page-surface">${rainHeartBody(channel('rain-heart'))}</main>${footer()}</div>`
+    seo = rainHeartSeo
+    document.body.className = 'theme-rainheart'
+    afterRender = () => hydrateHomeChannel('rain-heart')
+  }
   else if(host==='rainheart.flatreality.eu'){page=productPlaceholder('RAIN HEART');seo={title:'RAIN HEART - Flat Reality',description:'A psychological horror about identity from Flat Reality.',canonical:'https://rainheart.flatreality.eu/',robots:'noindex, follow'};document.body.className='theme-studio'}
   else if(p==='/games'){page=gamesPage();seo={title:'Games - Flat Reality',description:'Explore expressive games by Flat Reality, including The Nick and RAIN HEART.',canonical:'https://flatreality.eu/games/'};document.body.className='theme-studio'}
   else if(p==='/rainheart/healthcare'){page=`<div class="site privacy" id="top">${header()}<main class="page-surface"><section class="legal-head"><h1>Health &amp; Content Warning</h1></section><article class="legal legal--full">${healthcareBody}</article></main>${footer()}</div>`;seo=healthcareSeo;document.body.className='theme-privacy'}
   else if(p==='/publishing'){page=`<div class="site privacy" id="top">${header()}${publishingMain}${footer()}</div>`;seo=publishingSeo;document.body.className='theme-privacy'}
   else if(p.startsWith('/privacy')){page=privacy();seo={title:'Privacy Policy - Flat Reality',description:'Privacy, cookies and data rights at Flat Reality.',canonical:'https://flatreality.eu/privacy/'};document.body.className='theme-privacy'}
-  else{page=studio();seo={title:'Flat Reality - Games Should Say Something',description:'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.',canonical:'https://flatreality.eu/'};document.body.className='theme-studio';afterRender=()=>hydrateHomeChannel(false)}
+  else{page=studio();seo={title:'Flat Reality - Games Should Say Something',description:'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.',canonical:'https://flatreality.eu/'};document.body.className='theme-studio';afterRender=()=>hydrateHomeChannel()}
   if (partnerRoute === '/portfolio' || partnerRoute === '/case-studies') {
     if (partnerRoute === '/portfolio') history.replaceState({}, '', localPath('/partners/case-studies/', currentLanguage()) + location.search + location.hash)
     page=portfolioPage({header,footer}); seo={title:'Case Study | Flat Reality Partners',description:'Explore Flat Reality Partners case studies: game design, Unity development, production and key art for client projects and studio productions.',canonical:'https://flatreality.eu/partners/case-studies/',robots:'index, follow, max-image-preview:large',image:'https://flatreality.eu/assets/images/FlatRealityCover.png'}; document.body.className='theme-partners'; afterRender=undefined

@@ -1,13 +1,7 @@
 import { channelByline } from './channel-authors.js'
 import DOMPurify from 'dompurify'
 import { supabase } from './lib/supabase.js'
-
-export const channelCategories = {
-  studio: { label: 'Studio', icon: '/assets/icons/PartnersIcon.png' },
-  'rain-heart': { label: 'RAIN HEART', icon: '/assets/icons/RainHeartIcon.png' },
-  'the-nick': { label: 'The Nick', icon: '/assets/icons/TheNickIcon.png' },
-  'fr-partners': { label: 'FR Partners', icon: '/assets/icons/PartnersIcon.png' }
-}
+import { articleCategories, categoryName, channelCategories, homeChannelArticles } from './channel-categories.js'
 
 let articleCache
 
@@ -78,7 +72,7 @@ export function emptyChannelCard() {
 
 export function articleCard(article, featured = false) {
   const image = article.cover_url || '/assets/images/ChannelInterference.gif'
-  const category = channelCategories[article.category]?.label || 'Studio'
+  const category = categoryName(article)
   return `<a class="channel-card ${featured ? 'channel-card--featured' : ''}" href="/channel/${escapeHtml(article.slug)}/" data-route><img src="${escapeHtml(image)}" alt="${escapeHtml(`${article.title} — ${category}`)}" loading="lazy" decoding="async"><span class="channel-card__shade"></span><span class="channel-card__meta">${escapeHtml(category)} · ${new Date(article.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span><strong>${escapeHtml(article.title)}</strong></a>`
 }
 
@@ -89,7 +83,7 @@ export async function hydrateChannelIndex() {
     latest.innerHTML = articles[0] ? articleCard(articles[0], true) : emptyChannelCard()
     Object.keys(channelCategories).forEach(category => {
       const target = document.querySelector(`[data-channel-category="${category}"]`)
-      const matches = articles.filter(article => article.category === category)
+      const matches = articles.filter(article => articleCategories(article).includes(category))
       target.innerHTML = matches.length ? matches.map(article => articleCard(article)).join('') : emptyChannelCard()
     })
   } catch {
@@ -98,13 +92,13 @@ export async function hydrateChannelIndex() {
   }
 }
 
-export async function hydrateHomeChannel(partners = false) {
+export async function hydrateHomeChannel(category) {
   const target = document.querySelector('[data-home-channel]')
   if (!target) return
   try {
     const articles = await getPublishedArticles()
-    const relevant = partners ? articles.filter(article => article.category === 'fr-partners') : articles.filter(article => article.category !== 'fr-partners')
-    target.innerHTML = relevant.length ? relevant.slice(0, 2).map(article => articleCard(article)).join('') : emptyChannelCard()
+    const relevant = homeChannelArticles(articles, category)
+    target.innerHTML = relevant.length ? relevant.map(article => articleCard(article)).join('') : emptyChannelCard()
   } catch { target.innerHTML = emptyChannelCard() }
 }
 
@@ -117,7 +111,7 @@ export async function hydrateArticle(slug, applySeo) {
       applySeo({ title: 'Article not found | FR Channel', description: 'This FR Channel article could not be found.', canonical: location.href, robots: 'noindex, follow' })
       return
     }
-    const category = channelCategories[article.category]?.label || 'Studio'
+    const category = categoryName(article)
     const canonical = `https://flatreality.eu/channel/${article.slug}/`
     const image = article.cover_url || 'https://flatreality.eu/assets/images/FlatRealityCover.png'
     target.innerHTML = `<article class="channel-article" itemscope itemtype="https://schema.org/NewsArticle"><nav aria-label="Breadcrumb"><a href="/channel/" data-route>FR Channel</a><span>•</span><span>${escapeHtml(category)}</span><span>•</span><span>${escapeHtml(article.title)}</span></nav><header><h1 itemprop="headline">${escapeHtml(article.title)}</h1><p itemprop="description">${escapeHtml(article.excerpt || '')}</p><time itemprop="datePublished" datetime="${escapeHtml(article.published_at)}">${new Date(article.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>${channelByline(article)}</header>${article.cover_url ? `<img itemprop="image" class="channel-article__cover" src="${escapeHtml(article.cover_url)}" alt="${escapeHtml(`${article.title} cover image`)}" fetchpriority="high" decoding="async">` : ''}<div class="channel-article__body" itemprop="articleBody">${renderArticleBlocks(article.content)}</div></article>`

@@ -15,7 +15,7 @@ export function publicContent(escape, news) {
       <h3>RAIN HEART</h3>
       <img src="/assets/images/RAINHEARTCover.jpg" alt="RAIN HEART cover artwork">
       <p>A psychological horror game about identity.</p>
-      <a href="https://rainheart.flatreality.eu/">Visit RAIN HEART</a>
+      <a href="/games/rainheart/" target="_blank" rel="noopener">Visit RAIN HEART</a>
       <a href="/rainheart/healthcare/">Health and content warning</a>
     </article>`
 

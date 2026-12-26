@@ -1,4 +1,32 @@
 const translations = `
+Back to website|Volver al sitio web
+About the game|Sobre el juego
+Buy|Comprar
+News|Noticias
+RAIN HEART — Flat Reality|RAIN HEART — Flat Reality
+Follow Alex Bow through a small Ukrainian town in RAIN HEART, a psychological horror game from Flat Reality. Watch the reveal trailer and compare editions.|Acompaña a Alex Bow por una pequeña ciudad ucraniana en RAIN HEART, un juego de terror psicológico de Flat Reality. Mira el tráiler de presentación y compara las ediciones.
+Sometimes the storm begins within.|A veces, la tormenta nace dentro de ti.
+Meet Alex Bow|Conoce a Alex Bow
+Alex has a favourite rock band, a friend and a plan to leave his small Ukrainian town. Follow him from childhood into adulthood, one memory at a time.|Alex tiene un grupo de rock favorito, un amigo y un plan para irse de su pequeña ciudad en Ucrania. Recorre sus recuerdos desde la infancia hasta la edad adulta.
+Everybody knows you here|Aquí todos te conocen
+Buy a snack on the way home. Cross the street. Listen to the rumours at school. In a town this small, even a quiet courtyard has a story.|Compra algo de comer de camino a casa. Cruza la calle. Escucha los rumores en el colegio. En una ciudad tan pequeña, hasta el patio más tranquilo tiene su historia.
+When the streets change|Cuando las calles cambian
+A familiar road can turn into a nightmare. Run, hide or try to talk your way out. What you say will change how people see Alex.|Una calle que conoces de memoria puede convertirse en una pesadilla. Corre, escóndete o intenta salir del paso hablando. Lo que digas cambiará la forma en que los demás ven a Alex.
+Watch the reveal trailer|Ver el tráiler de presentación
+Choose your edition|Elige tu edición
+Base game|Juego base
+Fan Pack included|Fan Pack incluido
+Original soundtrack|Banda sonora original
+Includes high-quality audio.|Incluye audio de alta calidad.
+Desktop wallpapers|Fondos de escritorio
+Still and animated designs.|Diseños estáticos y animados.
+A digital art book.|Un libro de arte digital.
+Edition details|Detalles de la edición
+Wishlist|Lista de deseados
+Prices vary by region.|Los precios varían según la región.
+Cloud syncing across supported devices.|Sincronización en la nube entre dispositivos compatibles.
+Synchronizing your achievements.|Sincronización de logros.
+Flat Reality Connect™ cross game bonus content.|Contenido extra entre juegos con Flat Reality Connect™.
 Phantom UI - Unity Tools for Pixel Art and Horror — Flat Reality Partners|Phantom UI - Herramientas de Unity para pixel art y terror · Flat Reality Partners
 Build pixel-art and horror games faster in Unity with Phantom UI. Explore Pixel Editor, Dialogue System and Game Intro from Flat Reality Partners.|Crea juegos de pixel art y terror más rápido en Unity con Phantom UI. Descubre Pixel Editor, Dialogue System y Game Intro de Flat Reality Partners.
 Build pixel-art and horror games faster in Unity.|Crea juegos de pixel art y terror más rápido en Unity.

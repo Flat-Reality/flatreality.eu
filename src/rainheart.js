@@ -1,0 +1,147 @@
+const assets = '/assets/rainheart'
+const steam = 'https://store.steampowered.com/app/4397540/RAIN_HEART/'
+
+export const rainHeartSeo = {
+  title: 'RAIN HEART — Flat Reality',
+  description: 'Follow Alex Bow through a small Ukrainian town in RAIN HEART, a psychological horror game from Flat Reality. Watch the reveal trailer and compare editions.',
+  canonical: 'https://flatreality.eu/games/rainheart/',
+  image: 'https://flatreality.eu/assets/rainheart/locations.jpg',
+  imageAlt: 'RAIN HEART'
+}
+
+const chapters = [
+  ['years', 'Meet Alex Bow', 'Alex has a favourite rock band, a friend and a plan to leave his small Ukrainian town. Follow him from childhood into adulthood, one memory at a time.'],
+  ['town', 'Everybody knows you here', 'Buy a snack on the way home. Cross the street. Listen to the rumours at school. In a town this small, even a quiet courtyard has a story.'],
+  ['night', 'When the streets change', 'A familiar road can turn into a nightmare. Run, hide or try to talk your way out. What you say will change how people see Alex.']
+]
+
+function footage(name) {
+  return `<video muted playsinline loop preload="none" aria-hidden="true" poster="${assets}/${name}.jpg" src="${assets}/${name}.mp4"></video>`
+}
+
+function edition(richer) {
+  const id = richer ? 'story' : 'base'
+  const title = richer ? 'RAIN HEART – Story Richer Edition' : 'RAIN HEART'
+  const price = richer ? ((9.99 + 5.99) * 0.81).toFixed(2) : '9.99'
+  return `<article class="rh-edition rh-${id}">
+    <h3>${title}</h3>
+    <div class="rh-box">
+      <div class="rh-cover" aria-hidden="true"></div>
+      <div class="rh-contents" id="contents-${id}">
+        <strong>Base game</strong>
+        ${richer ? `<strong>Fan Pack included</strong>
+        <ul>
+          <li><b>Original soundtrack</b><span>Includes high-quality audio.</span></li>
+          <li><b>Desktop wallpapers</b><span>Still and animated designs.</span></li>
+          <li><b>The Art of RAIN HEART</b><span>A digital art book.</span></li>
+        </ul>` : ''}
+      </div>
+    </div>
+    <button class="rh-details" type="button" aria-controls="contents-${id}" aria-expanded="false">Edition details</button>
+    <div class="rh-actions">
+      <span class="rh-price">${richer ? '<small>−19%</small>' : ''}$${price}</span>
+      <div class="rh-platforms">
+        <button type="button" aria-expanded="false" aria-controls="stores-${id}">Wishlist</button>
+        <div class="rh-stores" hidden id="stores-${id}">
+          <a target="_blank" rel="noopener" href="${steam}"><img src="${assets}/steam.png" alt="Steam"></a>
+          <button type="button" disabled><img src="${assets}/XBOX_Logo.png" alt="XBOX"></button>
+          <button type="button" disabled><img src="${assets}/XBOX_on_PC.png" alt="XBOX ON PC"></button>
+        </div>
+      </div>
+    </div>
+  </article>`
+}
+
+export function rainHeartBody(news) {
+  return `<header class="rh-header" data-header>
+    <div class="rh-studio"><a href="/" data-route><img src="${assets}/studio.png" alt="Flat Reality"></a><a href="/" data-route>Back to website</a></div>
+    <nav>
+      <a href="#top" class="rh-logo"><img src="${assets}/Logo.png" alt="RAIN HEART"></a>
+      <a href="#about">About the game</a><a href="#buy">Buy</a><a href="#news">News</a>
+    </nav>
+  </header>
+  <div class="rh-game">
+    <div class="rh-hero">
+      ${footage('locations')}
+      <h1 class="rh-logo"><img src="${assets}/WhiteLogo.png" alt="RAIN HEART"></h1>
+      <a href="#buy" class="rh-wish">Add to Wishlist</a>
+    </div>
+    <section class="rh-about" id="about">
+      <h2>Sometimes the storm begins within.</h2>
+      ${chapters.map(([name, title, copy]) => `<article>${footage(name)}<div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}
+      <a class="rh-trailer" href="https://www.youtube.com/watch?v=RzuPl-o7KOg" target="_blank" rel="noopener">
+        <img loading="lazy" src="/assets/case-studies/rain-heart/screenshot-6.jpg" alt="">
+        <span>Watch the reveal trailer</span>
+      </a>
+    </section>
+    <section class="rh-buy" id="buy">
+      <h2>Choose your edition</h2>
+      <div class="rh-editions">${edition(false)}${edition(true)}</div>
+      <p>Prices vary by region.</p>
+    </section>
+  </div>
+  <aside class="rh-connect">
+    <div><img src="${assets}/ConnectIcon.png" alt=""><img src="${assets}/ConnectLogo.png" alt="Flat Reality Connect"></div>
+    <p><img src="${assets}/CloudSavesIcon.png" alt="">Cloud syncing across supported devices.</p>
+    <p><img src="${assets}/AchievementsIcon.png" alt="">Synchronizing your achievements.</p>
+    <p><img src="${assets}/SpecialOffersIcon.png" alt="">Flat Reality Connect™ cross game bonus content.</p>
+  </aside>
+  <div id="news">${news}</div>`
+}
+
+export function bindRainHeart(signal) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && !reduced.matches) target.play().catch(() => {})
+      else target.pause()
+    }
+  })
+  const videos = document.querySelectorAll('.rh-game video')
+  const observeVideos = () => {
+    observer.disconnect()
+    videos.forEach(video => observer.observe(video))
+  }
+  observeVideos()
+  reduced.addEventListener('change', observeVideos, { signal })
+  signal.addEventListener('abort', () => observer.disconnect())
+
+  for (const card of document.querySelectorAll('.rh-edition')) {
+    const details = card.querySelector('.rh-details')
+    const platforms = card.querySelector('.rh-platforms')
+    const trigger = platforms.querySelector('button')
+    const stores = platforms.querySelector('.rh-stores')
+    const showStores = open => {
+      if (open) stores.classList.toggle('below', innerHeight - trigger.getBoundingClientRect().bottom >= 190)
+      trigger.setAttribute('aria-expanded', String(open))
+      stores.hidden = !open
+    }
+    const showDetails = open => {
+      card.classList.toggle('is-open', open)
+      details.setAttribute('aria-expanded', String(open))
+    }
+    details.onclick = () => showDetails(!card.classList.contains('is-open'))
+    card.querySelector('.rh-box').onclick = () => {
+      if (details.offsetWidth) details.click()
+    }
+    platforms.onpointerenter = event => {
+      if (event.pointerType === 'mouse') showStores(true)
+    }
+    platforms.onpointerleave = event => {
+      if (event.pointerType === 'mouse' && !stores.contains(document.activeElement)) showStores(false)
+    }
+    trigger.onclick = event => showStores(event.pointerType === 'mouse' || stores.hidden)
+    platforms.onfocusout = event => {
+      if (!platforms.contains(event.relatedTarget)) showStores(false)
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!platforms.contains(event.target)) showStores(false)
+    }, { signal })
+    card.onkeydown = event => {
+      if (event.key !== 'Escape') return
+      if (!stores.hidden) trigger.focus()
+      showStores(false)
+      showDetails(false)
+    }
+  }
+}

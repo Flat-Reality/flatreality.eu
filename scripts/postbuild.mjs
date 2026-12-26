@@ -3,6 +3,8 @@ import { localPath, translate } from '../src/locale.js'
 import { channelByline } from '../src/channel-authors.js'
 import { services } from '../src/partners-outsourcing-data.js'
 import { publicContent } from './public-content.mjs'
+import { categoryName, categoryNames, homeChannelArticles } from '../src/channel-categories.js'
+import { rainHeartBody, rainHeartSeo } from '../src/rainheart.js'
 import { healthcareBody, healthcareSeo } from '../src/rainheart-healthcare.js'
 import { publishingMain, publishingSeo } from '../src/publishing.js'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -19,12 +21,6 @@ const pagesDomain = process.env.PAGES_DOMAIN || 'flatreality.eu'
 const defaultImage = `${origin}/assets/images/FlatRealityCover.png`
 const publisherLogo = `${origin}/assets/logos/StudioLogo.png`
 const template = await readFile('dist/index.html', 'utf8')
-const categoryLabels = {
-  studio: 'Studio',
-  rainheart: 'RAIN HEART',
-  thenick: 'The Nick',
-  partners: 'FR Partners'
-}
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
 const escapeXml = escapeHtml
@@ -51,7 +47,6 @@ const absoluteUrl = value => {
 const jsonLd = value => `<script type="application/ld+json">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`
 const publishedDate = article => article.published_at || article.created_at || new Date().toISOString()
 const modifiedDate = article => article.updated_at || publishedDate(article)
-const categoryName = article => categoryLabels[article.category] || article.category || 'Studio'
 const articleUrl = article => `${origin}/channel/${article.slug}/`
 
 function articleImages(article) {
@@ -202,6 +197,8 @@ const serviceList = (offers, url) => ({
 const routes = [
   { path: 'channel/newsletter', title: 'Flat Reality Channel newsletter', description: 'Manage your Flat Reality Channel subscription.', indexable: false, robots: 'noindex, nofollow', body: '<main><h1>Flat Reality Channel newsletter</h1><a href="/channel/">Back to Flat Reality Channel</a></main>' },
   { path: '', title: 'Flat Reality - Games Should Say Something', description: 'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.', canonical: `${origin}/`, indexable: true, priority: '1.0', changefreq: 'weekly', images: [defaultImage, `${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.studio, schema: { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${origin}/#webpage`, url: `${origin}/`, name: 'Flat Reality - Games Should Say Something', isPartOf: { '@id': `${origin}/#website` }, about: { '@id': `${origin}/#organization` } } },
+  { path: 'games/rainheart', ...rainHeartSeo, indexable: true, priority: '0.9', changefreq: 'weekly',
+    images: [rainHeartSeo.image], body: `<main>${rainHeartBody(homeChannelArticles(articles, 'rain-heart').map(article => `<a href="/channel/${escapeHtml(article.slug)}/">${escapeHtml(article.title)}</a>`).join(' '))}</main>` },
   { path: 'games', title: 'Games - Flat Reality', description: 'Explore expressive games by Flat Reality, including The Nick and RAIN HEART.', canonical: `${origin}/games/`, indexable: true, priority: '0.8', changefreq: 'monthly', images: [`${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.games },
   { path: 'channel', title: 'Flat Reality Channel | News from Flat Reality', description: 'The latest news, stories and transmissions from Flat Reality Studio, RAIN HEART, The Nick and FR Partners.', canonical: `${origin}/channel/`, indexable: true, priority: '0.9', changefreq: 'daily', images: [defaultImage, ...articles.slice(0, 12).flatMap(articleImages)], body: `<main><h1>Flat Reality Channel</h1><p>News, stories and transmissions from our studio, games and partners.</p><section aria-labelledby="latest-news"><h2 id="latest-news">Latest News</h2>${articleList || '<p>New transmissions are coming soon.</p>'}</section></main>`, schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${origin}/channel/#webpage`, url: `${origin}/channel/`, name: 'Flat Reality Channel', description: 'News, stories and transmissions from Flat Reality.', isPartOf: { '@id': `${origin}/#website` }, mainEntity: { '@type': 'ItemList', itemListElement: articles.slice(0, 12).map((article, index) => ({ '@type': 'ListItem', position: index + 1, url: articleUrl(article), name: article.title })) } } },
   { path: 'partners', title: 'Flat Reality Partners - Create More. Manage Less.', description: 'Creative production services, technologies and a trusted partner network for ambitious game teams.', canonical: `${origin}/partners/`, indexable: true, priority: '0.8', changefreq: 'monthly', images: [defaultImage], body: content.partners },
@@ -326,7 +323,7 @@ const imageSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 
 const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${origin}/sitemap-pages.xml</loc><lastmod>${today}</lastmod></sitemap>\n  <sitemap><loc>${origin}/news-sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>\n  <sitemap><loc>${origin}/image-sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>\n</sitemapindex>\n`
 
-const rssItems = articles.slice(0, 50).map(article => `<item><title>${escapeXml(article.title)}</title><link>${escapeXml(articleUrl(article))}</link><guid isPermaLink="true">${escapeXml(articleUrl(article))}</guid><pubDate>${new Date(publishedDate(article)).toUTCString()}</pubDate><category>${escapeXml(categoryName(article))}</category><description>${escapeXml(truncate(article.excerpt || articleText(article), 500))}</description>${articleImages(article)[0] ? `<enclosure url="${escapeXml(articleImages(article)[0])}" type="image/${articleImages(article)[0].split('.').pop()?.split('?')[0] || 'jpeg'}" />` : ''}</item>`).join('')
+const rssItems = articles.slice(0, 50).map(article => `<item><title>${escapeXml(article.title)}</title><link>${escapeXml(articleUrl(article))}</link><guid isPermaLink="true">${escapeXml(articleUrl(article))}</guid><pubDate>${new Date(publishedDate(article)).toUTCString()}</pubDate>${categoryNames(article).map(name => `<category>${escapeXml(name)}</category>`).join('')}<description>${escapeXml(truncate(article.excerpt || articleText(article), 500))}</description>${articleImages(article)[0] ? `<enclosure url="${escapeXml(articleImages(article)[0])}" type="image/${articleImages(article)[0].split('.').pop()?.split('?')[0] || 'jpeg'}" />` : ''}</item>`).join('')
 const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Flat Reality Channel</title><link>${origin}/channel/</link><description>News, stories and transmissions from Flat Reality.</description><language>en</language><lastBuildDate>${new Date().toUTCString()}</lastBuildDate><atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="${origin}/feed.xml" rel="self" type="application/rss+xml" />${rssItems}</channel></rss>\n`
 const jsonFeed = {
   version: 'https://jsonfeed.org/version/1.1',
@@ -335,7 +332,7 @@ const jsonFeed = {
   feed_url: `${origin}/feed.json`,
   description: 'News, stories and transmissions from Flat Reality.',
   language: 'en',
-  items: articles.slice(0, 50).map(article => ({ id: articleUrl(article), url: articleUrl(article), title: article.title, summary: truncate(article.excerpt || articleText(article), 500), content_text: articleText(article), image: articleImages(article)[0] || undefined, date_published: publishedDate(article), date_modified: modifiedDate(article), tags: [categoryName(article)], authors: [{ name: 'Flat Reality', url: origin }] }))
+  items: articles.slice(0, 50).map(article => ({ id: articleUrl(article), url: articleUrl(article), title: article.title, summary: truncate(article.excerpt || articleText(article), 500), content_text: articleText(article), image: articleImages(article)[0] || undefined, date_published: publishedDate(article), date_modified: modifiedDate(article), tags: categoryNames(article), authors: [{ name: 'Flat Reality', url: origin }] }))
 }
 
 const llms = `# Flat Reality\n\n> Independent European game studio creating expressive games that leave a lasting impression.\n\n## Primary sections\n- [Studio](${origin}/): Company overview and games studio.\n- [Games](${origin}/games/): The Nick and RAIN HEART.\n- [FR Channel](${origin}/channel/): Official news and articles.\n- [FR Partners](${origin}/partners/): Outsourcing, technology and partner services.\n- [Game development services](${origin}/partners/outsourcing/): Capabilities, deliverables and production workflow.\n- [Retainer Plus](${origin}/partners/outsourcing/retainer-plus/): Ongoing development support.\n- [Case studies](${origin}/partners/case-studies/): Selected work.\n- [Privacy Policy](${origin}/privacy/): Privacy and data rights.\n\n## Feeds\n- [RSS](${origin}/feed.xml)\n- [JSON Feed](${origin}/feed.json)\n- [Sitemap](${origin}/sitemap.xml)\n`
@@ -355,7 +352,7 @@ const articlesMarkdown = articles.map(article => [
 const llmsFull = [llms.trimEnd(),
   '## Studio and games',
   'Flat Reality is an independent European game studio founded in 2019 and based in Madrid, Spain.',
-  '- [The Nick (Legacy)](https://thenick.flatreality.eu/): A meta-horror experience.\n- [RAIN HEART](https://rainheart.flatreality.eu/): A psychological horror game about identity.',
+  '- [The Nick (Legacy)](https://thenick.flatreality.eu/): A meta-horror experience.\n- [RAIN HEART](https://flatreality.eu/games/rainheart/): A psychological horror game about identity.',
   '## Game development services',
   servicesMarkdown,
   ...(articlesMarkdown ? ['## Latest FR Channel articles', articlesMarkdown] : [])

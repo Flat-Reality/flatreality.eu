@@ -135,21 +135,24 @@ Deno.serve(async (req: Request) => {
     if (action === "list") { const { data, error } = await db.from("channel_articles").select("*").order("updated_at", { ascending: false }).limit(100); if (error) throw error; return json(req, { articles: data }); }
     if (action !== "save") return json(req, { error: "Unknown action." }, 400);
     const title = String(body.title || "").trim();
-    const category = String(body.category || "");
+    const selected = body.categories ?? [body.category];
+    if (!Array.isArray(selected) || !selected.length || selected.some(value => !categories.has(value))) {
+      return json(req, { error: "Select at least one valid category." }, 400);
+    }
+    const [category, ...additional_categories] = new Set<string>(selected);
     const excerpt = String(body.excerpt || "").trim().slice(0, 320);
     const slug = slugify(String(body.slug || title));
     const requestedStatus = body.status === "draft" ? "draft" : "published";
     const publicationDate = new Date(String(body.published_at || ""));
     if (!title || title.length > 160) return json(req, { error: "Title must be between 1 and 160 characters." }, 400);
     if (!slug) return json(req, { error: "Enter a valid URL slug." }, 400);
-    if (!categories.has(category)) return json(req, { error: "Choose a valid category." }, 400);
     if (!excerpt) return json(req, { error: "Write at least one paragraph before saving." }, 400);
     if (Number.isNaN(publicationDate.getTime())) return json(req, { error: "Choose a valid transmission date." }, 400);
     if (!body.content || !Array.isArray(body.content.blocks)) return json(req, { error: "Article content is invalid." }, 400);
     if (JSON.stringify(body.content).length > 1_000_000) return json(req, { error: "Article content is too large." }, 413);
     const channels = Array.from(new Set(["website", ...(Array.isArray(body.delivery_channels) ? body.delivery_channels : [])])).filter(channel => deliveryOptions.has(channel));
     const status = requestedStatus === "draft" ? "draft" : publicationDate.getTime() > Date.now() ? "scheduled" : "published";
-    const record = { slug, title, category, excerpt, content: body.content, cover_url: body.cover_url || null, cover_path: body.cover_path || null, delivery_channels: channels, status, published_at: publicationDate.toISOString(), updated_at: new Date().toISOString() };
+    const record = { slug, title, category, additional_categories, excerpt, content: body.content, cover_url: body.cover_url || null, cover_path: body.cover_path || null, delivery_channels: channels, status, published_at: publicationDate.toISOString(), updated_at: new Date().toISOString() };
     const query = db.from("channel_articles");
     const result = body.id ? await query.update(record).eq("id", body.id).select().single() : await query.insert(record).select().single();
     if (result.error) throw result.error;
