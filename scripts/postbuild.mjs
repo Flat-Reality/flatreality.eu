@@ -1,5 +1,6 @@
 import { loadRetainerOfferings, retainerTabs } from '../src/retainer-plus-data.js'
 import { localPath, translate } from '../src/locale.js'
+import { provider, articleRelations, pageSchema } from '../src/site-schema.js'
 import { channelByline } from '../src/channel-authors.js'
 import { services } from '../src/partners-outsourcing-data.js'
 import { publicContent } from './public-content.mjs'
@@ -44,7 +45,7 @@ const absoluteUrl = value => {
   if (/^https?:\/\//i.test(url)) return url
   return `${origin}/${url.replace(/^\.?\//, '')}`
 }
-const jsonLd = value => `<script type="application/ld+json"${value['@type'] === 'VideoGame' ? ' data-dynamic-seo="true"' : ''}>${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`
+const jsonLd = (value, canonical) => `<script type="application/ld+json" data-route-schema="${escapeHtml(canonical)}">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`
 const publishedDate = article => article.published_at || article.created_at || new Date().toISOString()
 const modifiedDate = article => article.updated_at || publishedDate(article)
 const articleUrl = article => `${origin}/channel/${article.slug}/`
@@ -125,11 +126,10 @@ function articleSchema(article) {
     image: images.length ? images : [defaultImage],
     datePublished: publishedDate(article),
     dateModified: modifiedDate(article),
-    articleSection: categoryName(article),
+    ...articleRelations(article),
     inLanguage: 'en',
     isAccessibleForFree: true,
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl(article) },
-    author: { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Flat Reality', url: origin },
     publisher: {
       '@type': 'Organization',
       '@id': `${origin}/#organization`,
@@ -143,7 +143,7 @@ function articleSchema(article) {
 function articleBody(article) {
   const category = categoryName(article)
   const cover = absoluteUrl(article.cover_url)
-  return `<main><nav aria-label="Breadcrumb"><a href="/channel/">FR Channel</a><span aria-hidden="true"> • </span><span>${escapeHtml(category)}</span><span aria-hidden="true"> • </span><span>${escapeHtml(article.title)}</span></nav><article itemscope itemtype="https://schema.org/NewsArticle"><header><h1 itemprop="headline">${escapeHtml(article.title)}</h1><p itemprop="description">${escapeHtml(article.excerpt)}</p><p><time itemprop="datePublished" datetime="${escapeHtml(publishedDate(article))}">${escapeHtml(new Date(publishedDate(article)).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' }))}</time></p>${channelByline(article)}${cover ? `<figure><img itemprop="image" src="${escapeHtml(cover)}" alt="${escapeHtml(`${article.title} cover image`)}" fetchpriority="high" decoding="async"></figure>` : ''}</header><div itemprop="articleBody">${renderBlocks(article)}</div></article></main>`
+  return `<main><nav aria-label="Breadcrumb"><a href="/channel/">FR Channel</a><span aria-hidden="true"> • </span><span>${escapeHtml(category)}</span><span aria-hidden="true"> • </span><span>${escapeHtml(article.title)}</span></nav><article itemscope itemid="${escapeHtml(articleUrl(article))}#article" itemtype="https://schema.org/NewsArticle"><header><h1 itemprop="headline">${escapeHtml(article.title)}</h1><p itemprop="description">${escapeHtml(article.excerpt)}</p><p><time itemprop="datePublished" datetime="${escapeHtml(publishedDate(article))}">${escapeHtml(new Date(publishedDate(article)).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' }))}</time></p>${channelByline(article)}${cover ? `<figure><img itemprop="image" src="${escapeHtml(cover)}" alt="${escapeHtml(`${article.title} cover image`)}" fetchpriority="high" decoding="async"></figure>` : ''}</header><div itemprop="articleBody">${renderBlocks(article)}</div></article></main>`
 }
 
 async function getPublishedArticles() {
@@ -173,7 +173,7 @@ const retainerCatalogueHtml = retainerTabs.map(tab => {
   if (!offers.length) return ''
   return `<section><h2>${escapeHtml(tab.label)}</h2>${offers.map(offer => `<article><h3>${escapeHtml(offer.title)}</h3><p>${escapeHtml(offer.description)}</p></article>`).join('')}</section>`
 }).join('')
-const provider = { '@type': 'Organization', name: 'Flat Reality Partners', url: origin + '/partners/' }
+
 const serviceList = (offers, url) => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -213,7 +213,19 @@ const routes = [
   { path: 'partners/outsourcing/retainer-plus', title: 'Retainer Plus | Flat Reality Partners', description: 'Reserve flexible game development capacity, specialists and coordinated production teams with Flat Reality Partners.', canonical: `${origin}/partners/outsourcing/retainer-plus/`, indexable: true, priority: '0.75', changefreq: 'monthly', schema: serviceList(retainerCatalogue, origin + "/partners/outsourcing/retainer-plus/"), body: `<main><h1>Build the capacity you need.</h1><p>From individual specialists to coordinated production teams, Retainer Plus helps studios expand development capacity without expanding overhead.</p><h2>What Can We Support?</h2><p>Game Design and Narrative, Unity Development and Prototyping, 2D Art and UI, Audio and Sound, Production Management, Inclusive Design and Accessibility.</p><h2>Available Retainers</h2>${retainerCatalogueHtml}<a href="/partners/outsourcing/retainer-plus/new-inquiry/">Request a Quote</a></main>` },
   { path: 'partners/outsourcing/retainer-plus/new-inquiry', title: 'Retainer Plus Inquiry | Flat Reality Partners', description: 'Configure long-term game production support with Flat Reality Partners.', canonical: `${origin}/partners/outsourcing/retainer-plus/new-inquiry/`, robots: 'noindex, nofollow, noarchive', body: '<main><h1>Retainer Plus Inquiry</h1><p>Private production capacity inquiry form.</p></main>' },
   { path: 'partners/tech', title: 'Technologies - Flat Reality Partners', description: 'Tools that simplify development and empower creators.' },
-  { path: phantomUiPath.slice(1, -1), ...phantomUiSeo, indexable: true, priority: '0.8', changefreq: 'monthly', images: [phantomUiSeo.image, ...phantomTools.flatMap(tool => tool.screenshots?.map(([src]) => absoluteUrl(src)) ?? [absoluteUrl(tool.image)])], body: `<main>${phantomUiBody()}</main>` },
+  { path: phantomUiPath.slice(1, -1), ...phantomUiSeo,
+    schema: {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      itemListElement: phantomTools.map((tool, i) => ({
+        '@type': 'ListItem', position: i + 1,
+        item: {
+          '@type': 'SoftwareApplication', name: 'Phantom UI: ' + tool.name,
+          applicationCategory: 'DeveloperApplication', publisher: provider,
+          url: origin + phantomUiPath + '#' + tool.id, sameAs: tool.store,
+          image: absoluteUrl(tool.image)
+        }
+      }))
+    }, indexable: true, priority: '0.8', changefreq: 'monthly', images: [phantomUiSeo.image, ...phantomTools.flatMap(tool => tool.screenshots?.map(([src]) => absoluteUrl(src)) ?? [absoluteUrl(tool.image)])], body: `<main>${phantomUiBody()}</main>` },
   ...articles.map(article => ({ path: `channel/${article.slug}`, title: `${article.title} | FR Channel`, description: truncate(article.excerpt || articleText(article)), canonical: articleUrl(article), image: articleImages(article)[0] || defaultImage, imageAlt: `${article.title} cover image`, type: 'article', indexable: true, priority: '0.7', changefreq: 'monthly', lastmod: modifiedDate(article).slice(0, 10), body: articleBody(article), schema: articleSchema(article), article }))
 ]
 
@@ -222,7 +234,9 @@ function renderRoute(route) {
   const robots = route.robots || (route.indexable ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' : 'noindex, follow')
   const body = route.body || `<main><h1>${escapeHtml(route.title.replace(' - Flat Reality Partners', ''))}</h1><p>${escapeHtml(route.description)}</p><p>This page is being prepared.</p><a href="/partners/">Return to Flat Reality Partners</a></main>`
   const image = absoluteUrl(route.image) || defaultImage
-  const schemas = [route.schema, breadcrumbSchema(route.path, route.title)].filter(Boolean)
+  const entity = route.schema && { '@id': canonical + '#entity', ...route.schema }
+  const schemas = [entity, breadcrumbSchema(route.path, route.title)].filter(Boolean)
+  if (route.indexable || route.article) schemas.push(pageSchema(route, canonical, entity))
   let html = template.replace('<html lang="en">', '<html lang="' + (route.language || 'en') + '">')
     .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="${/^partners(?:\/|$)/.test(route.path) ? 'image/jpeg' : 'image/png'}" href="/assets/logos/${/^partners(?:\/|$)/.test(route.path) ? 'PartnersLogo.jpg' : 'StudioLogo.png'}" />`)
     .replace(/<link rel="apple-touch-icon"[^>]*>/, `<link rel="apple-touch-icon" href="/assets/logos/${/^partners(?:\/|$)/.test(route.path) ? 'PartnersLogo.jpg' : 'StudioLogo.png'}" />`)
@@ -241,7 +255,7 @@ function renderRoute(route) {
     .replace(/<meta name="twitter:image:alt" content="[^"]*"\s*\/>/, `<meta name="twitter:image:alt" content="${escapeHtml(route.imageAlt || 'Flat Reality')}" />`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonical}" />`)
     .replace('<div id="app"></div>', `<div id="app"><div class="seo-prerender">${body}</div></div>`)
-    .replace('</head>', `${schemas.map(jsonLd).join('')}<style>.seo-prerender{min-height:100vh;padding:120px max(24px,8vw);background:#090909;color:#fff;font-family:Arial,sans-serif}.seo-prerender main{max-width:960px}.seo-prerender section{opacity:1;transform:none}.seo-prerender h1{font-size:clamp(40px,7vw,96px);line-height:1}.seo-prerender h2{font-size:clamp(28px,4vw,48px)}.seo-prerender p,.seo-prerender li{max-width:720px;font-size:18px;line-height:1.6}.seo-prerender nav{display:flex;gap:16px 24px;flex-wrap:wrap}.seo-prerender a{color:inherit}.seo-prerender img{max-width:100%;height:auto}.seo-prerender figure{margin:32px 0}.seo-prerender figcaption{margin-top:8px;color:#bbb}</style></head>`)
+    .replace('</head>', `${schemas.map(value => jsonLd(value, canonical)).join('')}<style>.seo-prerender{min-height:100vh;padding:120px max(24px,8vw);background:#090909;color:#fff;font-family:Arial,sans-serif}.seo-prerender main{max-width:960px}.seo-prerender section{opacity:1;transform:none}.seo-prerender h1{font-size:clamp(40px,7vw,96px);line-height:1}.seo-prerender h2{font-size:clamp(28px,4vw,48px)}.seo-prerender p,.seo-prerender li{max-width:720px;font-size:18px;line-height:1.6}.seo-prerender nav{display:flex;gap:16px 24px;flex-wrap:wrap}.seo-prerender a{color:inherit}.seo-prerender img{max-width:100%;height:auto}.seo-prerender figure{margin:32px 0}.seo-prerender figcaption{margin-top:8px;color:#bbb}</style></head>`)
 
   if (route.imageWidth && route.imageHeight) {
     html = html.replace(/property="og:image:width" content="\d+"/, `property="og:image:width" content="${route.imageWidth}"`)
@@ -253,7 +267,7 @@ function renderRoute(route) {
     html = html.replace('</head>', links + '</head>')
   }
   if (route.article) {
-    html = html.replace('</head>', `<meta property="article:published_time" content="${escapeHtml(publishedDate(route.article))}" /><meta property="article:modified_time" content="${escapeHtml(modifiedDate(route.article))}" /><meta property="article:section" content="${escapeHtml(categoryName(route.article))}" /><meta property="article:author" content="Flat Reality" /></head>`)
+    html = html.replace('</head>', `<meta property="article:published_time" content="${escapeHtml(publishedDate(route.article))}" /><meta property="article:modified_time" content="${escapeHtml(modifiedDate(route.article))}" /><meta property="article:section" content="${escapeHtml(categoryName(route.article))}" /><meta property="article:author" content="${escapeHtml(entity.author.name)}" /></head>`)
   }
   return html
 }

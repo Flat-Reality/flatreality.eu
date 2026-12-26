@@ -239,6 +239,11 @@ function applySeo({title,description,canonical,robots='index, follow, max-snippe
   set('meta[name="twitter:image:alt"]','name','twitter:image:alt',imageAlt)
   let link=document.head.querySelector('link[rel="canonical"]');if(!link){link=document.createElement('link');link.rel='canonical';document.head.append(link)}link.href=canonical
   document.head.querySelectorAll('script[data-dynamic-seo]').forEach(node=>node.remove())
+  const prerendered = [...document.head.querySelectorAll('script[data-route-schema]')]
+  for (const script of prerendered) {
+    if (script.dataset.routeSchema !== canonical) script.remove()
+  }
+  if (prerendered.some(script => script.dataset.routeSchema === canonical)) return
   ;(Array.isArray(structuredData)?structuredData:[structuredData]).filter(Boolean).forEach(data=>{const script=document.createElement('script');script.type='application/ld+json';script.dataset.dynamicSeo='true';script.textContent=JSON.stringify(data).replace(/</g,'\\u003c');document.head.append(script)})
 }
 

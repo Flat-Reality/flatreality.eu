@@ -1,3 +1,5 @@
+import { games } from './site-schema.js'
+
 const assets = '/assets/rainheart'
 const steam = 'https://store.steampowered.com/app/4397540/RAIN_HEART/'
 
@@ -31,9 +33,7 @@ export const editions = [
 export function gameSchema(url, description) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'VideoGame',
-    name: 'RAIN HEART', url, description,
-    publisher: { '@type': 'Organization', name: 'Flat Reality', url: 'https://flatreality.eu/' },
+    ...games[0], url, description,
     image: rainHeartImages,
     gamePlatform: ['PC', 'Xbox'],
     offers: editions.map(({ title, price }) => ({
