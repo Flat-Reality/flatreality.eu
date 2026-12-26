@@ -24,10 +24,12 @@ export const rainHeartImages = [
     .map(file => new URL(assets + '/' + file, rainHeartSeo.canonical).href)
 ]
 
-const basePrice = 9.99
+const basePrice = 11.99
+const storyPrice = 14.92
+const discount = Math.round(100 * (1 - storyPrice / (basePrice + 5.99)))
 export const editions = [
   { title: 'RAIN HEART', price: basePrice.toFixed(2) },
-  { title: 'RAIN HEART – Story Richer Edition', price: ((basePrice + 5.99) * 0.81).toFixed(2) }
+  { title: 'RAIN HEART – Story Richer Edition', price: storyPrice.toFixed(2) }
 ]
 
 export function gameSchema(url, description) {
@@ -69,7 +71,7 @@ function edition(richer) {
     </div>
     <button class="rh-details" type="button" aria-controls="contents-${id}" aria-expanded="false">Edition details</button>
     <div class="rh-actions">
-      <span class="rh-price">${richer ? '<small>−19%</small>' : ''}$${price}</span>
+      <span class="rh-price">${richer ? `<small>−${discount}%</small>` : ''}$${price}</span>
       <div class="rh-platforms">
         <button type="button" aria-expanded="false" aria-controls="stores-${id}">Wishlist</button>
         <div class="rh-stores" hidden id="stores-${id}">
@@ -108,8 +110,8 @@ export function rainHeartStatic(news) {
     <section id="buy">
       <h2>Choose your edition</h2>
       <img src="${assets}/editions.png" alt="RAIN HEART / Story Richer Edition" loading="lazy">
-      ${editions.map(({ title, price }, i) => `<article><h3>${title} · $${price} USD${i ? ' (−19%)' : ''}</h3>${contents(i > 0)}</article>`).join('')}
-      <p>Prices vary by region.</p>
+      ${editions.map(({ title, price }, i) => `<article><h3>${title} · $${price} USD${i ? ` (−${discount}%)` : ''}</h3>${contents(i > 0)}</article>`).join('')}
+      <p>Prices vary by region and platform.</p>
       <p>Steam · Xbox · Xbox on PC</p><a href="${steam}">Add to Wishlist on Steam</a>
     </section>
     <aside><h2>Flat Reality Connect</h2>${connectNote}</aside>
@@ -134,7 +136,7 @@ export function rainHeartBody(news) {
     <section class="rh-buy" id="buy">
       <h2>Choose your edition</h2>
       <div class="rh-editions">${edition(false)}${edition(true)}</div>
-      <p>Prices vary by region.</p>
+      <p>Prices vary by region and platform.</p>
     </section>
   </div>
   <aside class="rh-connect">

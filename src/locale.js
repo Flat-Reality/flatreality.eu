@@ -25,7 +25,7 @@ Still and animated designs.|Diseños estáticos y animados.
 A digital art book.|Un libro de arte digital.
 Edition details|Detalles de la edición
 Wishlist|Lista de deseados
-Prices vary by region.|Los precios varían según la región.
+Prices vary by region and platform.|Los precios varían según la región y la plataforma.
 Cloud syncing across supported devices.|Sincronización en la nube entre dispositivos compatibles.
 Synchronizing your achievements.|Sincronización de logros.
 Flat Reality Connect™ cross game bonus content.|Contenido extra entre juegos con Flat Reality Connect™.

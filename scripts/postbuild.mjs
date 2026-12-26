@@ -377,7 +377,7 @@ const llmsFull = [llms.trimEnd(),
   rainHeartSeo.description,
   'Artwork: ' + rainHeartSeo.image,
   ...editions.map(({title, price}) => title + ': $' + price + ' USD'),
-  'Prices vary by region. Story Richer Edition includes the base game and Fan Pack with the soundtrack, wallpapers and digital art book.',
+  'Prices vary by region and platform. Story Richer Edition includes the base game and Fan Pack with the soundtrack, wallpapers and digital art book.',
   '## Game development services',
   servicesMarkdown,
   ...(articlesMarkdown ? ['## Latest FR Channel articles', articlesMarkdown] : [])
