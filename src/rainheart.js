@@ -52,15 +52,16 @@ function edition(richer) {
   </article>`
 }
 
-export function rainHeartBody(news) {
-  return `<header class="rh-header" data-header>
+export const rainHeartHeader = `<header class="rh-header" data-header>
     <div class="rh-studio"><a href="/" data-route><img src="${assets}/studio.png" alt="Flat Reality"></a><a href="/" data-route>Back to website</a></div>
     <nav>
       <a href="#top" class="rh-logo"><img src="${assets}/Logo.png" alt="RAIN HEART"></a>
       <a href="#about">About the game</a><a href="#buy">Buy</a><a href="#news">News</a>
     </nav>
-  </header>
-  <div class="rh-game">
+  </header>`
+
+export function rainHeartBody(news) {
+  return `<div class="rh-game">
     <div class="rh-hero">
       ${footage('locations')}
       <h1 class="rh-logo"><img src="${assets}/WhiteLogo.png" alt="RAIN HEART"></h1>
@@ -69,10 +70,9 @@ export function rainHeartBody(news) {
     <section class="rh-about" id="about">
       <h2>Sometimes the storm begins within.</h2>
       ${chapters.map(([name, title, copy]) => `<article>${footage(name)}<div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}
-      <a class="rh-trailer" href="https://www.youtube.com/watch?v=RzuPl-o7KOg" target="_blank" rel="noopener">
-        <img loading="lazy" src="/assets/case-studies/rain-heart/screenshot-6.jpg" alt="">
-        <span>Watch the reveal trailer</span>
-      </a>
+      <iframe class="rh-trailer" src="https://www.youtube-nocookie.com/embed/RzuPl-o7KOg"
+        title="RAIN HEART — Reveal Trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </section>
     <section class="rh-buy" id="buy">
       <h2>Choose your edition</h2>
@@ -81,15 +81,25 @@ export function rainHeartBody(news) {
     </section>
   </div>
   <aside class="rh-connect">
-    <div><img src="${assets}/ConnectIcon.png" alt=""><img src="${assets}/ConnectLogo.png" alt="Flat Reality Connect"></div>
+    <div><img src="${assets}/ConnectLogo.png" alt="Flat Reality Connect"></div>
     <p><img src="${assets}/CloudSavesIcon.png" alt="">Cloud syncing across supported devices.</p>
     <p><img src="${assets}/AchievementsIcon.png" alt="">Synchronizing your achievements.</p>
     <p><img src="${assets}/SpecialOffersIcon.png" alt="">Flat Reality Connect™ cross game bonus content.</p>
+    <small>Flat Reality Connect is an optional service across games. It isn’t a launcher, and you can play without it. Use one Microsoft account for XBOX to sync saves across supported platforms and access extra benefits.</small>
   </aside>
   <div id="news">${news}</div>`
 }
 
 export function bindRainHeart(signal) {
+  const header = document.querySelector('.rh-header')
+  header.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]')
+    if (!link || link.hash === '#top') return
+    const section = document.querySelector(link.hash)
+    const returning = section.getBoundingClientRect().top < 0
+    section.style.scrollMarginTop = returning ? header.offsetHeight + 'px' : '0'
+  }, { signal })
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {

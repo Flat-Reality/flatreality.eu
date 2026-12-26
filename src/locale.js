@@ -12,7 +12,7 @@ Everybody knows you here|Aquí todos te conocen
 Buy a snack on the way home. Cross the street. Listen to the rumours at school. In a town this small, even a quiet courtyard has a story.|Compra algo de comer de camino a casa. Cruza la calle. Escucha los rumores en el colegio. En una ciudad tan pequeña, hasta el patio más tranquilo tiene su historia.
 When the streets change|Cuando las calles cambian
 A familiar road can turn into a nightmare. Run, hide or try to talk your way out. What you say will change how people see Alex.|Una calle que conoces de memoria puede convertirse en una pesadilla. Corre, escóndete o intenta salir del paso hablando. Lo que digas cambiará la forma en que los demás ven a Alex.
-Watch the reveal trailer|Ver el tráiler de presentación
+Flat Reality Connect is an optional service across games. It isn’t a launcher, and you can play without it. Use one Microsoft account for XBOX to sync saves across supported platforms and access extra benefits.|Flat Reality Connect es un servicio opcional para varios juegos. No es un lanzador y puedes jugar sin él. Con una sola cuenta de Microsoft para XBOX puedes sincronizar tus partidas entre plataformas compatibles y disfrutar de ventajas adicionales.
 Choose your edition|Elige tu edición
 Base game|Juego base
 Fan Pack included|Fan Pack incluido

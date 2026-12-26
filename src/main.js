@@ -8,7 +8,7 @@ import { studioGameCards } from './studio-game-cards.js'
 import { linkIcon as ext } from './site-icons.js'
 import './style.css'
 import './rainheart.css'
-import { rainHeartBody, rainHeartSeo, bindRainHeart } from './rainheart.js'
+import { rainHeartHeader, rainHeartBody, rainHeartSeo, bindRainHeart } from './rainheart.js'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
 const newsletterActionRoute = '/channel/newsletter'
@@ -357,7 +357,7 @@ function bind() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const updateScroll=()=>{
     const y=scrollY
-    hd.classList.toggle('hidden',y>prev&&y>120)
+    if (y !== prev || y <= 120) hd.classList.toggle('hidden',y>prev&&y>120)
     hd.classList.toggle('glass',y>16)
     prev=y
     const start=surface.offsetTop+surface.offsetHeight-innerHeight
@@ -393,7 +393,7 @@ function render(){document.body.classList.remove('leaving');document.documentEle
   else if(partnerRoute!==null){page=partnerRoute==='/'?partners():catalogPage(partnerRoute);seo={title:partnerRoute==='/'?'Flat Reality Partners - Create More. Manage Less.':`${catalogPages[partnerRoute]?.[0]||'FR Partners'} - Flat Reality Partners`,description:catalogPages[partnerRoute]?.[1]||'Creative production services and technologies from Flat Reality Partners.',canonical:`https://flatreality.eu/partners${partnerRoute==='/'?'/':`${partnerRoute}/`}`,robots:partnerRoute==='/'?undefined:'noindex, follow'};document.body.className='theme-partners';afterRender=()=>hydrateHomeChannel('fr-partners')}
   else if(host==='thenick.flatreality.eu'){page=productPlaceholder('The Nick');seo={title:'The Nick - Flat Reality',description:'Meta Horror is awaiting an update.',canonical:'https://thenick.flatreality.eu/',robots:'noindex, follow'};document.body.className='theme-studio'}
   else if (p === '/games/rainheart') {
-    page = `<div class="site rainheart" id="top"><main class="page-surface">${rainHeartBody(channel('rain-heart'))}</main>${footer()}</div>`
+    page = `<div class="site rainheart" id="top">${rainHeartHeader}<main class="page-surface">${rainHeartBody(channel('rain-heart'))}</main>${footer()}</div>`
     seo = rainHeartSeo
     document.body.className = 'theme-rainheart'
     afterRender = () => hydrateHomeChannel('rain-heart')
