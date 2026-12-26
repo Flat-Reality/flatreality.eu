@@ -1,4 +1,6 @@
 const translations = `
+Add to Wishlist on Steam|Añadir a la lista de deseados en Steam
+Reveal Trailer|Tráiler de presentación
 Back to website|Volver al sitio web
 About the game|Sobre el juego
 Buy|Comprar

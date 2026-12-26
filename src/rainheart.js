@@ -5,8 +5,9 @@ export const rainHeartSeo = {
   title: 'RAIN HEART — Flat Reality',
   description: 'Follow Alex Bow through a small Ukrainian town in RAIN HEART, a psychological horror game from Flat Reality. Watch the reveal trailer and compare editions.',
   canonical: 'https://flatreality.eu/games/rainheart/',
-  image: 'https://flatreality.eu/assets/rainheart/locations.jpg',
-  imageAlt: 'RAIN HEART'
+  image: 'https://flatreality.eu/assets/rainheart/rain-heart.png',
+  imageAlt: 'RAIN HEART — Alex Bow',
+  imageWidth: 1232, imageHeight: 706
 }
 
 const chapters = [
@@ -15,26 +16,55 @@ const chapters = [
   ['night', 'When the streets change', 'A familiar road can turn into a nightmare. Run, hide or try to talk your way out. What you say will change how people see Alex.']
 ]
 
+export const rainHeartImages = [
+  rainHeartSeo.image,
+  ...['editions.png', 'locations.jpg', ...chapters.map(([name]) => name + '.jpg')]
+    .map(file => new URL(assets + '/' + file, rainHeartSeo.canonical).href)
+]
+
+const basePrice = 9.99
+export const editions = [
+  { title: 'RAIN HEART', price: basePrice.toFixed(2) },
+  { title: 'RAIN HEART – Story Richer Edition', price: ((basePrice + 5.99) * 0.81).toFixed(2) }
+]
+
+export function gameSchema(url, description) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: 'RAIN HEART', url, description,
+    publisher: { '@type': 'Organization', name: 'Flat Reality', url: 'https://flatreality.eu/' },
+    image: rainHeartImages,
+    gamePlatform: ['PC', 'Xbox'],
+    offers: editions.map(({ title, price }) => ({
+      '@type': 'Offer', name: title, price, priceCurrency: 'USD', url: url + '#buy'
+    }))
+  }
+}
+
+function contents(richer) {
+  return `<strong>Base game</strong>
+        ${richer ? `<strong>Fan Pack included</strong>
+        <ul>
+          <li><b>Original soundtrack</b><span>Includes high-quality audio.</span></li>
+          <li><b>Desktop wallpapers</b><span>Still and animated designs.</span></li>
+          <li><b>The Art of RAIN HEART</b><span>A digital art book.</span></li>
+        </ul>` : ''}`
+}
+
 function footage(name) {
   return `<video muted playsinline loop preload="none" aria-hidden="true" poster="${assets}/${name}.jpg" src="${assets}/${name}.mp4"></video>`
 }
 
 function edition(richer) {
   const id = richer ? 'story' : 'base'
-  const title = richer ? 'RAIN HEART – Story Richer Edition' : 'RAIN HEART'
-  const price = richer ? ((9.99 + 5.99) * 0.81).toFixed(2) : '9.99'
+  const { title, price } = editions[Number(richer)]
   return `<article class="rh-edition rh-${id}">
     <h3>${title}</h3>
     <div class="rh-box">
       <div class="rh-cover" aria-hidden="true"></div>
       <div class="rh-contents" id="contents-${id}">
-        <strong>Base game</strong>
-        ${richer ? `<strong>Fan Pack included</strong>
-        <ul>
-          <li><b>Original soundtrack</b><span>Includes high-quality audio.</span></li>
-          <li><b>Desktop wallpapers</b><span>Still and animated designs.</span></li>
-          <li><b>The Art of RAIN HEART</b><span>A digital art book.</span></li>
-        </ul>` : ''}
+        ${contents(richer)}
       </div>
     </div>
     <button class="rh-details" type="button" aria-controls="contents-${id}" aria-expanded="false">Edition details</button>
@@ -59,6 +89,33 @@ export const rainHeartHeader = `<header class="rh-header" data-header>
       <a href="#about">About the game</a><a href="#buy">Buy</a><a href="#news">News</a>
     </nav>
   </header>`
+
+const connectNote = `<small>Flat Reality Connect is an optional service across games. It isn’t a launcher, and you can play without it. Use one Microsoft account for XBOX to sync saves across supported platforms and access extra benefits.</small>`
+
+export function rainHeartStatic(news) {
+  return `<main class="rh-static">
+    <a href="/">Back to website</a>
+    <h1>RAIN HEART</h1>
+    <img src="${new URL(rainHeartSeo.image).pathname}" alt="${rainHeartSeo.imageAlt}" width="${rainHeartSeo.imageWidth}" height="${rainHeartSeo.imageHeight}">
+    <p>${rainHeartSeo.description}</p>
+    <a href="#buy">Add to Wishlist</a>
+    <section id="about">
+      <h2>Sometimes the storm begins within.</h2>
+      ${chapters.map(([name, title, copy]) => `<article><h3>${title}</h3><p>${copy}</p>
+        <img src="${assets}/${name}.jpg" alt="RAIN HEART — ${title}" loading="lazy"></article>`).join('')}
+      <a href="https://www.youtube.com/watch?v=RzuPl-o7KOg">Reveal Trailer</a>
+    </section>
+    <section id="buy">
+      <h2>Choose your edition</h2>
+      <img src="${assets}/editions.png" alt="RAIN HEART / Story Richer Edition" loading="lazy">
+      ${editions.map(({ title, price }, i) => `<article><h3>${title} · $${price} USD${i ? ' (−19%)' : ''}</h3>${contents(i > 0)}</article>`).join('')}
+      <p>Prices vary by region.</p>
+      <p>Steam · Xbox · Xbox on PC</p><a href="${steam}">Add to Wishlist on Steam</a>
+    </section>
+    <aside><h2>Flat Reality Connect</h2>${connectNote}</aside>
+    <section id="news"><h2>News</h2>${news}</section>
+  </main>`
+}
 
 export function rainHeartBody(news) {
   return `<div class="rh-game">
@@ -85,7 +142,7 @@ export function rainHeartBody(news) {
     <p><img src="${assets}/CloudSavesIcon.png" alt="">Cloud syncing across supported devices.</p>
     <p><img src="${assets}/AchievementsIcon.png" alt="">Synchronizing your achievements.</p>
     <p><img src="${assets}/SpecialOffersIcon.png" alt="">Flat Reality Connect™ cross game bonus content.</p>
-    <small>Flat Reality Connect is an optional service across games. It isn’t a launcher, and you can play without it. Use one Microsoft account for XBOX to sync saves across supported platforms and access extra benefits.</small>
+    ${connectNote}
   </aside>
   <div id="news">${news}</div>`
 }

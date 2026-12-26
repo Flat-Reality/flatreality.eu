@@ -4,7 +4,7 @@ import { channelByline } from '../src/channel-authors.js'
 import { services } from '../src/partners-outsourcing-data.js'
 import { publicContent } from './public-content.mjs'
 import { categoryName, categoryNames, homeChannelArticles } from '../src/channel-categories.js'
-import { rainHeartHeader, rainHeartBody, rainHeartSeo } from '../src/rainheart.js'
+import { rainHeartStatic, rainHeartImages, rainHeartSeo, gameSchema, editions } from '../src/rainheart.js'
 import { healthcareBody, healthcareSeo } from '../src/rainheart-healthcare.js'
 import { publishingMain, publishingSeo } from '../src/publishing.js'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -44,7 +44,7 @@ const absoluteUrl = value => {
   if (/^https?:\/\//i.test(url)) return url
   return `${origin}/${url.replace(/^\.?\//, '')}`
 }
-const jsonLd = value => `<script type="application/ld+json">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`
+const jsonLd = value => `<script type="application/ld+json"${value['@type'] === 'VideoGame' ? ' data-dynamic-seo="true"' : ''}>${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`
 const publishedDate = article => article.published_at || article.created_at || new Date().toISOString()
 const modifiedDate = article => article.updated_at || publishedDate(article)
 const articleUrl = article => `${origin}/channel/${article.slug}/`
@@ -198,7 +198,8 @@ const routes = [
   { path: 'channel/newsletter', title: 'Flat Reality Channel newsletter', description: 'Manage your Flat Reality Channel subscription.', indexable: false, robots: 'noindex, nofollow', body: '<main><h1>Flat Reality Channel newsletter</h1><a href="/channel/">Back to Flat Reality Channel</a></main>' },
   { path: '', title: 'Flat Reality - Games Should Say Something', description: 'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.', canonical: `${origin}/`, indexable: true, priority: '1.0', changefreq: 'weekly', images: [defaultImage, `${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.studio, schema: { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${origin}/#webpage`, url: `${origin}/`, name: 'Flat Reality - Games Should Say Something', isPartOf: { '@id': `${origin}/#website` }, about: { '@id': `${origin}/#organization` } } },
   { path: 'games/rainheart', ...rainHeartSeo, indexable: true, priority: '0.9', changefreq: 'weekly',
-    images: [rainHeartSeo.image], body: `${rainHeartHeader}<main>${rainHeartBody(homeChannelArticles(articles, 'rain-heart').map(article => `<a href="/channel/${escapeHtml(article.slug)}/">${escapeHtml(article.title)}</a>`).join(' '))}</main>` },
+    images: rainHeartImages, schema: gameSchema(rainHeartSeo.canonical, rainHeartSeo.description),
+    body: rainHeartStatic(homeChannelArticles(articles, 'rain-heart').map(article => `<a href="/channel/${escapeHtml(article.slug)}/">${escapeHtml(article.title)}</a>`).join(' ')) },
   { path: 'games', title: 'Games - Flat Reality', description: 'Explore expressive games by Flat Reality, including The Nick and RAIN HEART.', canonical: `${origin}/games/`, indexable: true, priority: '0.8', changefreq: 'monthly', images: [`${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.games },
   { path: 'channel', title: 'Flat Reality Channel | News from Flat Reality', description: 'The latest news, stories and transmissions from Flat Reality Studio, RAIN HEART, The Nick and FR Partners.', canonical: `${origin}/channel/`, indexable: true, priority: '0.9', changefreq: 'daily', images: [defaultImage, ...articles.slice(0, 12).flatMap(articleImages)], body: `<main><h1>Flat Reality Channel</h1><p>News, stories and transmissions from our studio, games and partners.</p><section aria-labelledby="latest-news"><h2 id="latest-news">Latest News</h2>${articleList || '<p>New transmissions are coming soon.</p>'}</section></main>`, schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${origin}/channel/#webpage`, url: `${origin}/channel/`, name: 'Flat Reality Channel', description: 'News, stories and transmissions from Flat Reality.', isPartOf: { '@id': `${origin}/#website` }, mainEntity: { '@type': 'ItemList', itemListElement: articles.slice(0, 12).map((article, index) => ({ '@type': 'ListItem', position: index + 1, url: articleUrl(article), name: article.title })) } } },
   { path: 'partners', title: 'Flat Reality Partners - Create More. Manage Less.', description: 'Creative production services, technologies and a trusted partner network for ambitious game teams.', canonical: `${origin}/partners/`, indexable: true, priority: '0.8', changefreq: 'monthly', images: [defaultImage], body: content.partners },
@@ -242,6 +243,10 @@ function renderRoute(route) {
     .replace('<div id="app"></div>', `<div id="app"><div class="seo-prerender">${body}</div></div>`)
     .replace('</head>', `${schemas.map(jsonLd).join('')}<style>.seo-prerender{min-height:100vh;padding:120px max(24px,8vw);background:#090909;color:#fff;font-family:Arial,sans-serif}.seo-prerender main{max-width:960px}.seo-prerender section{opacity:1;transform:none}.seo-prerender h1{font-size:clamp(40px,7vw,96px);line-height:1}.seo-prerender h2{font-size:clamp(28px,4vw,48px)}.seo-prerender p,.seo-prerender li{max-width:720px;font-size:18px;line-height:1.6}.seo-prerender nav{display:flex;gap:16px 24px;flex-wrap:wrap}.seo-prerender a{color:inherit}.seo-prerender img{max-width:100%;height:auto}.seo-prerender figure{margin:32px 0}.seo-prerender figcaption{margin-top:8px;color:#bbb}</style></head>`)
 
+  if (route.imageWidth && route.imageHeight) {
+    html = html.replace(/property="og:image:width" content="\d+"/, `property="og:image:width" content="${route.imageWidth}"`)
+      .replace(/property="og:image:height" content="\d+"/, `property="og:image:height" content="${route.imageHeight}"`)
+  }
   if (route.alternates) {
     const links = Object.entries(route.alternates).map(([lang, url]) =>
       '<link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(url) + '" />').join('')
@@ -273,6 +278,7 @@ const spanishRoutes = routes.filter(route => route.path !== 'admin').map(route =
     ...route,
     path: route.path ? 'es/' + route.path : 'es',
     language: 'es',
+    schema: route.schema?.['@type'] === 'VideoGame' ? gameSchema(spanish, translate(route.description)) : route.schema,
     canonical: route.article ? english : spanish,
     indexable: route.indexable && !route.article,
     robots: route.article ? 'index, follow, max-image-preview:large' : route.robots,
@@ -335,7 +341,7 @@ const jsonFeed = {
   items: articles.slice(0, 50).map(article => ({ id: articleUrl(article), url: articleUrl(article), title: article.title, summary: truncate(article.excerpt || articleText(article), 500), content_text: articleText(article), image: articleImages(article)[0] || undefined, date_published: publishedDate(article), date_modified: modifiedDate(article), tags: categoryNames(article), authors: [{ name: 'Flat Reality', url: origin }] }))
 }
 
-const llms = `# Flat Reality\n\n> Independent European game studio creating expressive games that leave a lasting impression.\n\n## Primary sections\n- [Studio](${origin}/): Company overview and games studio.\n- [Games](${origin}/games/): The Nick and RAIN HEART.\n- [FR Channel](${origin}/channel/): Official news and articles.\n- [FR Partners](${origin}/partners/): Outsourcing, technology and partner services.\n- [Game development services](${origin}/partners/outsourcing/): Capabilities, deliverables and production workflow.\n- [Retainer Plus](${origin}/partners/outsourcing/retainer-plus/): Ongoing development support.\n- [Case studies](${origin}/partners/case-studies/): Selected work.\n- [Privacy Policy](${origin}/privacy/): Privacy and data rights.\n\n## Feeds\n- [RSS](${origin}/feed.xml)\n- [JSON Feed](${origin}/feed.json)\n- [Sitemap](${origin}/sitemap.xml)\n`
+const llms = `# Flat Reality\n\n> Independent European game studio creating expressive games that leave a lasting impression.\n\n## Primary sections\n- [Studio](${origin}/): Company overview and games studio.\n- [Games](${origin}/games/): The Nick and RAIN HEART.\n- [RAIN HEART](${rainHeartSeo.canonical}): ${rainHeartSeo.description}\n- [FR Channel](${origin}/channel/): Official news and articles.\n- [FR Partners](${origin}/partners/): Outsourcing, technology and partner services.\n- [Game development services](${origin}/partners/outsourcing/): Capabilities, deliverables and production workflow.\n- [Retainer Plus](${origin}/partners/outsourcing/retainer-plus/): Ongoing development support.\n- [Case studies](${origin}/partners/case-studies/): Selected work.\n- [Privacy Policy](${origin}/privacy/): Privacy and data rights.\n\n## Feeds\n- [RSS](${origin}/feed.xml)\n- [JSON Feed](${origin}/feed.json)\n- [Sitemap](${origin}/sitemap.xml)\n`
 const servicesMarkdown = services.map(service => [
   '### ' + service.title,
   service.shortDescription,
@@ -353,6 +359,10 @@ const llmsFull = [llms.trimEnd(),
   '## Studio and games',
   'Flat Reality is an independent European game studio founded in 2019 and based in Madrid, Spain.',
   '- [The Nick (Legacy)](https://thenick.flatreality.eu/): A meta-horror experience.\n- [RAIN HEART](https://flatreality.eu/games/rainheart/): A psychological horror game about identity.',
+  rainHeartSeo.description,
+  'Artwork: ' + rainHeartSeo.image,
+  ...editions.map(({title, price}) => title + ': $' + price + ' USD'),
+  'Prices vary by region. Story Richer Edition includes the base game and Fan Pack with the soundtrack, wallpapers and digital art book.',
   '## Game development services',
   servicesMarkdown,
   ...(articlesMarkdown ? ['## Latest FR Channel articles', articlesMarkdown] : [])

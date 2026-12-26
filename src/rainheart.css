@@ -16,6 +16,13 @@
   background: var(--paper);
 }
 
+.seo-prerender .rh-static { margin: auto; }
+.rh-static :is(h1,h2,h3) { margin: 1em 0 .5em; }
+.rh-static img { display: block; width: 100%; margin: 24px 0; }
+.rh-static strong, .rh-static a { display: block; margin: 12px 0; }
+.rh-static a { text-decoration: underline; }
+.rh-static b { margin-right: .4em; }
+
 .rh-header, .rh-game {
   font: 20px/1.35 Fixedsys, monospace;
   color: var(--ink);

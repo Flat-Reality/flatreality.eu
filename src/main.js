@@ -8,7 +8,7 @@ import { studioGameCards } from './studio-game-cards.js'
 import { linkIcon as ext } from './site-icons.js'
 import './style.css'
 import './rainheart.css'
-import { rainHeartHeader, rainHeartBody, rainHeartSeo, bindRainHeart } from './rainheart.js'
+import { rainHeartHeader, rainHeartBody, rainHeartSeo, gameSchema, bindRainHeart } from './rainheart.js'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
 const newsletterActionRoute = '/channel/newsletter'
@@ -203,7 +203,7 @@ function adminPage() {
   </div>`
 }
 
-function applySeo({title,description,canonical,robots='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',image,imageAlt='Flat Reality',type='website',structuredData=[]}) {
+function applySeo({title,description,canonical,robots='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',image,imageWidth,imageHeight,imageAlt='Flat Reality',type='website',structuredData=[]}) {
   if (currentLanguage() === 'es') {
     const url = new URL(canonical)
     if (url.hostname === 'flatreality.eu' && !basePath(location.pathname).startsWith('/channel/')) canonical = url.origin + localPath(url.pathname, 'es')
@@ -223,6 +223,13 @@ function applySeo({title,description,canonical,robots='index, follow, max-snippe
   set('meta[property="og:type"]','property','og:type',type)
   set('meta[property="og:url"]','property','og:url',canonical)
   set('meta[property="og:image"]','property','og:image',socialImage)
+  for (const [dimension, value] of [['width', imageWidth], ['height', imageHeight]]) {
+    const key = 'og:image:' + dimension
+    const selector = 'meta[property="' + key + '"]'
+    if (value) set(selector, 'property', key, value)
+    else if (image) document.head.querySelector(selector)?.remove()
+    else set(selector, 'property', key, dimension === 'width' ? 1672 : 941)
+  }
   set('meta[property="og:image:alt"]','property','og:image:alt',imageAlt)
   set('meta[property="og:site_name"]','property','og:site_name','Flat Reality')
   set('meta[name="twitter:card"]','name','twitter:card','summary_large_image')
@@ -394,7 +401,11 @@ function render(){document.body.classList.remove('leaving');document.documentEle
   else if(host==='thenick.flatreality.eu'){page=productPlaceholder('The Nick');seo={title:'The Nick - Flat Reality',description:'Meta Horror is awaiting an update.',canonical:'https://thenick.flatreality.eu/',robots:'noindex, follow'};document.body.className='theme-studio'}
   else if (p === '/games/rainheart') {
     page = `<div class="site rainheart" id="top">${rainHeartHeader}<main class="page-surface">${rainHeartBody(channel('rain-heart'))}</main>${footer()}</div>`
-    seo = rainHeartSeo
+    const es = currentLanguage() === 'es'
+    seo = { ...rainHeartSeo, structuredData: gameSchema(
+      es ? 'https://flatreality.eu/es/games/rainheart/' : rainHeartSeo.canonical,
+      es ? translate(rainHeartSeo.description) : rainHeartSeo.description
+    ) }
     document.body.className = 'theme-rainheart'
     afterRender = () => hydrateHomeChannel('rain-heart')
   }
