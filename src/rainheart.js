@@ -149,12 +149,16 @@ export function rainHeartBody(news) {
 
 export function bindRainHeart(signal) {
   const header = document.querySelector('.rh-header')
-  header.addEventListener('click', event => {
+  document.querySelector('.rainheart').addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]')
-    if (!link || link.hash === '#top') return
-    const section = document.querySelector(link.hash)
+    if (!link || !link.matches('.rh-header a, .rh-wish') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const section = document.getElementById(link.hash.slice(1))
+    if (!section) return
+    event.preventDefault()
+    if (location.hash !== link.hash) history.pushState({}, '', link.hash)
     const returning = section.getBoundingClientRect().top < 0
-    section.style.scrollMarginTop = returning ? header.offsetHeight + 'px' : '0'
+    const top = scrollY + section.getBoundingClientRect().top - (returning ? header.offsetHeight : 0)
+    window.scrollTo({ top, behavior: reduced.matches ? 'instant' : 'smooth' })
   }, { signal })
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
