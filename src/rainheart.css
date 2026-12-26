@@ -206,8 +206,15 @@
   place-self: center;
   background: url('/assets/rainheart/editions.png') 13.36% 50% / 226.25% auto no-repeat;
   mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent, black 2.5% 97.5%, transparent);
 }
-.rh-story .rh-cover { background-position: 91.7% 50%; }
+
+/* Both boxes share a 1448px sheet. Centre the gold box at x=1045 and
+   fade the gutter before the silver box enters the crop. */
+.rh-story .rh-cover {
+  background-position: 89.73% 44%;
+  mask-image: linear-gradient(to right, transparent 1.5%, black 4.4% 95.6%, transparent 98.5%);
+}
 .rh-contents { opacity: 0; align-self: center; padding: 8px; line-height: 1.18; }
 .rh-contents strong { display: block; font-size: 24px; text-align: center; margin: 12px 0; }
 .rh-contents ul { margin: 20px 0 0; padding-left: 1.1em; list-style: square; }
