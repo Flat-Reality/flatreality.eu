@@ -22,6 +22,7 @@ const pagesDomain = process.env.PAGES_DOMAIN || 'flatreality.eu'
 const defaultImage = `${origin}/assets/images/FlatRealityCover.png`
 const publisherLogo = `${origin}/assets/logos/StudioLogo.png`
 const template = await readFile('dist/index.html', 'utf8')
+if (!template.includes('<div id="app"></div>')) throw new Error('Expected a fresh Vite template. Run npm run build.')
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
 const escapeXml = escapeHtml
@@ -196,7 +197,7 @@ const serviceList = (offers, url) => ({
 
 const routes = [
   { path: 'channel/newsletter', title: 'Flat Reality Channel newsletter', description: 'Manage your Flat Reality Channel subscription.', indexable: false, robots: 'noindex, nofollow', body: '<main><h1>Flat Reality Channel newsletter</h1><a href="/channel/">Back to Flat Reality Channel</a></main>' },
-  { path: '', title: 'Flat Reality - Games Should Say Something', description: 'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.', canonical: `${origin}/`, indexable: true, priority: '1.0', changefreq: 'weekly', images: [defaultImage, `${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.studio, schema: { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${origin}/#webpage`, url: `${origin}/`, name: 'Flat Reality - Games Should Say Something', isPartOf: { '@id': `${origin}/#website` }, about: { '@id': `${origin}/#organization` } } },
+  { path: '', title: 'Flat Reality - Games Should Say Something', description: 'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.', canonical: `${origin}/`, indexable: true, priority: '1.0', changefreq: 'weekly', images: [defaultImage, `${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.studio },
   { path: 'games/rainheart', ...rainHeartSeo, indexable: true, priority: '0.9', changefreq: 'weekly',
     images: rainHeartImages, schema: gameSchema(rainHeartSeo.canonical, rainHeartSeo.description),
     body: rainHeartStatic(homeChannelArticles(articles, 'rain-heart').map(article => `<a href="/channel/${escapeHtml(article.slug)}/">${escapeHtml(article.title)}</a>`).join(' ')) },
