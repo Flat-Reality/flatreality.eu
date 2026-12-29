@@ -1,3 +1,4 @@
+import { faviconForPath } from '../src/site-favicon.js'
 import { loadRetainerOfferings, retainerTabs } from '../src/retainer-plus-data.js'
 import { localPath, translate } from '../src/locale.js'
 import { provider, articleRelations, pageSchema } from '../src/site-schema.js'
@@ -231,6 +232,7 @@ const routes = [
 ]
 
 function renderRoute(route) {
+  const icon = faviconForPath('/' + route.path)
   const canonical = route.canonical || `${origin}/${route.path}/`
   const robots = route.robots || (route.indexable ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' : 'noindex, follow')
   const body = route.body || `<main><h1>${escapeHtml(route.title.replace(' - Flat Reality Partners', ''))}</h1><p>${escapeHtml(route.description)}</p><p>This page is being prepared.</p><a href="/partners/">Return to Flat Reality Partners</a></main>`
@@ -239,8 +241,8 @@ function renderRoute(route) {
   const schemas = [entity, breadcrumbSchema(route.path, route.title)].filter(Boolean)
   if (route.indexable || route.article) schemas.push(pageSchema(route, canonical, entity))
   let html = template.replace('<html lang="en">', '<html lang="' + (route.language || 'en') + '">')
-    .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="${/^partners(?:\/|$)/.test(route.path) ? 'image/jpeg' : 'image/png'}" href="/assets/logos/${/^partners(?:\/|$)/.test(route.path) ? 'PartnersLogo.jpg' : 'StudioLogo.png'}" />`)
-    .replace(/<link rel="apple-touch-icon"[^>]*>/, `<link rel="apple-touch-icon" href="/assets/logos/${/^partners(?:\/|$)/.test(route.path) ? 'PartnersLogo.jpg' : 'StudioLogo.png'}" />`)
+    .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="${icon.type}" href="${icon.href}" />`)
+    .replace(/<link rel="apple-touch-icon"[^>]*>/, `<link rel="apple-touch-icon" href="${icon.href}" />`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(route.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(truncate(route.description))}" />`)
     .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${robots}" />`)
