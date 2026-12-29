@@ -20,7 +20,7 @@ const encode = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-')
 const random = () => encode(crypto.getRandomValues(new Uint8Array(32)))
 
 export function connectEntry() {
-  return `<a class="outline outline--white cx-entry" data-menu="connect" ${login}>Connect</a>
+  return `<a class="cx-entry cx-link" data-menu="connect" ${login}>Connect</a>
     <div class="mega cx-menu" data-mega="connect">
       <small>Connect</small><a ${login}>Log In</a>${signup}${legal}
     </div>`
@@ -59,7 +59,7 @@ export function connectPage() {
   return `<div class="site cx">
     <header class="header cx-header" data-header>
       <a class="brand" href="/connect/"><span class="brand-glow"><img src="${logo}" alt=""></span><span>Flat Reality <i></i> Connect</span></a>
-      <a class="outline outline--white" href="/">Back to website</a>
+      <a class="cx-link" href="/">Back to website</a>
     </header>
     <main class="cx-layout cx-locked">
       <div class="cx-content" aria-live="polite"></div>
