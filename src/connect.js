@@ -19,6 +19,8 @@ const callback = 'https://flatreality.eu/connect/'
 const encode = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
 const random = () => encode(crypto.getRandomValues(new Uint8Array(32)))
 
+export const connectMobileLink = `<a ${login}>Connect</a>`
+
 export function connectEntry() {
   return `<a class="cx-entry cx-link" data-menu="connect" ${login}>Connect</a>
     <div class="mega cx-menu" data-mega="connect">

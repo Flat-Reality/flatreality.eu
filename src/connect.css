@@ -78,7 +78,7 @@
 @media (max-width:800px) {
   .header .cx-link { padding:16px 0; font-size:17px; }
   .header .cx-link::after { bottom:9px; }
-  .header .cx-entry { margin-right:46px; }
+  .header .cx-entry { display:none; }
   .cx-header.header { padding:0 16px 0 8px; }
   .cx-header .cx-link { font-size:15px; }
   .cx-header .brand { font-size:16px; }
@@ -106,7 +106,7 @@
   .rh-studio img { width:100px; }
 }
 @media (max-width:365px) {
-  .cx-header .brand-glow, .header:has(.cx-entry) .brand-glow { display:none; }
+  .cx-header .brand-glow { display:none; }
   .rh-studio img { width:82px; margin-left:-6px; }
 }
 .cx-layout.cx-locked { min-height:100svh; grid-template-columns:minmax(0,630px); justify-content:center; align-items:center; padding:145px 0 42px; }

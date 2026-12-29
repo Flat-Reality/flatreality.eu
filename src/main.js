@@ -10,7 +10,7 @@ import { linkIcon as ext } from './site-icons.js'
 import './style.css'
 import './rainheart.css'
 import './connect.css'
-import { connectPage, connectEntry, initConnect, bindConnectLinks } from './connect.js'
+import { connectPage, connectEntry, connectMobileLink, initConnect, bindConnectLinks } from './connect.js'
 import { rainHeartHeader, rainHeartBody, rainHeartSeo, gameSchema, bindRainHeart } from './rainheart.js'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
@@ -78,6 +78,7 @@ function header(partners = false) {
       <a href="${studioHref('/games/')}" data-route>Games</a>
       <a href="${partnersHref('/')}" data-route>FR Partners</a>
       <a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer">Careers</a>
+      ${partners ? '' : connectMobileLink}
     </nav>
   </header>`
 }
