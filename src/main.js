@@ -10,6 +10,7 @@ import { linkIcon as ext } from './site-icons.js'
 import './style.css'
 import './rainheart.css'
 import './connect.css'
+import { connectSeo } from './connect-seo.js'
 import { connectPage, connectEntry, connectMobileLink, initConnect, bindConnectLinks } from './connect.js'
 import { rainHeartHeader, rainHeartBody, rainHeartSeo, gameSchema, bindRainHeart } from './rainheart.js'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
@@ -407,7 +408,7 @@ function render(){document.body.classList.remove('leaving');document.documentEle
   if(p==='/admin'){page=adminPage();seo={title:'Flat Reality Administration',description:'Private Flat Reality publishing workspace.',canonical:'https://flatreality.eu/admin/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-admin';afterRender=()=>import('./admin.js').then(({initAdmin})=>initAdmin())}
   else if (p === '/connect') {
     page = connectPage()
-    seo = { title: 'Flat Reality Connect', description: 'Your Xbox profile, cloud saves and inventory across Flat Reality games.', canonical: 'https://flatreality.eu/connect/', robots: 'noindex, nofollow' }
+    seo = connectSeo
     document.body.className = 'theme-connect'
     afterRender = () => { void initConnect() }
   }

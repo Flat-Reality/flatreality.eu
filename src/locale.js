@@ -1,4 +1,6 @@
 const translations = `
+Flat Reality Connect — Xbox player account|Flat Reality Connect — Cuenta de jugador de Xbox
+Sign in with Xbox to see your player profile, games with cloud saves, and shared inventory across supported Flat Reality games.|Inicia sesión con Xbox para ver tu perfil de jugador, tus juegos con partidas en la nube y tu inventario compartido en los juegos compatibles de Flat Reality.
 Your Xbox profile, cloud saves and inventory across Flat Reality games.|Tu perfil de Xbox, tus partidas en la nube y tu inventario en los juegos de Flat Reality.
 Flat Reality Connect|Flat Reality Connect
 Flat Reality Administration|Administración de Flat Reality

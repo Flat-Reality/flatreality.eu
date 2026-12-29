@@ -1,3 +1,4 @@
+import { connectSeo } from '../src/connect-seo.js'
 import { faviconForPath } from '../src/site-favicon.js'
 import { loadRetainerOfferings, retainerTabs } from '../src/retainer-plus-data.js'
 import { localPath, translate } from '../src/locale.js'
@@ -197,7 +198,12 @@ const serviceList = (offers, url) => ({
 })
 
 const routes = [
-  { path: 'connect', title: 'Flat Reality Connect', description: 'Your Xbox profile, cloud saves and inventory across Flat Reality games.', indexable: false, robots: 'noindex, nofollow', body: '<main><h1>Flat Reality Connect</h1><a href="/">Back to website</a></main>' },
+  {
+    path: 'connect',
+    ...connectSeo,
+    indexable: true,
+    body: `<main><h1>Flat Reality Connect</h1><p>${connectSeo.description}</p><a href="/games/">Games</a><a href="/privacy/#connect">Flat Reality Connect Privacy Policy</a></main>`
+  },
   { path: 'channel/newsletter', title: 'Flat Reality Channel newsletter', description: 'Manage your Flat Reality Channel subscription.', indexable: false, robots: 'noindex, nofollow', body: '<main><h1>Flat Reality Channel newsletter</h1><a href="/channel/">Back to Flat Reality Channel</a></main>' },
   { path: '', title: 'Flat Reality - Games Should Say Something', description: 'Flat Reality is an independent European game studio creating expressive games that leave a lasting impression.', canonical: `${origin}/`, indexable: true, priority: '1.0', changefreq: 'weekly', images: [defaultImage, `${origin}/assets/images/TheNickCover.jpeg`, `${origin}/assets/images/RAINHEARTCover.jpg`], body: content.studio },
   { path: 'games/rainheart', ...rainHeartSeo, indexable: true, priority: '0.9', changefreq: 'weekly',
