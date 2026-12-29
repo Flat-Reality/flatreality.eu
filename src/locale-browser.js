@@ -31,7 +31,7 @@ export function localize(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
     const node = walker.currentNode
-    if (!node.parentElement?.closest('script, style, [data-article-shell] .channel-article, .channel-card:not(.channel-card--empty), .channel-index article, [contenteditable], textarea')) {
+    if (!node.parentElement?.closest('script, style, [data-player-value], [data-article-shell] .channel-article, .channel-card:not(.channel-card--empty), .channel-index article, [contenteditable], textarea')) {
       const translated = translate(node.nodeValue)
       if (translated !== node.nodeValue) node.nodeValue = translated
     }

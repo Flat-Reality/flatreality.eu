@@ -257,7 +257,14 @@ async function openWorkspace() {
 }
 
 export async function initAdmin() {
+  const tools = document.querySelector('[data-admin-tools]')
+  const channel = tools.querySelector('[data-channel]')
   const login = document.querySelector('[data-admin-login]')
+  channel.onclick = () => {
+    tools.hidden = true
+    login.hidden = false
+  }
+  if (new URLSearchParams(location.search).has('code')) channel.click()
   const button = document.querySelector('[data-microsoft-signin]')
   const errorOutput = document.querySelector('[data-login-error]')
 
@@ -281,9 +288,14 @@ export async function initAdmin() {
   if (!session) return
   try {
     await adminRequest({ action: 'login' })
-    await openWorkspace()
+    channel.onclick = async () => {
+      tools.hidden = true
+      await openWorkspace()
+    }
+    if (tools.hidden) await channel.onclick()
   } catch (error) {
     await supabase.auth.signOut()
+    tools.hidden = true
     login.hidden = false
     errorOutput.textContent = error.message
   }

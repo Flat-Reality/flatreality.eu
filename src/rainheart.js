@@ -84,8 +84,9 @@ function edition(richer) {
   </article>`
 }
 
+import { connectEntry } from './connect.js'
 export const rainHeartHeader = `<header class="rh-header" data-header>
-    <div class="rh-studio"><a href="/" data-route><img src="${assets}/studio.png" alt="Flat Reality"></a><a href="/" data-route>Back to website</a></div>
+    <div class="rh-studio"><a href="/" data-route><img src="${assets}/studio.png" alt="Flat Reality"></a><a href="/" data-route>Back to website</a>${connectEntry()}</div>
     <nav>
       <a href="#top" class="rh-logo"><img src="${assets}/Logo.png" alt="RAIN HEART"></a>
       <a href="#about">About the game</a><a href="#buy">Buy</a><a href="#news">News</a>

@@ -1,4 +1,38 @@
 const translations = `
+Your Xbox profile, cloud saves and inventory across Flat Reality games.|Tu perfil de Xbox, tus partidas en la nube y tu inventario en los juegos de Flat Reality.
+Flat Reality Connect|Flat Reality Connect
+Flat Reality Administration|Administración de Flat Reality
+Home|Inicio
+Inventory|Inventario
+Subscriptions|Suscripciones
+About account|Sobre la cuenta
+Log In|Iniciar sesión
+Sign Up|Registrarse
+Sign in with Microsoft|Iniciar sesión con Microsoft
+Log out|Cerrar sesión
+By continuing, you agree to the|Al continuar, aceptas la
+Flat Reality Connect Privacy Policy|Política de privacidad de Flat Reality Connect
+and|y
+Xbox Terms of Use|Condiciones de uso de Xbox
+XBOX Profile|Perfil de XBOX
+Sign in with Xbox to see your games and rewards.|Inicia sesión con Xbox para ver tus juegos y recompensas.
+Signing in…|Iniciando sesión…
+Cloud saves|Partidas en la nube
+Game data is unavailable. Try signing in again.|Los datos del juego no están disponibles. Vuelve a iniciar sesión.
+No supported games linked yet.|Aún no hay juegos compatibles vinculados.
+Your inventory is empty.|Tu inventario está vacío.
+Inventory is unavailable.|El inventario no está disponible.
+Master ID|ID principal
+Sign in to see your Master ID.|Inicia sesión para ver tu ID principal.
+Connected games|Juegos vinculados
+Sign in to see your games.|Inicia sesión para ver tus juegos.
+Support|Asistencia
+Copy support details|Copiar datos para asistencia
+Copied|Datos copiados
+Could not copy|No se pudo copiar
+Allow session storage to sign in.|Permite el almacenamiento de sesión para iniciar sesión.
+Xbox profile unavailable. Check your Xbox account and try again.|El perfil de Xbox no está disponible. Comprueba tu cuenta de Xbox e inténtalo de nuevo.
+Sign-in did not finish. Please try again.|No se completó el inicio de sesión. Inténtalo de nuevo.
 Add to Wishlist on Steam|Añadir a la lista de deseados en Steam
 Reveal Trailer|Tráiler de presentación
 Back to website|Volver al sitio web

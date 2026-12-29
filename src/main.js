@@ -9,11 +9,13 @@ import { studioGameCards } from './studio-game-cards.js'
 import { linkIcon as ext } from './site-icons.js'
 import './style.css'
 import './rainheart.css'
+import './connect.css'
+import { connectPage, connectEntry, initConnect, bindConnectLinks } from './connect.js'
 import { rainHeartHeader, rainHeartBody, rainHeartSeo, gameSchema, bindRainHeart } from './rainheart.js'
 import { independentPartnerPage, independentPartnerSeo } from './independent-partner.js'
 import { initAnalytics } from './analytics.js'
 const newsletterActionRoute = '/channel/newsletter'
-if (basePath(location.pathname).replace(/\/$/, '') !== newsletterActionRoute) initAnalytics()
+if (![newsletterActionRoute, '/connect'].includes(basePath(location.pathname).replace(/\/$/, ''))) initAnalytics()
 import { channelCategories } from './channel-categories.js'
 import { emptyChannelCard, hydrateArticle, hydrateChannelIndex, hydrateHomeChannel } from './channel.js'
 import { bindNewsletterAction, bindNewsletterForm, channelNewsletterForm, newsletterActionBody } from './newsletter.js'
@@ -66,6 +68,7 @@ function header(partners = false) {
   return `<header class="header ${partners ? 'header--partners' : ''}" data-header>
     <a class="brand" href="${partners ? partnersHref('/') : studioHref('/')}" data-route><span class="brand-glow"><img src="${partners ? `${A}/logos/LogoBlackTransparent.png` : `${A}/logos/StudioLogo.png`}" alt=""></span><span>Flat Reality${partners ? ' <b>Partners</b>' : ''}</span></a>
     <nav class="nav"><a class="${!partners && !gamesActive ? 'active' : ''}" href="${studioHref('/')}" data-route>Studio</a><a class="${gamesActive ? 'active' : ''}" href="${studioHref('/games')}" data-menu="games" data-route>Games</a><a class="${partners ? 'active' : ''}" href="${partnersHref('/')}" data-menu="partners" data-route>FR Partners</a><a href="https://www.linkedin.com/company/flatreality/jobs/" target="_blank" rel="noopener noreferrer" data-menu="careers">Careers</a></nav>
+    ${partners ? '' : connectEntry()}
     <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i></button>
     <div class="mega" data-mega="games"><small>Games</small><a href="https://thenick.flatreality.eu" target="_blank">The Nick ${ext}</a><a href="/games/rainheart/" target="_blank" rel="noopener">RAIN HEART ${ext}</a></div>
     <div class="mega" data-mega="partners"><small>FR Partners</small><a href="${partnersHref('/outsourcing')}" data-route>Outsourcing</a><a href="${partnersHref('/tech')}" data-route>Technologies</a><a href="${partnersHref('/#network')}" data-route>Network</a></div>
@@ -131,7 +134,7 @@ function privacyPolicyBody() {
     if (index === 0 || first === 'FLAT REALITY PRIVACY POLICY') return ''
     if (first.startsWith('DRAFT —')) return `<aside class="legal-draft"><strong>${policyInline(first)}</strong><p>${lines.slice(1).map(policyInline).join('<br>')}</p></aside>`
     if (lines.every(line => /^(Version|Effective date|Last updated):/.test(line))) return `<p class="legal-meta">${lines.map(policyInline).join('<br>')}</p>`
-    if (/^\d+\.\d+\./.test(first)) return `<h3>${policyInline(first)}</h3>${lines.length > 1 ? `<p>${policyInline(lines.slice(1).join(' '))}</p>` : ''}`
+    if (/^\d+\.\d+\./.test(first)) return `<h3${first.startsWith('3.2.') ? ' id="connect"' : ''}>${policyInline(first)}</h3>${lines.length > 1 ? `<p>${policyInline(lines.slice(1).join(' '))}</p>` : ''}`
     if (/^\d+\.\s/.test(first)) return `<h2>${policyInline(first)}</h2>${lines.length > 1 ? `<p>${policyInline(lines.slice(1).join(' '))}</p>` : ''}`
     if (lines.every(line => line.startsWith('- '))) return `<ul>${lines.map(line => `<li>${policyInline(line.slice(2))}</li>`).join('')}</ul>`
     if (first.startsWith('Controller:')) return `<address>${lines.map(policyInline).join('<br>')}</address>`
@@ -181,7 +184,11 @@ function articlePage() {
 
 function adminPage() {
   return `<div class="admin-app">
-    <section class="admin-login admin-login--microsoft" data-admin-login>
+    <div class="admin-tools" data-admin-tools>
+      <button type="button" data-channel>Channel <span>→</span></button>
+      <a href="https://developer.playfab.com/en-us/r/t/1C552E/players" target="_blank" rel="noopener noreferrer">PlayFab Players <span>↗</span></a>
+    </div>
+    <section class="admin-login admin-login--microsoft" data-admin-login hidden>
       <button class="microsoft-signin" type="button" data-microsoft-signin>
         <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAAAdklEQVR4AeyQwQmAQAwENxYg2ILF6NcC7EXsxQL8ajG2INhATO787yf+cjCQxzIH0+CHV6TP1CvD/15OKMN3RepHJCmNrFld2RRo90sYXmsdIAzf1abbrWDYWg8ow2aoUr8CSWlgzE+VTS3E3AkYNpMRwrAZXgAAAP//8mU1bQAAAAZJREFUAwAIY3Urx7NCCwAAAABJRU5ErkJggg==" alt="" width="21" height="21">
         <span>Sign in with Microsoft</span>
@@ -339,12 +346,14 @@ function bindNavigation(hd, signal) {
   const megaPanels=[...document.querySelectorAll('.mega')]
   let megaCloseTimer
   const scheduleMegaClose=()=>{clearTimeout(megaCloseTimer);megaCloseTimer=setTimeout(closeMega,120)}
-  hd.querySelectorAll('.nav a').forEach(link=>{link.onmouseenter=()=>{clearTimeout(megaCloseTimer);if(!link.dataset.menu){closeMega();return}megaPanels.forEach(panel=>panel.classList.toggle('open',panel.dataset.mega===link.dataset.menu))};link.onfocus=link.onmouseenter})
+  hd.querySelectorAll('.nav a, [data-menu="connect"]').forEach(link=>{link.onmouseenter=()=>{clearTimeout(megaCloseTimer);if(!link.dataset.menu){closeMega();return}megaPanels.forEach(panel=>panel.classList.toggle('open',panel.dataset.mega===link.dataset.menu))};link.onfocus=link.onmouseenter})
   megaPanels.forEach(panel=>{panel.onmouseenter=()=>clearTimeout(megaCloseTimer);panel.onmouseleave=scheduleMegaClose})
   hd.onmouseleave=scheduleMegaClose
   hd.addEventListener('focusout',()=>setTimeout(()=>{if(!hd.contains(document.activeElement))closeMega()},0),{signal})
   const burger=hd.querySelector('.burger')
   const mobileNav=hd.querySelector('.mobile-nav')
+  addEventListener('keydown',event=>{if(event.key==='Escape')closeMega()},{signal})
+  if (!burger || !mobileNav) return
   const setMenu=open=>{
     if (!open && mobileNav.contains(document.activeElement)) burger.focus()
     hd.classList.toggle('menu-open',open)
@@ -372,6 +381,7 @@ function bind() {
     if (y !== prev || y <= 120) hd.classList.toggle('hidden',y>prev&&y>120)
     hd.classList.toggle('glass',y>16)
     prev=y
+    if (!ft || !surface) return
     const start=surface.offsetTop+surface.offsetHeight-innerHeight
     const distance=Math.max(240,Math.min(640,ft.offsetHeight*.7))
     const progress=reducedMotion.matches ? 0 : Math.max(0,Math.min(1,(y-start)/distance))
@@ -382,7 +392,8 @@ function bind() {
   addEventListener('scroll',updateScroll,{passive:true,signal});addEventListener('resize',updateScroll,{passive:true,signal});updateScroll()
   reducedMotion.addEventListener('change',updateScroll,{signal})
   if (hd.matches('.rh-header')) bindRainHeart(signal)
-  else bindNavigation(hd, signal)
+  bindNavigation(hd, signal)
+  bindConnectLinks(signal)
   document.querySelectorAll('[data-route]').forEach(a=>a.onclick=e=>{const u=new URL(a.href);if(u.origin!==location.origin)return;e.preventDefault();const currentPartner=basePath(location.pathname).toLowerCase().startsWith('/partners');const targetPartner=basePath(u.pathname).toLowerCase().startsWith('/partners');const navigate=()=>{history.pushState({},'',u.pathname+u.hash);render();if(!u.hash)scrollTo(0,0)};if(currentPartner!==targetPartner&&!matchMedia('(max-width:800px)').matches){closeMega();brandTransition(targetPartner,navigate)}else{document.body.classList.add('leaving');setTimeout(navigate,260)}})
   document.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>cookies(true))
   const hero=document.querySelector('[data-hero]')
@@ -392,7 +403,13 @@ function bind() {
 }
 
 function render(){document.body.classList.remove('leaving');document.documentElement.classList.remove('nav-open');const p=basePath(location.pathname).toLowerCase().replace(/\/$/,'')||'/';const partnerRoute=p.startsWith('/partners')?(p.slice(9)||'/'):null;let page,seo,afterRender
-  if(p==='/admin'){page=adminPage();seo={title:'FR Channel Administration',description:'Private Flat Reality publishing workspace.',canonical:'https://flatreality.eu/admin/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-admin';afterRender=()=>import('./admin.js').then(({initAdmin})=>initAdmin())}
+  if(p==='/admin'){page=adminPage();seo={title:'Flat Reality Administration',description:'Private Flat Reality publishing workspace.',canonical:'https://flatreality.eu/admin/',robots:'noindex, nofollow, noarchive'};document.body.className='theme-admin';afterRender=()=>import('./admin.js').then(({initAdmin})=>initAdmin())}
+  else if (p === '/connect') {
+    page = connectPage()
+    seo = { title: 'Flat Reality Connect', description: 'Your Xbox profile, cloud saves and inventory across Flat Reality games.', canonical: 'https://flatreality.eu/connect/', robots: 'noindex, nofollow' }
+    document.body.className = 'theme-connect'
+    afterRender = () => { void initConnect() }
+  }
   else if(p==='/channel'){page=channelPage();seo={title:'Flat Reality Channel | News from Flat Reality',description:'The latest news, stories and transmissions from Flat Reality Studio, RAIN HEART, The Nick and FR Partners.',canonical:'https://flatreality.eu/channel/'};document.body.className='theme-studio';afterRender=()=>{void bindNewsletterForm();return hydrateChannelIndex()}}
   else if(p===newsletterActionRoute){page=`<div class="site channel-index" id="top">${header()}<main class="page-surface">${newsletterActionBody()}</main>${footer()}</div>`;seo={title:'Flat Reality Channel newsletter',description:'Manage your Flat Reality Channel subscription.',canonical:`https://flatreality.eu${localPath('/channel/newsletter/',currentLanguage())}`,robots:'noindex, nofollow'};document.body.className='theme-studio';afterRender=bindNewsletterAction}
   else if(p.startsWith('/channel/')){const slug=p.slice(9);page=articlePage();seo={title:'Receiving transmission | FR Channel',description:'News and stories from Flat Reality.',canonical:`https://flatreality.eu/channel/${slug}/`,robots:'noindex, follow'};document.body.className='theme-studio';afterRender=()=>hydrateArticle(slug,applySeo)}
@@ -444,4 +461,4 @@ new MutationObserver(records => {
     if (node.nodeType === Node.ELEMENT_NODE) localize(node)
   }
 }).observe(document.body, { childList: true, subtree: true });
-addEventListener('popstate',render);render();if(!location.pathname.toLowerCase().startsWith('/admin')&&!location.pathname.toLowerCase().includes('/new-inquiry')&&basePath(location.pathname).replace(/\/$/, '')!==newsletterActionRoute)setTimeout(()=>cookies(),2500)
+addEventListener('popstate',render);render();if(basePath(location.pathname).replace(/\/$/, '')!=='/connect'&&!location.pathname.toLowerCase().startsWith('/admin')&&!location.pathname.toLowerCase().includes('/new-inquiry')&&basePath(location.pathname).replace(/\/$/, '')!==newsletterActionRoute)setTimeout(()=>cookies(),2500)
